@@ -16,6 +16,9 @@ Major Changes
 
 Minor Changes
 --------------
+* Add playbook pb_iocage_sanity_duplicate_jail_names
+* Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names
+* Docs. Add index 'duplicate inventory hosts'. Update example 523 and QA.
 * Docs. Update UG installation options.
 
 Bugfixes

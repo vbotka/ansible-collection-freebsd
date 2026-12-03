@@ -5,6 +5,7 @@ Is it possible to create groups for duplicate inventory hosts?
 
 .. index::
    single: inventory groups; Q&A
+   single: duplicate inventory hosts; Q&A
 
 Details
 ^^^^^^^

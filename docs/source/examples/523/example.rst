@@ -187,6 +187,11 @@ host_vars
    The names of the jails ``repos`` and ``repos-devel`` are identical in all
    jail managers. Therefore, the ``project`` dictionaries must be jail-manager-specific.
 
+.. Hint::
+
+   Use the playbook :ref:`ug_pb-iocage-sanity-duplicate-jail-names` to find
+   duplicate jail names.
+
 .. literalinclude:: host_vars/iocage_05/release.yml
    :language: yaml+jinja
    :caption:
@@ -285,6 +290,9 @@ Playbook output - Clone repos
    :language: yaml+jinja
    :force:
    :caption: (env) > ansible-playbook -i hosts/06_iocage2.yml -i hosts/99_constructed.yml pb-repos.yml
+
+.. index::
+   single: duplicate inventory hosts; Example 523
 
 .. important::
 

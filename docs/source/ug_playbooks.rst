@@ -12,6 +12,7 @@ Playbooks
    playbooks/pb-iocage-project-destroy.rst
    playbooks/pb-iocage-template.rst
    playbooks/pb-iocage-update-repos.rst
+   playbooks/pb-iocage-sanity-duplicate-jail-names.rst
 
 Playbooks comparison
 --------------------

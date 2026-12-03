@@ -1,0 +1,28 @@
+---
+# (c) 2026 Vladimir Botka <vbotka@gmail.com>
+# SPDX-License-Identifier: BSD-2-Clause
+
+- name: Find duplicate jail names across iocage hosts.
+  hosts: iocage
+  gather_facts: false
+
+  tasks:
+    - name: Get list of jails.
+      changed_when: false
+      register: result
+      ansible.builtin.command: iocage list -l
+
+    - name: Parse jails.
+      ansible.builtin.set_fact:
+        jails: "{{ (result.stdout | vbotka.freebsd.iocage('jails')).keys() }}"
+
+    - name: Display duplicate jail names.
+      when: duplicate_jails | length > 0
+      ansible.builtin.debug:
+        var: duplicate_jails
+      vars:
+        duplicate_jails: "{{ ansible_play_hosts_all
+                             | difference([inventory_hostname])
+                             | map('extract', hostvars, 'jails')
+                             | flatten
+                             | intersect(jails) }}"
