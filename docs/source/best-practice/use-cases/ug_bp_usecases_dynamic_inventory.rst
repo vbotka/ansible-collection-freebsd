@@ -1,11 +1,5 @@
-.. _ug_bp_usecases:
+.. _ug_bp_usecases_dynamic_inventory:
 
-Use cases
----------
-
-.. contents::
-   :local:
-   :depth: 2
 
 Dynamic inventory
 ^^^^^^^^^^^^^^^^^

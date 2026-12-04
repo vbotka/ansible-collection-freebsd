@@ -24,9 +24,9 @@ Best Practice
 .. toctree::
    :maxdepth: 1
 
-   ug_bp_installation
-   ug_bp_workflow
-   ug_bp_iocage
-   ug_bp_connection
-   ug_bp_usecases
-   ug_bp_references
+   best-practice/ug_bp_installation
+   best-practice/ug_bp_workflow
+   best-practice/ug_bp_iocage
+   best-practice/ug_bp_connection
+   best-practice/ug_bp_usecases
+   best-practice/ug_bp_references

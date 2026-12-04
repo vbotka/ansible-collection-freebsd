@@ -4,9 +4,9 @@ Connection jailexec
 ^^^^^^^^^^^^^^^^^^^
 
 .. index::
-   single: connection vbotka.freebsd.jailexec; Best practice - connection
-   single: vbotka.freebsd.jailexec; Best practice - connection
-   single: jailexec; Best practice - connection
+   single: connection vbotka.freebsd.jailexec; Best practice
+   single: vbotka.freebsd.jailexec; Best practice
+   single: jailexec; Best practice
 
 When managing FreeBSD jails located on remote jail hosts, running an SSH daemon
 inside every jail is not always desirable or necessary. The custom connection

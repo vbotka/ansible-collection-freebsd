@@ -20,6 +20,8 @@ Minor Changes
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names
 * Docs. Add index 'duplicate inventory hosts'. Update example 523 and QA.
 * Docs. Update UG installation options.
+* Docs. Add UG chapter Dynamic inventory methods. Add sandbox 916.
+* Docs. UG best practice chapters moved to the dict best-practice.
 
 Bugfixes
 --------

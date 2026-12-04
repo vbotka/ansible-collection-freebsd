@@ -1,0 +1,27 @@
+- name: Methods for acquiring iocage jails.
+  hosts: iocage
+
+  vars:
+
+    iocage_command: "{{ out.stdout | vbotka.freebsd.iocage('jails') }}"
+    iocage_facts: "{{ ansible_local.iocage.jails | vbotka.freebsd.iocage('jails') }}"
+
+  tasks:
+
+    - name: 1. Get iocage jails using the iocage module.
+      vbotka.freebsd.iocage:
+    - debug:
+        var: iocage_jails.keys()
+
+    - name: 2. Get iocage jails using the command module.
+      register: out
+      changed_when: false
+      command: iocage list -l
+    - debug:
+        var: iocage_command.keys()
+
+    - name: 3. Access custom facts.
+      setup:
+        filter: ansible_local
+    - debug:
+        var: iocage_facts.keys()

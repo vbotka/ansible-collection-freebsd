@@ -1,0 +1,49 @@
+
+PLAY [Methods for acquiring iocage jails.] *************************************
+
+TASK [1. Get iocage jails using the iocage module.] ****************************
+ok: [iocage_05]
+ok: [iocage_06]
+
+TASK [debug] *******************************************************************
+ok: [iocage_06] => 
+    iocage_jails.keys():
+    - repos
+    - repos-devel
+ok: [iocage_05] => 
+    iocage_jails.keys():
+    - repos
+    - repos-devel
+
+TASK [2. Get iocage jails using the command module.] ***************************
+ok: [iocage_05]
+ok: [iocage_06]
+
+TASK [debug] *******************************************************************
+ok: [iocage_05] => 
+    iocage_command.keys():
+    - repos
+    - repos-devel
+ok: [iocage_06] => 
+    iocage_command.keys():
+    - repos
+    - repos-devel
+
+TASK [3. Access custom facts.] *************************************************
+ok: [iocage_06]
+ok: [iocage_05]
+
+TASK [debug] *******************************************************************
+ok: [iocage_05] => 
+    iocage_facts.keys():
+    - repos
+    - repos-devel
+ok: [iocage_06] => 
+    iocage_facts.keys():
+    - repos
+    - repos-devel
+
+PLAY RECAP *********************************************************************
+iocage_05                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+iocage_06                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

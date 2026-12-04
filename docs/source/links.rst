@@ -160,6 +160,7 @@
 .. _ansible.builtin.constructed: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/constructed_inventory.html
 .. _ansible.builtin.getent: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/getent_module.html
 .. _ansible.builtin.include_vars: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/include_vars_module.html
+.. _ansible.builtin.setup: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/setup_module.html
 .. _ansible.builtin.ssh remote_user: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ssh_connection.html#parameter-remote_user
 .. _ansible.builtin.ssh: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ssh_connection.html
 .. _ansible.builtin.unarchive: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/unarchive_module.html#notes
@@ -262,6 +263,7 @@
 .. _iocage_template: https://github.com/vbotka/ansible-freebsd-iocage-template/
 .. _jail parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-jail
 .. _jail property: https://freebsd.github.io/iocage/basic-use.html?highlight=properties#set-jail-property
+.. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _jexec(8): https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
@@ -274,7 +276,6 @@
 .. _man if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man ifconfig: https://man.freebsd.org/cgi/man.cgi?query=ifconfig
 .. _man iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
-.. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _man jail: https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _man jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _man pkg.conf: https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
