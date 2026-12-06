@@ -1,0 +1,10 @@
+- name: Get iocage jails including propertiies from custom facts.
+  hosts: iocage
+
+  tasks:
+
+    - name: Access custom facts.
+      setup:
+        filter: ansible_local
+    - debug:
+        var: ansible_local.iocage
