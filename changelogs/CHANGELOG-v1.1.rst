@@ -16,6 +16,7 @@ Major Changes
 
 Minor Changes
 --------------
+* Role iocage upgraded to 1.4.0
 * Add playbook pb_iocage_sanity_duplicate_jail_names
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names
 * Docs. Add index 'duplicate inventory hosts'. Update example 523 and QA.
