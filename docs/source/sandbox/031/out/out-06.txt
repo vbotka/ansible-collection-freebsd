@@ -1,0 +1,125 @@
+
+PLAY [Get custom facts.] *******************************************************
+
+TASK [Get custom facts.] *******************************************************
+ok: [iocage_05]
+ok: [iocage_06]
+
+TASK [Debug.] ******************************************************************
+ok: [iocage_05] => 
+    ansible_local.iocage:
+        repos:
+            basejail: 'no'
+            boot: 'on'
+            iocage_properties:
+                boot: 1
+                cloned_release: 14.5-RELEASE
+                defaultrouter: 172.16.95.1
+                host_hostname: repos
+                host_hostuuid: repos
+                ip4: disable
+                ip4_addr: vnet0|172.16.95.21/24
+                ip6: disable
+                ip6_addr: none
+                jail_zfs_dataset: iocage/jails/repos/data
+                last_started: '2026-12-06 03:43:20'
+                notes: vmm=iocage_05 class=repos
+                release: 14.5-RELEASE-p1
+                source_template: ansible-repos
+                vnet: 1
+                vnet0_mac: 665d86b7c30a 665d86b7c30b
+            ip4: vnet0|172.16.95.21/24
+            ip6: none
+            jid: '1'
+            release: 14.5-RELEASE-p1
+            state: up
+            template: 'no'
+            type: jail
+        repos-devel:
+            basejail: 'no'
+            boot: 'on'
+            iocage_properties:
+                boot: 1
+                cloned_release: 14.5-RELEASE
+                defaultrouter: 172.16.95.1
+                host_hostname: repos-devel
+                host_hostuuid: repos-devel
+                ip4: disable
+                ip4_addr: vnet0|172.16.95.22/24
+                ip6: disable
+                ip6_addr: none
+                jail_zfs_dataset: iocage/jails/repos-devel/data
+                last_started: '2026-12-06 03:43:20'
+                notes: alias=repos_devel vmm=iocage_05 class=repos
+                release: 14.5-RELEASE-p1
+                source_template: ansible-repos
+                vnet: 1
+                vnet0_mac: 665d86f8a9c6 665d86f8a9c7
+            ip4: vnet0|172.16.95.22/24
+            ip6: none
+            jid: '2'
+            release: 14.5-RELEASE-p1
+            state: up
+            template: 'no'
+            type: jail
+ok: [iocage_06] => 
+    ansible_local.iocage:
+        repos:
+            basejail: 'no'
+            boot: 'on'
+            iocage_properties:
+                boot: 1
+                cloned_release: 15.1-RELEASE
+                defaultrouter: 172.16.99.1
+                host_hostname: repos
+                host_hostuuid: repos
+                ip4: disable
+                ip4_addr: vnet0|172.16.99.21/24
+                ip6: disable
+                ip6_addr: none
+                jail_zfs_dataset: iocage/jails/repos/data
+                last_started: '2026-12-06 00:58:03'
+                notes: vmm=iocage_06 class=repos
+                release: 15.1-RELEASE-p1
+                source_template: ansible-repos
+                vnet: 1
+                vnet0_mac: f6289db7c30a f6289db7c30b
+            ip4: vnet0|172.16.99.21/24
+            ip6: none
+            jid: '1'
+            release: 15.1-RELEASE-p1
+            state: up
+            template: 'no'
+            type: jail
+        repos-devel:
+            basejail: 'no'
+            boot: 'on'
+            iocage_properties:
+                boot: 1
+                cloned_release: 15.1-RELEASE
+                defaultrouter: 172.16.99.1
+                host_hostname: repos-devel
+                host_hostuuid: repos-devel
+                ip4: disable
+                ip4_addr: vnet0|172.16.99.22/24
+                ip6: disable
+                ip6_addr: none
+                jail_zfs_dataset: iocage/jails/repos-devel/data
+                last_started: '2026-12-06 00:58:04'
+                notes: alias=repos_devel vmm=iocage_06 class=repos
+                release: 15.1-RELEASE-p1
+                source_template: ansible-repos
+                vnet: 1
+                vnet0_mac: f6289df8a9c6 f6289df8a9c7
+            ip4: vnet0|172.16.99.22/24
+            ip6: none
+            jid: '2'
+            release: 15.1-RELEASE-p1
+            state: up
+            template: 'no'
+            type: jail
+
+PLAY RECAP *********************************************************************
+iocage_05                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+iocage_06                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
