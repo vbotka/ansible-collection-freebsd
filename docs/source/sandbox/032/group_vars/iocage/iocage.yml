@@ -1,0 +1,2 @@
+freebsd_iocage_facts_scripts:
+  iocage-libs.fact: iocage.fact

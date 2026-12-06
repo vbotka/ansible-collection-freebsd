@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Any
+
+TRUTHY_VALUES = frozenset({"1", "yes", "true", "on"})
+UNMOUNTABLE_MOUNTPOINTS = frozenset({"", "-", "none", "legacy"})
+IOC_PROP_PREFIX = "org.freebsd.ioc:"
+
+
+def is_truthy(value: Any) -> bool:
+    """Evaluate iocage/ZFS boolean-like values."""
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in TRUTHY_VALUES
+
+
+def run_command(cmd: list[str], timeout: int = 30) -> str | None:
+    """Run a command and return stdout, logging failures to stderr."""
+    try:
+        result = subprocess.run(
+            cmd,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=timeout,
+        )
+        return result.stdout
+    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as exc:
+        print(f"Warning: command {' '.join(cmd)} failed: {exc}", file=sys.stderr)
+        return None
+
+
+def get_active_pool() -> str | None:
+    """
+    Find the active iocage zpool by checking ZFS property 'org.freebsd.ioc:active=yes'
+    directly, falling back to 'iocage get -p' if needed.
+    """
+    pools_out = run_command(["zpool", "list", "-H", "-o", "name"])
+    if pools_out:
+        pools = [line.strip() for line in pools_out.splitlines() if line.strip()]
+        if pools:
+            props_out = run_command(
+                ["zfs", "get", "-H", "-o", "name,source,value", f"{IOC_PROP_PREFIX}active", *pools]
+            )
+            if props_out:
+                for line in props_out.splitlines():
+                    parts = line.split("\t", 2)
+                    if len(parts) == 3:
+                        pool, source, value = parts
+                        if value == "yes" and source in ("local", "received"):
+                            return pool
+
+    # Fallback to iocage CLI (slower, but handles non-standard setups)
+    iocage_out = run_command(["iocage", "get", "-p"])
+    if iocage_out:
+        pool = iocage_out.strip()
+        if pool:
+            return pool
+
+    return None
+
+
+def get_zfs_jail_datasets(parent_dataset: str) -> dict[str, dict[str, Any]]:
+    """
+    Fetch mount info and local/received org.freebsd.ioc:* properties for all direct
+    child filesystems of parent_dataset in a single ZFS call.
+    """
+    output = run_command(
+        [
+            "zfs",
+            "get",
+            "-H",
+            "-o",
+            "name,property,source,value",
+            "-t",
+            "filesystem",
+            "-d",
+            "1",
+            "all",
+            parent_dataset,
+        ]
+    )
+    if not output:
+        return {}
+
+    datasets: dict[str, dict[str, Any]] = {}
+    for line in output.splitlines():
+        if not line:
+            continue
+        parts = line.split("\t", 3)
+        if len(parts) != 4:
+            continue
+
+        dataset, prop, source, value = parts
+        if dataset == parent_dataset:
+            continue
+
+        jail_name = dataset.rsplit("/", 1)[-1]
+        entry = datasets.setdefault(
+            jail_name,
+            {
+                "dataset": dataset,
+                "mountpoint": None,
+                "mounted": False,
+                "ioc_props": {},
+            },
+        )
+
+        if prop == "mountpoint":
+            entry["mountpoint"] = value
+        elif prop == "mounted":
+            entry["mounted"] = value == "yes"
+        elif prop.startswith(IOC_PROP_PREFIX) and source in ("local", "received"):
+            key = prop[len(IOC_PROP_PREFIX):]
+            entry["ioc_props"][key] = value
+
+    return datasets
+
+
+def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
+    """
+    Query active FreeBSD jails using 'jls --libxo=json'.
+    Returns lookup tables mapping jail name -> jid and normalized path -> jid.
+    """
+    by_name: dict[str, str] = {}
+    by_path: dict[str, str] = {}
+
+    output = run_command(["jls", "--libxo=json", "jid", "name", "path"])
+    if not output:
+        return by_name, by_path
+
+    try:
+        data = json.loads(output)
+        jails = data.get("jail-information", {}).get("jail", [])
+    except (json.JSONDecodeError, AttributeError) as exc:
+        print(f"Warning: failed to parse jls JSON output: {exc}", file=sys.stderr)
+        return by_name, by_path
+
+    for jail in jails:
+        jid = jail.get("jid")
+        if jid is None:
+            continue
+        jid_str = str(jid)
+
+        name = jail.get("name")
+        if name:
+            by_name[str(name)] = jid_str
+
+        path = jail.get("path")
+        if path:
+            by_path[os.path.normpath(str(path))] = jid_str
+
+    return by_name, by_path
+
+
+def load_config_json(mountpoint: str | None, mounted: bool) -> dict[str, Any]:
+    """Load a jail's config.json if its dataset is mounted at a valid path."""
+    if not mounted or not mountpoint or mountpoint in UNMOUNTABLE_MOUNTPOINTS:
+        return {}
+
+    config_file = Path(mountpoint) / "config.json"
+    if not config_file.is_file():
+        return {}
+
+    try:
+        with config_file.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Warning: failed to read {config_file}: {exc}", file=sys.stderr)
+        return {}
+
+
+def build_inventory(include_templates: bool = False) -> dict[str, dict[str, Any]]:
+    """Build a dictionary describing all iocage jails on the active pool."""
+    pool_name = get_active_pool()
+    if not pool_name:
+        return {}
+
+    parent_datasets = [(f"{pool_name}/iocage/jails", False)]
+    if include_templates:
+        parent_datasets.append((f"{pool_name}/iocage/templates", True))
+
+    running_by_name, running_by_path = get_running_jails()
+    inventory: dict[str, dict[str, Any]] = {}
+
+    for parent_dataset, is_template_dataset in parent_datasets:
+        jail_datasets = get_zfs_jail_datasets(parent_dataset)
+
+        for jail_name, info in jail_datasets.items():
+            mountpoint: str | None = info["mountpoint"]
+            mounted: bool = info["mounted"]
+
+            config_data = load_config_json(mountpoint, mounted)
+            # config.json is authoritative in modern iocage; ZFS properties serve as fallback
+            merged_properties = {**info["ioc_props"], **config_data}
+
+            # Match against FreeBSD kernel jail name (ioc-<name>, dots -> underscores) or root path
+            ioc_kernel_name = f"ioc-{jail_name.replace('.', '_')}"
+            root_path = (
+                os.path.normpath(os.path.join(mountpoint, "root"))
+                if mountpoint and mountpoint not in UNMOUNTABLE_MOUNTPOINTS
+                else None
+            )
+
+            jid = running_by_name.get(ioc_kernel_name)
+            if jid is None:
+                jid = running_by_name.get(jail_name)
+            if jid is None and root_path:
+                jid = running_by_path.get(root_path)
+            is_running = jid is not None
+
+            template_default = "1" if is_template_dataset else "0"
+            inventory[jail_name] = {
+                "jid": jid if is_running else "-",
+                "boot": "on" if is_truthy(merged_properties.get("boot", "off")) else "off",
+                "state": "up" if is_running else "down",
+                "type": merged_properties.get("type") or ("template" if is_template_dataset else "jail"),
+                "release": merged_properties.get("release") or "-",
+                "ip4": merged_properties.get("ip4_addr") or "-",
+                "ip6": merged_properties.get("ip6_addr") or "-",
+                "template": "yes" if is_truthy(merged_properties.get("template", template_default)) else "no",
+                "basejail": "yes" if is_truthy(merged_properties.get("basejail", "0")) else "no",
+                "iocage_properties": merged_properties,
+            }
+
+    return inventory
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Output FreeBSD iocage jail inventory as JSON.")
+    parser.add_argument("--pretty", action="store_true", help="Pretty-print JSON output.")
+    parser.add_argument(
+        "--include-templates",
+        action="store_true",
+        help="Also include templates under <pool>/iocage/templates.",
+    )
+    args = parser.parse_args()
+
+    inventory = build_inventory(include_templates=args.include_templates)
+    print(json.dumps(inventory, indent=2 if args.pretty else None))
+
+
+if __name__ == "__main__":
+    main()
