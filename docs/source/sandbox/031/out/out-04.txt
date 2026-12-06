@@ -2,14 +2,14 @@
 PLAY [Role vbotka.freebsd.iocage] **********************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [iocage_06]
 ok: [iocage_05]
-
-TASK [vbotka.freebsd_iocage : Facts: create directory /etc/ansible/facts.d] ****
 ok: [iocage_06]
-ok: [iocage_05]
 
-TASK [vbotka.freebsd_iocage : Facts: copy scipts to /etc/ansible/facts.d] ******
+TASK [vbotka.freebsd.iocage : Facts: create directory /etc/ansible/facts.d] ****
+ok: [iocage_05]
+ok: [iocage_06]
+
+TASK [vbotka.freebsd.iocage : Facts: copy scipts to /etc/ansible/facts.d] ******
 changed: [iocage_05] => (item={'key': 'iocage-zfs.fact', 'value': 'iocage.fact'})
 changed: [iocage_06] => (item={'key': 'iocage-zfs.fact', 'value': 'iocage.fact'})
 
