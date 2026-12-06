@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+
+"""Generate a JSON inventory of FreeBSD iocage jails on the active pool.
+
+Uses native Python and C bindings without spawning external binaries:
+  - libzfs (filesystems/py-libzfs) for pool and ZFS dataset inspection
+  - iocage_lib (sysutils/iocage) for jail configuration loading
+  - libc jail_get(2) via ctypes for running jail state and JID lookup
+
+Outputs a JSON object keyed by jail name containing summary fields
+(jid, boot, state, type, release, ip4, ip6, template, basejail) and the
+full merged iocage_properties dictionary.
+
+Options:
+    --pretty             Pretty-print the JSON output.
+    --include-templates  Include templates in <pool>/iocage/templates.
+"""
+
+from __future__ import annotations
+
+import argparse
+import ctypes
+import ctypes.util
+import errno
+import json
+import os
+import sys
+from pathlib import Path
+from typing import Any
+
+import libzfs
+from iocage_lib import ioc_json
+
+TRUTHY_VALUES = frozenset({"1", "yes", "true", "on"})
+UNMOUNTABLE_MOUNTPOINTS = frozenset({"", "-", "none", "legacy"})
+IOC_PROP_PREFIX = "org.freebsd.ioc:"
+MAXHOSTNAMELEN = 256
+MAXPATHLEN = 1024
+
+
+class _Iovec(ctypes.Structure):
+    """C struct iovec for FreeBSD jail_get(2)."""
+
+    _fields_ = [
+        ("iov_base", ctypes.c_void_p),
+        ("iov_len", ctypes.c_size_t),
+    ]
+
+
+def is_truthy(value: Any) -> bool:
+    """Evaluate iocage/ZFS boolean-like values."""
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in TRUTHY_VALUES
+
+
+def _is_local_or_received(prop: Any, dataset_name: str) -> bool:
+    """Return True if a ZFS property is set locally or received."""
+    source = getattr(prop, "source", None)
+    if source is None:
+        return True
+
+    prop_source_enum = getattr(libzfs, "PropertySource", None)
+    if prop_source_enum is not None and isinstance(source, prop_source_enum):
+        return source in (
+            prop_source_enum.LOCAL,
+            prop_source_enum.RECEIVED,
+        )
+
+    source_str = str(source).strip().lower()
+    return source_str in ("local", "received", "$recvd", dataset_name.lower())
+
+
+def get_active_pool(zfs: libzfs.ZFS) -> str | None:
+    """Find the active iocage zpool via libzfs, falling back to iocage_lib."""
+    try:
+        for pool in zfs.pools:
+            root_ds = pool.root_dataset
+            prop = root_ds.properties.get(f"{IOC_PROP_PREFIX}active")
+            if prop is None:
+                continue
+            if prop.value == "yes" and _is_local_or_received(prop, pool.name):
+                return str(pool.name)
+    except libzfs.ZFSException as exc:
+        print(f"Warning: libzfs pool lookup failed: {exc}", file=sys.stderr)
+
+    try:
+        pool = ioc_json.IOCJson(silent=True).json_get_value("pool")
+        if pool:
+            return str(pool)
+    except (Exception, SystemExit) as exc:
+        print(
+            f"Warning: iocage_lib pool lookup failed: {exc}",
+            file=sys.stderr,
+        )
+
+    return None
+
+
+def get_zfs_jail_datasets(
+    zfs: libzfs.ZFS,
+    parent_name: str,
+) -> dict[str, dict[str, Any]]:
+    """Fetch mount info and local org.freebsd.ioc:* props via libzfs."""
+    try:
+        parent_ds = zfs.get_dataset(parent_name)
+    except libzfs.ZFSException:
+        return {}
+
+    datasets: dict[str, dict[str, Any]] = {}
+    for child in parent_ds.children:
+        if child.type != libzfs.DatasetType.FILESYSTEM:
+            continue
+
+        ds_name = str(child.name)
+        jail_name = ds_name.rsplit("/", 1)[-1]
+        props = child.properties
+
+        mounted_prop = props.get("mounted")
+        mounted = mounted_prop is not None and mounted_prop.value == "yes"
+
+        mountpoint = child.mountpoint
+        if mountpoint is None:
+            mp_prop = props.get("mountpoint")
+            if mp_prop is not None:
+                mountpoint = mp_prop.value
+
+        ioc_props: dict[str, str] = {}
+        for prop_name, prop_obj in props.items():
+            if not prop_name.startswith(IOC_PROP_PREFIX):
+                continue
+            if _is_local_or_received(prop_obj, ds_name):
+                key = prop_name[len(IOC_PROP_PREFIX):]
+                ioc_props[key] = str(prop_obj.value)
+
+        datasets[jail_name] = {
+            "dataset": ds_name,
+            "mountpoint": str(mountpoint) if mountpoint is not None else None,
+            "mounted": mounted,
+            "ioc_props": ioc_props,
+        }
+
+    return datasets
+
+
+def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
+    """Query active FreeBSD jails directly via libc jail_get(2).
+
+    Returns lookup tables mapping jail name -> jid and normalized
+    root path -> jid.
+    """
+    by_name: dict[str, str] = {}
+    by_path: dict[str, str] = {}
+
+    libc_name = ctypes.util.find_library("c") or "libc.so.7"
+    try:
+        libc = ctypes.CDLL(libc_name, use_errno=True)
+        jail_get = libc.jail_get
+    except (OSError, AttributeError) as exc:
+        print(f"Warning: failed to load jail_get(2): {exc}", file=sys.stderr)
+        return by_name, by_path
+
+    jail_get.argtypes = [ctypes.POINTER(_Iovec), ctypes.c_uint, ctypes.c_int]
+    jail_get.restype = ctypes.c_int
+
+    key_lastjid = ctypes.create_string_buffer(b"lastjid")
+    key_name = ctypes.create_string_buffer(b"name")
+    key_path = ctypes.create_string_buffer(b"path")
+
+    val_lastjid = ctypes.c_int(0)
+    val_name = ctypes.create_string_buffer(MAXHOSTNAMELEN)
+    val_path = ctypes.create_string_buffer(MAXPATHLEN)
+
+    iov = (_Iovec * 6)(
+        _Iovec(ctypes.addressof(key_lastjid), len(key_lastjid)),
+        _Iovec(ctypes.addressof(val_lastjid), ctypes.sizeof(val_lastjid)),
+        _Iovec(ctypes.addressof(key_name), len(key_name)),
+        _Iovec(ctypes.addressof(val_name), len(val_name)),
+        _Iovec(ctypes.addressof(key_path), len(key_path)),
+        _Iovec(ctypes.addressof(val_path), len(val_path)),
+    )
+
+    while True:
+        # Clear output buffers so 'name' is not treated as a search key
+        ctypes.memset(val_name, 0, len(val_name))
+        ctypes.memset(val_path, 0, len(val_path))
+        ctypes.set_errno(0)
+
+        jid = jail_get(iov, 6, 0)
+        if jid < 0:
+            err = ctypes.get_errno()
+            if err != errno.ENOENT:
+                print(
+                    f"Warning: jail_get(2) failed: {os.strerror(err)}",
+                    file=sys.stderr,
+                )
+            break
+
+        jid_str = str(jid)
+        name = val_name.value.decode("utf-8", errors="replace")
+        path = val_path.value.decode("utf-8", errors="replace")
+
+        if name:
+            by_name[name] = jid_str
+        if path:
+            by_path[os.path.normpath(path)] = jid_str
+
+        val_lastjid.value = jid
+
+    return by_name, by_path
+
+
+def load_jail_config(mountpoint: str | None, mounted: bool) -> dict[str, Any]:
+    """Load jail config via iocage_lib.IOCJson, falling back to config.json."""
+    if not mounted or not mountpoint or mountpoint in UNMOUNTABLE_MOUNTPOINTS:
+        return {}
+
+    norm_mp = os.path.normpath(mountpoint)
+    try:
+        ioc_conf = ioc_json.IOCJson(
+            location=norm_mp,
+            checking_datasets=False,
+            silent=True,
+        )
+        conf, _ = ioc_conf.json_load()
+        if isinstance(conf, dict):
+            return conf
+    except (Exception, SystemExit) as exc:
+        print(
+            f"Warning: IOCJson failed for {norm_mp} ({exc}); "
+            "falling back to config.json",
+            file=sys.stderr,
+        )
+
+    config_file = Path(norm_mp) / "config.json"
+    if not config_file.is_file():
+        return {}
+
+    try:
+        with config_file.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"Warning: failed to read {config_file}: {exc}", file=sys.stderr)
+        return {}
+
+
+def build_inventory(include_templates: bool = False) -> dict[str, Any]:
+    """Build a dictionary describing all iocage jails on the active pool."""
+    inventory: dict[str, dict[str, Any]] = {}
+
+    with libzfs.ZFS() as zfs:
+        pool_name = get_active_pool(zfs)
+        if not pool_name:
+            return inventory
+
+        parent_datasets = [(f"{pool_name}/iocage/jails", False)]
+        if include_templates:
+            parent_datasets.append((f"{pool_name}/iocage/templates", True))
+
+        running_by_name, running_by_path = get_running_jails()
+
+        for parent_dataset, is_template_ds in parent_datasets:
+            jail_datasets = get_zfs_jail_datasets(zfs, parent_dataset)
+
+            for jail_name, info in jail_datasets.items():
+                mountpoint: str | None = info["mountpoint"]
+                mounted: bool = info["mounted"]
+
+                config_data = load_jail_config(mountpoint, mounted)
+                merged_props = {**info["ioc_props"], **config_data}
+
+                ioc_kernel_name = f"ioc-{jail_name.replace('.', '_')}"
+                root_path = None
+                if mountpoint and mountpoint not in UNMOUNTABLE_MOUNTPOINTS:
+                    root_path = os.path.normpath(
+                        os.path.join(mountpoint, "root")
+                    )
+
+                jid = running_by_name.get(ioc_kernel_name)
+                if jid is None:
+                    jid = running_by_name.get(jail_name)
+                if jid is None and root_path:
+                    jid = running_by_path.get(root_path)
+                is_running = jid is not None
+
+                default_type = "template" if is_template_ds else "jail"
+                template_default = "1" if is_template_ds else "0"
+                boot_on = is_truthy(merged_props.get("boot", "off"))
+                is_template = is_truthy(
+                    merged_props.get("template", template_default)
+                )
+                is_basejail = is_truthy(merged_props.get("basejail", "0"))
+
+                inventory[jail_name] = {
+                    "jid": jid if is_running else "-",
+                    "boot": "on" if boot_on else "off",
+                    "state": "up" if is_running else "down",
+                    "type": merged_props.get("type") or default_type,
+                    "release": merged_props.get("release") or "-",
+                    "ip4": merged_props.get("ip4_addr") or "-",
+                    "ip6": merged_props.get("ip6_addr") or "-",
+                    "template": "yes" if is_template else "no",
+                    "basejail": "yes" if is_basejail else "no",
+                    "iocage_properties": merged_props,
+                }
+
+    return inventory
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Output FreeBSD iocage jail inventory as JSON."
+    )
+    parser.add_argument(
+        "--pretty",
+        action="store_true",
+        help="Pretty-print JSON output.",
+    )
+    parser.add_argument(
+        "--include-templates",
+        action="store_true",
+        help="Also include templates under <pool>/iocage/templates.",
+    )
+    args = parser.parse_args()
+
+    inventory = build_inventory(include_templates=args.include_templates)
+    print(json.dumps(inventory, indent=2 if args.pretty else None))
+
+
+if __name__ == "__main__":
+    main()
