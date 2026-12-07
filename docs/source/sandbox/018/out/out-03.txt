@@ -1,30 +1,34 @@
-
-PLAY [iocage] ******************************************************************
-
-TASK [Clone basejail.] *********************************************************
-changed: [iocage_06] => (item={'name': 'test_151', 'clone_from': 'ansible-client'})
-changed: [iocage_06] => (item={'name': 'test_152', 'clone_from': 'ansible-client'})
-changed: [iocage_06] => (item={'name': 'test_153', 'clone_from': 'ansible-client'})
-
-TASK [Start clones.] ***********************************************************
-changed: [iocage_06] => (item=test_151)
-changed: [iocage_06] => (item=test_152)
-changed: [iocage_06] => (item=test_153)
-
-TASK [Create Ansible facts iocage_*] *******************************************
-ok: [iocage_06]
-
-TASK [Display jails.] **********************************************************
-ok: [iocage_06] => 
-    msg: |-
-        ansible-client None - 15.1-RELEASE-p1 down
-        log-server-01 11 vnet0|172.16.99.10/24 15.1-RELEASE-p1 up
-        test_151 33 epair0b|172.16.99.100 15.1-RELEASE-p1 up
-        test_152 34 epair0b|172.16.99.127 15.1-RELEASE-p1 up
-        test_153 35 epair0b|172.16.99.102 15.1-RELEASE-p1 up
-        www-01 12 epair0b|172.16.99.116 15.1-RELEASE-p1 up
-        www-02 13 epair0b|172.16.99.147 15.1-RELEASE-p1 up
-
-PLAY RECAP *********************************************************************
-iocage_06                  : ok=4    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-
+@all:
+  |--@ungrouped:
+  |--@state_down:
+  |  |--ansible-test
+  |  |--test_513
+  |  |--test_512
+  |  |--test_511
+  |  |--test_611
+  |  |--test_613
+  |  |--test_612
+  |  |--4b03db78
+  |  |--42479310
+  |  |--b95c4d61
+  |--@state_up:
+  |  |--repos
+  |  |--repos_devel
+  |  |--repos-devel
+  |--@vmm_iocage_06:
+  |  |--repos
+  |  |--repos_devel
+  |  |--test_611
+  |  |--test_613
+  |  |--test_612
+  |--@example_018:
+  |  |--test_513
+  |  |--test_512
+  |  |--test_511
+  |  |--test_611
+  |  |--test_613
+  |  |--test_612
+  |--@vmm_iocage_05:
+  |  |--test_513
+  |  |--test_512
+  |  |--test_511

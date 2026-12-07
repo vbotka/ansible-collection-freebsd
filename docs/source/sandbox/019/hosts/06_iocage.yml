@@ -2,7 +2,7 @@ plugin: vbotka.freebsd.iocage
 host: iocage_06
 user: admin
 sudo: true
-compose:
-  ansible_host: iocage_ip4
+get_properties: true
+inventory_hostname_tag: alias
 groups:
-  test_06: inventory_hostname.startswith('test')
+  test_NL: inventory_hostname.startswith('test')

@@ -1,11 +1,30 @@
-+------+----------------+------+-------+------+-----------------+-----------------------+-----+--------------+----------+
-| JID  |      NAME      | BOOT | STATE | TYPE |     RELEASE     |          IP4          | IP6 |   TEMPLATE   | BASEJAIL |
-+======+================+======+=======+======+=================+=======================+=====+==============+==========+
-| None | ansible-client | off  | down  | jail | 15.1-RELEASE-p1 | -                     | -   | -            | yes      |
-+------+----------------+------+-------+------+-----------------+-----------------------+-----+--------------+----------+
-| 11   | log-server-01  | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.10/24 | -   | ansible-init | no       |
-+------+----------------+------+-------+------+-----------------+-----------------------+-----+--------------+----------+
-| 12   | www-01         | on   | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.116 | -   | ansible-init | no       |
-+------+----------------+------+-------+------+-----------------+-----------------------+-----+--------------+----------+
-| 13   | www-02         | on   | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.147 | -   | ansible-init | no       |
-+------+----------------+------+-------+------+-----------------+-----------------------+-----+--------------+----------+
+
+PLAY [Create clones.] **********************************************************
+
+TASK [Clone from basejail.] ****************************************************
+changed: [iocage_05] => (item=test_511 ansible-test)
+changed: [iocage_06] => (item=test_611 ansible-test)
+changed: [iocage_05] => (item=test_512 ansible-test)
+changed: [iocage_06] => (item=test_612 ansible-test)
+changed: [iocage_05] => (item=test_513 ansible-test)
+changed: [iocage_06] => (item=test_613 ansible-test)
+
+TASK [Display lists of bases, plugins, templates, and jails.] ******************
+ok: [iocage_05] => 
+    msg: |-
+        [14.5-RELEASE]
+        []
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
+        [20386fc0, ansible-test, c405ca75, eb4ef1c6, repos, repos-devel]
+ok: [iocage_06] => 
+    msg: |-
+        [15.0-RELEASE, 15.1-RELEASE]
+        []
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos,
+          ansible-syslogng-client, ansible-syslogng-server]
+        ['42479310', 4b03db78, ansible-test, b95c4d61, repos, repos-devel]
+
+PLAY RECAP *********************************************************************
+iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+iocage_06                  : ok=2    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

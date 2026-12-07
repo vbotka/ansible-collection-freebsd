@@ -1,98 +1,17 @@
-all:
-  children:
-    ungrouped:
-      hosts:
-        ansible-client:
-          iocage_basejail: 'yes'
-          iocage_boot: 'off'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: None
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: down
-          iocage_template: '-'
-          iocage_type: jail
-        log-server-01:
-          iocage_basejail: 'no'
-          iocage_boot: 'on'
-          iocage_ip4: 172.16.99.10
-          iocage_ip4_dict:
-            ip4:
-            - ifc: vnet0
-              ip: 172.16.99.10
-              mask: '24'
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '11'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-init
-          iocage_type: jail
-        test_151:
-          iocage_basejail: 'yes'
-          iocage_boot: 'off'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '33'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-client
-          iocage_type: jail
-        test_152:
-          iocage_basejail: 'yes'
-          iocage_boot: 'off'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '34'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-client
-          iocage_type: jail
-        test_153:
-          iocage_basejail: 'yes'
-          iocage_boot: 'off'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '35'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-client
-          iocage_type: jail
-        www-01:
-          iocage_basejail: 'no'
-          iocage_boot: 'on'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '12'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-init
-          iocage_type: jail
-        www-02:
-          iocage_basejail: 'no'
-          iocage_boot: 'on'
-          iocage_ip4: '-'
-          iocage_ip4_dict:
-            ip4: []
-            msg: ''
-          iocage_ip6: '-'
-          iocage_jid: '13'
-          iocage_release: 15.1-RELEASE-p1
-          iocage_state: up
-          iocage_template: ansible-init
-          iocage_type: jail
+
+PLAY [Start jails in example 018.] *********************************************
+
+TASK [debug] *******************************************************************
+ok: [iocage_05] => 
+    msg: iocage start 20386fc0 c405ca75 eb4ef1c6
+ok: [iocage_06] => 
+    msg: iocage start 4b03db78 b95c4d61 42479310
+
+TASK [command] *****************************************************************
+changed: [iocage_05]
+changed: [iocage_06]
+
+PLAY RECAP *********************************************************************
+iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+iocage_06                  : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

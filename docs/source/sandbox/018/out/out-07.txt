@@ -1,35 +1,29 @@
 
-PLAY [all] *********************************************************************
+PLAY [Test jails in example_018] ***********************************************
 
 TASK [debug] *******************************************************************
-ok: [test_153] => 
+ok: [test_513] => 
     msg: |-
-        test_153 35 15.1-RELEASE-p1 - [] up ''
-ok: [log-server-01] => 
+        inv        id  hostuuid  ansible_host    iocage_tags
+        ----------------------------------------------------------------------------------------------
+        test_513   3   20386fc0  172.16.95.182   {alias: test_513, class: example_018, vmm: iocage_05}
+        test_512   4   c405ca75  172.16.95.183   {alias: test_512, class: example_018, vmm: iocage_05}
+        test_511   5   eb4ef1c6  172.16.95.184   {alias: test_511, class: example_018, vmm: iocage_05}
+        test_611   5   42479310  172.16.99.187   {alias: test_611, class: example_018, vmm: iocage_06}
+        test_613   3   4b03db78  172.16.99.132   {alias: test_613, class: example_018, vmm: iocage_06}
+        test_612   4   b95c4d61  172.16.99.160   {alias: test_612, class: example_018, vmm: iocage_06}
+
+TASK [debug] *******************************************************************
+ok: [test_513] => 
     msg: |-
-        log-server-01 11 15.1-RELEASE-p1 172.16.99.10 ['172.16.99.10'] up ''
-ok: [www-02] => 
-    msg: |-
-        www-02 13 15.1-RELEASE-p1 - [] up ''
-ok: [test_151] => 
-    msg: |-
-        test_151 33 15.1-RELEASE-p1 - [] up ''
-ok: [ansible-client] => 
-    msg: |-
-        ansible-client None 15.1-RELEASE-p1 - [] down ''
-ok: [www-01] => 
-    msg: |-
-        www-01 12 15.1-RELEASE-p1 - [] up ''
-ok: [test_152] => 
-    msg: |-
-        test_152 34 15.1-RELEASE-p1 - [] up ''
+        all: ['ansible-test', 'repos', 'test_513', 'test_512', 'test_511', 'repos_devel', 'test_611', 'test_613', 'test_612', 'repos-devel', '4b03db78', '42479310', 'b95c4d61']
+        ungrouped: []
+        state_down: ['ansible-test']
+        state_up: ['repos', 'test_513', 'test_512', 'test_511', 'repos_devel', 'test_611', 'test_613', 'test_612', 'repos-devel', '4b03db78', '42479310', 'b95c4d61']
+        vmm_iocage_06: ['repos', 'repos_devel', 'test_611', 'test_613', 'test_612']
+        example_018: ['test_513', 'test_512', 'test_511', 'test_611', 'test_613', 'test_612']
+        vmm_iocage_05: ['test_513', 'test_512', 'test_511']
 
 PLAY RECAP *********************************************************************
-ansible-client             : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-log-server-01              : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test_151                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test_152                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test_153                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-www-01                     : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-www-02                     : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+test_513                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

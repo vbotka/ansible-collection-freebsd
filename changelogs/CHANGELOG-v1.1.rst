@@ -16,6 +16,7 @@ Major Changes
 
 Minor Changes
 --------------
+* Inventory plugin iocage2 upgrade. Tested in sendbox 020 and 021.
 * Role iocage upgraded to 1.4.1
 * Add playbook pb_iocage_sanity_duplicate_jail_names
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names

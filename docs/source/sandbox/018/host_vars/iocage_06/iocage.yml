@@ -1,9 +1,15 @@
-properties:
-  bpf: 1
-  dhcp: 1
-  vnet: 1
+basejails:
+  ansible-test:
+    release: 15.1-RELEASE
 
 clones:
-  - {name: test_151, clone_from: ansible-client}
-  - {name: test_152, clone_from: ansible-client}
-  - {name: test_153, clone_from: ansible-client}
+  test_611:
+    clone_from: ansible-test
+  test_612:
+    clone_from: ansible-test
+  test_613:
+    clone_from: ansible-test
+
+properties:
+  dhcp: 1
+  vnet: 1

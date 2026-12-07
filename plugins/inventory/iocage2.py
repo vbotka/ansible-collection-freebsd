@@ -6,15 +6,22 @@ from __future__ import annotations
 
 DOCUMENTATION = r"""
 name: iocage2
-short_description: iocage_lib-powered iocage inventory source
+short_description: Native libzfs and iocage_lib C(iocage) inventory source
 version_added: 1.0.0
 author:
   - Vladimir Botka (@vbotka)
 requirements:
-  - python312, py312-iocage and py312-libzfs on the target host.
+  - Python (configured or discovered by Ansible) with C(py-iocage) and
+    C(py-libzfs) installed on the target host.
 description:
-  - Get inventory hosts from the iocage jail manager running on O(host) using native iocage_lib python modules.
-  - By default, O(host) is V(localhost). If O(host) is not V(localhost), the control node connects via SSH/sudo.
+  - Get inventory hosts from the iocage jail manager running on O(host)
+    using native C(libzfs), C(iocage_lib), and FreeBSD C(libc) C(jail_get(2))
+    bindings without invoking external binaries on the target host.
+  - Uses the Python interpreter configured or discovered by Ansible
+    (C(ansible_python_interpreter), C(interpreter_python), or
+    C(INTERPRETER_PYTHON_FALLBACK)).
+  - By default, O(host) is V(localhost). If O(host) is not V(localhost),
+    the control node connects via SSH/sudo.
   - Uses a configuration file ending in C(iocage2.yml) or C(iocage2.yaml).
 extends_documentation_fragment:
   - ansible.builtin.constructed
@@ -91,149 +98,361 @@ import json
 import os
 import re
 import shlex
-from subprocess import PIPE, Popen
+import shutil
+import subprocess
+import sys
 
+from ansible import constants as C
 from ansible.errors import AnsibleError, AnsibleParserError
 from ansible.module_utils.common.text.converters import to_text
 from ansible.plugins.inventory import BaseInventoryPlugin, Cacheable, Constructable
-from ansible.utils.display import Display
 
-display = Display()
+DISCOVERY_MODES = frozenset(
+    {"auto", "auto_silent", "auto_legacy", "auto_legacy_silent"}
+)
 
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# INLINED REMOTE ENGINE
-# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# INLINED REMOTE ENGINE (zero external binaries: libzfs + iocage_lib + libc)
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 REMOTE_ENGINE_CODE = r"""
-import json, os, subprocess, sys, traceback
+import base64
+import ctypes
+import ctypes.util
+import errno
+import json
+import os
+import sys
+import traceback
+from pathlib import Path
 
-def get_active_jids():
-    jids = {}
+TRUTHY_VALUES = frozenset({"1", "yes", "true", "on"})
+UNMOUNTABLE_MOUNTPOINTS = frozenset({"", "-", "none", "legacy", "readonly"})
+IOC_PROP_PREFIX = "org.freebsd.ioc:"
+MAXHOSTNAMELEN = 256
+MAXPATHLEN = 1024
+
+
+class _Iovec(ctypes.Structure):
+    _fields_ = [
+        ("iov_base", ctypes.c_void_p),
+        ("iov_len", ctypes.c_size_t),
+    ]
+
+
+def is_truthy(value):
+    if isinstance(value, bool):
+        return value
+    return str(value).strip().lower() in TRUTHY_VALUES
+
+
+def is_local_or_received(libzfs, prop, dataset_name):
+    source = getattr(prop, "source", None)
+    if source is None:
+        return True
+    prop_source_enum = getattr(libzfs, "PropertySource", None)
+    if prop_source_enum is not None and isinstance(source, prop_source_enum):
+        return source in (
+            prop_source_enum.LOCAL,
+            prop_source_enum.RECEIVED,
+        )
+    source_str = str(source).strip().lower()
+    return source_str in ("local", "received", "$recvd", dataset_name.lower())
+
+
+def get_running_jails(warnings):
+    by_name = {}
+    by_path = {}
+
+    libc_name = ctypes.util.find_library("c") or "libc.so.7"
     try:
-        out = subprocess.check_output(["jls", "-h", "jid", "name", "path"], text=True)
-        lines = out.strip().split("\n")[1:]
-        for line in lines:
-            p = line.split()
-            if len(p) >= 3:
-                jid, k_name, path = p[0], p[1], p[2]
-                jids[path] = jid
-                jids[k_name] = jid
-                if k_name.startswith("iocage-"):
-                    jids[k_name.replace("iocage-", "")] = jid
-    except Exception:
-        pass
-    return jids
+        libc = ctypes.CDLL(libc_name, use_errno=True)
+        jail_get = libc.jail_get
+    except (OSError, AttributeError) as exc:
+        warnings.append(f"failed to load jail_get(2): {exc}")
+        return by_name, by_path
+
+    jail_get.argtypes = [ctypes.POINTER(_Iovec), ctypes.c_uint, ctypes.c_int]
+    jail_get.restype = ctypes.c_int
+
+    key_lastjid = ctypes.create_string_buffer(b"lastjid")
+    key_name = ctypes.create_string_buffer(b"name")
+    key_path = ctypes.create_string_buffer(b"path")
+
+    val_lastjid = ctypes.c_int(0)
+    val_name = ctypes.create_string_buffer(MAXHOSTNAMELEN)
+    val_path = ctypes.create_string_buffer(MAXPATHLEN)
+
+    iov = (_Iovec * 6)(
+        _Iovec(ctypes.addressof(key_lastjid), len(key_lastjid)),
+        _Iovec(ctypes.addressof(val_lastjid), ctypes.sizeof(val_lastjid)),
+        _Iovec(ctypes.addressof(key_name), len(key_name)),
+        _Iovec(ctypes.addressof(val_name), len(val_name)),
+        _Iovec(ctypes.addressof(key_path), len(key_path)),
+        _Iovec(ctypes.addressof(val_path), len(val_path)),
+    )
+
+    while True:
+        ctypes.memset(val_name, 0, len(val_name))
+        ctypes.memset(val_path, 0, len(val_path))
+        ctypes.set_errno(0)
+
+        jid = jail_get(iov, 6, 0)
+        if jid < 0:
+            err = ctypes.get_errno()
+            if err != errno.ENOENT:
+                warnings.append(f"jail_get(2) failed: {os.strerror(err)}")
+            break
+
+        jid_str = str(jid)
+        name = val_name.value.decode("utf-8", errors="replace")
+        path = val_path.value.decode("utf-8", errors="replace")
+
+        if name:
+            by_name[name] = jid_str
+        if path:
+            by_path[os.path.normpath(path)] = jid_str
+
+        val_lastjid.value = jid
+
+    return by_name, by_path
+
+
+def get_active_pool(libzfs, ioc_json_mod, zfs, warnings):
+    pools = list(zfs.pools)
+
+    # 1. Preferred: org.freebsd.ioc:active=yes set locally/received on pool
+    try:
+        for pool in pools:
+            prop = pool.root_dataset.properties.get(f"{IOC_PROP_PREFIX}active")
+            if prop is None:
+                continue
+            if prop.value == "yes" and is_local_or_received(libzfs, prop, pool.name):
+                return str(pool.name)
+    except libzfs.ZFSException as exc:
+        warnings.append(f"libzfs active pool property check failed: {exc}")
+
+    # 2. Fallback: iocage_lib
+    try:
+        pool = ioc_json_mod.IOCJson(silent=True).json_get_value("pool")
+        if pool:
+            return str(pool)
+    except (Exception, SystemExit) as exc:
+        warnings.append(f"iocage_lib pool lookup failed: {exc}")
+
+    # 3. Last resort: first pool containing an <pool>/iocage dataset
+    for pool in pools:
+        try:
+            zfs.get_dataset(f"{pool.name}/iocage")
+            return str(pool.name)
+        except libzfs.ZFSException:
+            continue
+
+    return None
+
+
+def load_jail_config(ioc_json_mod, mountpoint, mounted, warnings):
+    if not mounted or not mountpoint or mountpoint in UNMOUNTABLE_MOUNTPOINTS:
+        return {}
+
+    norm_mp = os.path.normpath(mountpoint)
+    try:
+        ioc_conf = ioc_json_mod.IOCJson(
+            location=norm_mp,
+            checking_datasets=False,
+            silent=True,
+        )
+        conf, _ = ioc_conf.json_load()
+        if isinstance(conf, dict):
+            return conf
+    except (Exception, SystemExit) as exc:
+        warnings.append(
+            f"IOCJson failed for {norm_mp} ({exc}); falling back to config.json"
+        )
+
+    config_file = Path(norm_mp) / "config.json"
+    if not config_file.is_file():
+        return {}
+
+    try:
+        with config_file.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {}
+    except (OSError, json.JSONDecodeError) as exc:
+        warnings.append(f"failed to read {config_file}: {exc}")
+        return {}
+
+
+def read_hooks(mountpoint, mounted, hooks_results):
+    if not hooks_results:
+        return None
+    if not mounted or not mountpoint or mountpoint in UNMOUNTABLE_MOUNTPOINTS:
+        return ["-"] * len(hooks_results)
+
+    root_dir = Path(os.path.normpath(mountpoint)) / "root"
+    values = []
+    for hook in hooks_results:
+        hook_file = root_dir / str(hook).lstrip("/")
+        try:
+            values.append(hook_file.read_text(encoding="utf-8", errors="replace").strip())
+        except OSError:
+            values.append("-")
+    return values
+
+
+def resolve_template(all_props, origin_str):
+    for key in ("source_template", "cloned_from"):
+        val = all_props.get(key)
+        if val and str(val).strip().lower() not in (
+            "none", "", "-", "null", "false", "0", "1", "true"
+        ):
+            return str(val).strip()
+
+    if "/iocage/templates/" in origin_str:
+        return origin_str.split("/iocage/templates/", 1)[1].split("@", 1)[0]
+    if "/iocage/jails/" in origin_str:
+        return origin_str.split("/iocage/jails/", 1)[1].split("@", 1)[0]
+
+    notes_val = str(all_props.get("notes", "")).strip()
+    if "template=" in notes_val:
+        tags = dict(
+            tag.split("=", 1) for tag in notes_val.split() if "=" in tag
+        )
+        if "template" in tags:
+            return tags["template"]
+
+    return "-"
+
 
 def main():
+    warnings = []
+    cfg = {}
+    if len(sys.argv) > 1 and sys.argv[1]:
+        cfg = json.loads(base64.b64decode(sys.argv[1]).decode("utf-8"))
+    hooks_results = cfg.get("hooks_results") or []
+
     try:
         import libzfs
-        from iocage_lib.ioc_json import IOCJson
+        from iocage_lib import ioc_json as ioc_json_mod
 
-        zfs = libzfs.ZFS()
-        pool_name = None
+        with libzfs.ZFS() as zfs:
+            pool_name = get_active_pool(libzfs, ioc_json_mod, zfs, warnings)
+            if not pool_name:
+                print(json.dumps({"pool": None, "jails": {}, "warnings": warnings}))
+                return
 
-        for p in zfs.pools:
             try:
-                zfs.get_dataset(f"{p.name}/iocage")
-                pool_name = p.name
-                break
+                jails_ds = zfs.get_dataset(f"{pool_name}/iocage/jails")
             except libzfs.ZFSException:
-                continue
+                print(json.dumps({"pool": pool_name, "jails": {}, "warnings": warnings}))
+                return
 
-        if not pool_name:
-            print(json.dumps({"pool": None, "jails": {}}))
-            return
+            running_by_name, running_by_path = get_running_jails(warnings)
+            jails_map = {}
 
-        try:
-            jails_ds = zfs.get_dataset(f"{pool_name}/iocage/jails")
-        except libzfs.ZFSException:
-            print(json.dumps({"pool": pool_name, "jails": {}}))
-            return
+            for child in jails_ds.children:
+                if child.type != libzfs.DatasetType.FILESYSTEM:
+                    continue
 
-        jids = get_active_jids()
-        jails_map = {}
+                ds_name = str(child.name)
+                name = ds_name.rsplit("/", 1)[-1]
+                if not name or name in ("jails", "templates", "+"):
+                    continue
 
-        for child in jails_ds.children:
-            name = child.name.split("/")[-1]
-            if not name or name in ["jails", "templates", "+"]:
-                continue
+                props = child.properties
+                mounted_prop = props.get("mounted")
+                mounted = mounted_prop is not None and mounted_prop.value == "yes"
 
-            mp = child.properties["mountpoint"].value
-            if not mp or mp in ["none", "readonly", "-"]:
-                mp = f"/{pool_name}/iocage/jails/{name}"
+                mp = child.mountpoint
+                if mp is None:
+                    mp_prop = props.get("mountpoint")
+                    if mp_prop is not None:
+                        mp = mp_prop.value
+                mp = str(mp) if mp is not None else None
 
-            all_props = {}
-            try:
-                ioc_json = IOCJson(location=mp)
-                all_props = ioc_json.json_get_value("all")
-            except Exception:
-                pass
+                zfs_ioc_props = {}
+                for prop_name, prop_obj in props.items():
+                    if not prop_name.startswith(IOC_PROP_PREFIX):
+                        continue
+                    if is_local_or_received(libzfs, prop_obj, ds_name):
+                        key = prop_name[len(IOC_PROP_PREFIX):]
+                        zfs_ioc_props[key] = str(prop_obj.value)
 
-            if not isinstance(all_props, dict):
-                all_props = {}
+                config_data = load_jail_config(ioc_json_mod, mp, mounted, warnings)
+                all_props = {**zfs_ioc_props, **config_data}
 
-            # Parse template from ZFS origin or property keys
-            tpl = "-"
-            origin_str = ""
-            try:
-                if "origin" in child.properties:
-                    origin_str = str(child.properties["origin"].value)
-            except Exception:
-                pass
+                origin_prop = props.get("origin")
+                origin_str = str(origin_prop.value) if origin_prop is not None else ""
+                tpl = resolve_template(all_props, origin_str)
 
-            for tk in ["source_template", "cloned_from"]:
-                tv = all_props.get(tk)
-                if tv and str(tv).strip().lower() not in ["none", "", "-", "null", "false", "0", "1", "true"]:
-                    tpl = str(tv).strip()
-                    break
+                uuid = str(all_props.get("host_hostuuid") or name)
+                ioc_kernel_name = f"ioc-{name.replace('.', '_')}"
+                ioc_kernel_uuid = f"ioc-{uuid.replace('.', '_')}"
+                root_p = None
+                if mp and mp not in UNMOUNTABLE_MOUNTPOINTS:
+                    root_p = os.path.normpath(os.path.join(mp, "root"))
 
-            if tpl == "-":
-                if "/iocage/templates/" in origin_str:
-                    tpl = origin_str.split("/iocage/templates/")[1].split("@")[0]
-                elif "/iocage/jails/" in origin_str:
-                    tpl = origin_str.split("/iocage/jails/")[1].split("@")[0]
+                jid = running_by_name.get(ioc_kernel_name)
+                if jid is None:
+                    jid = running_by_name.get(ioc_kernel_uuid)
+                if jid is None:
+                    jid = running_by_name.get(name)
+                if jid is None:
+                    jid = running_by_name.get(uuid)
+                if jid is None and root_p:
+                    jid = running_by_path.get(root_p)
+
+                is_running = jid is not None
+                state_str = "up" if is_running else "down"
+                jid_str = jid if is_running else "None"
+
+                boot = "on" if is_truthy(all_props.get("boot", "0")) else "off"
+                base = "yes" if is_truthy(all_props.get("basejail", "0")) else "no"
+
+                raw_type = all_props.get("type", "jail")
+                if str(raw_type).lower() in ("filesystem", "none", "", "-"):
+                    jail_type = "jail"
                 else:
-                    notes_val = str(all_props.get("notes", "")).strip()
-                    if "template=" in notes_val:
-                        tags = dict(tag.split("=", 1) for tag in notes_val.split() if "=" in tag)
-                        if "template" in tags:
-                            tpl = tags["template"]
+                    jail_type = str(raw_type)
 
-            root_p = os.path.join(mp, "root")
-            uuid = all_props.get("host_hostuuid", name)
-            jid = jids.get(mp, jids.get(root_p, jids.get(name, jids.get(uuid, "None"))))
-            state_str = "up" if jid != "None" else "down"
+                raw_ip6 = str(all_props.get("ip6_addr", "-")).strip()
+                if raw_ip6.lower() in ("none", "none,none", "", "null"):
+                    clean_ip6 = "-"
+                else:
+                    clean_ip6 = raw_ip6
 
-            boot = "on" if str(all_props.get("boot", "0")).lower() in ["1", "on", "yes", "true"] else "off"
-            base = "yes" if str(all_props.get("basejail", "0")).lower() in ["1", "on", "yes", "true"] else "no"
+                all_props["state"] = state_str
+                all_props["boot"] = "1" if boot == "on" else "0"
+                all_props["type"] = jail_type
 
-            raw_type = all_props.get("type", "jail")
-            jail_type = "jail" if str(raw_type).lower() in ["filesystem", "none", "", "-"] else str(raw_type)
+                entry = {
+                    "jid": jid_str,
+                    "boot": boot,
+                    "state": state_str,
+                    "type": jail_type,
+                    "release": str(all_props.get("release", "-")),
+                    "raw_ip4": str(all_props.get("ip4_addr", "-")),
+                    "ip6": clean_ip6,
+                    "template": tpl,
+                    "basejail": base,
+                    "properties": {str(k): str(v) for k, v in all_props.items()},
+                }
 
-            raw_ip6 = str(all_props.get("ip6_addr", "-")).strip()
-            clean_ip6 = "-" if raw_ip6.lower() in ["none", "none,none", "", "null"] else raw_ip6
+                hooks = read_hooks(mp, mounted, hooks_results)
+                if hooks is not None:
+                    entry["hooks"] = hooks
 
-            all_props["state"] = state_str
-            all_props["boot"] = "1" if boot == "on" else "0"
-            all_props["type"] = jail_type
+                jails_map[name] = entry
 
-            jails_map[name] = {
-                "jid": jid,
-                "boot": boot,
-                "state": state_str,
-                "type": jail_type,
-                "release": str(all_props.get("release", "-")),
-                "raw_ip4": str(all_props.get("ip4_addr", "-")),
-                "ip6": clean_ip6,
-                "template": tpl,
-                "basejail": base,
-                "properties": {str(k): str(v) for k, v in all_props.items()}
-            }
+        print(json.dumps({"pool": pool_name, "jails": jails_map, "warnings": warnings}))
+    except ImportError as exc:
+        print(json.dumps({
+            "error": f"Failed to import required libraries on target host: {exc}"
+        }))
+    except Exception as exc:
+        print(json.dumps({
+            "error": f"Remote engine exception: {exc}\n{traceback.format_exc()}"
+        }))
 
-        print(json.dumps({"pool": pool_name, "jails": jails_map}))
-    except ImportError as e:
-        print(json.dumps({"error": f"Failed to import required libraries on target host: {str(e)}"}))
-    except Exception as e:
-        print(json.dumps({"error": f"Remote engine exception: {str(e)}\n{traceback.format_exc()}"}))
 
 if __name__ == "__main__":
     main()
@@ -243,12 +462,11 @@ if __name__ == "__main__":
 def _parse_ip4(ip4_str, default_ifc="dhcp"):
     """Format IPv4 address into the standard iocage_ip4_dict structure."""
     iocage_ip4_dict = {"ip4": [], "msg": ""}
-    if not ip4_str or ip4_str in ["-", "none", "DHCP"]:
+    if not ip4_str or ip4_str in ("-", "none", "DHCP"):
         return iocage_ip4_dict
 
-    items = ip4_str.split(",")
-    for item in items:
-        if re.match(r"^\w+\|(?:[0-9]{1,3}\.){3}[0-9]{1,3}.*$", item):
+    for item in ip4_str.split(","):
+        if re.match(r"^[\w.:-]+\|(?:[0-9]{1,3}\.){3}[0-9]{1,3}.*$", item):
             parts = re.split(r"\||/", item)
             if len(parts) == 3:
                 iocage_ip4_dict["ip4"].append(
@@ -259,7 +477,6 @@ def _parse_ip4(ip4_str, default_ifc="dhcp"):
                     {"ifc": parts[0], "ip": parts[1], "mask": "-"}
                 )
         else:
-            # Handle plain IP strings (e.g. injected from dhclient hooks)
             clean_ip = item.strip()
             if re.match(r"^(?:[0-9]{1,3}\.){3}[0-9]{1,3}$", clean_ip):
                 iocage_ip4_dict["ip4"].append(
@@ -280,7 +497,8 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
                 valid = True
             else:
                 self.display.vvv(
-                    'Skipping due to inventory source not ending in "iocage2.yaml" nor "iocage2.yml"'
+                    "Skipping due to inventory source not ending in "
+                    '"iocage2.yaml" nor "iocage2.yml"'
                 )
         return valid
 
@@ -308,80 +526,194 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
 
         self.populate(results)
 
-    def get_inventory(self, path):
+    def _get_python_config(self, host):
+        """Read Ansible's configured Python interpreter and fallback list."""
+        host_vars = {}
+        all_group = self.inventory.groups.get("all")
+        if all_group is not None:
+            host_vars.update(all_group.get_vars())
+        host_obj = self.inventory.get_host(host)
+        if host_obj is not None:
+            host_vars.update(host_obj.get_vars())
+
+        interpreter = C.config.get_config_value(
+            "INTERPRETER_PYTHON", variables=host_vars
+        )
+        fallbacks = (
+            C.config.get_config_value("INTERPRETER_PYTHON_FALLBACK")
+            or ["python3"]
+        )
+        return interpreter, list(fallbacks)
+
+    def _build_remote_cmd(self, python_exec, b64_cfg):
         host = self.get_option("host")
+        user = self.get_option("user")
         sudo = self.get_option("sudo")
         sudo_preserve_env = self.get_option("sudo_preserve_env")
         env = self.get_option("env")
-        get_properties = self.get_option("get_properties")
-        hooks_results = self.get_option("hooks_results")
-        inventory_hostname_tag = self.get_option("inventory_hostname_tag")
-        inventory_hostname_required = self.get_option("inventory_hostname_required")
 
-        b64_code = base64.b64encode(REMOTE_ENGINE_CODE.encode("utf-8")).decode("utf-8")
-        python_exec = f"import base64; exec(base64.b64decode('{b64_code}').decode('utf-8'))"
-
+        interpreter, fallbacks = self._get_python_config(host)
         my_env = os.environ.copy()
         cmd_list = []
 
         if host == "localhost":
             my_env.update({str(k): str(v) for k, v in env.items()})
+            if not interpreter or interpreter in DISCOVERY_MODES:
+                search_path = my_env.get("PATH")
+                discovered = None
+                for candidate in fallbacks:
+                    found = shutil.which(candidate, path=search_path)
+                    if found:
+                        discovered = found
+                        break
+                interpreter = discovered or sys.executable
+                self.display.vvv(
+                    f"iocage2: discovered local Python interpreter: {interpreter}"
+                )
+
             if sudo:
                 cmd_list.extend(["sudo", "-n"])
                 if sudo_preserve_env:
                     cmd_list.append("--preserve-env")
-            cmd_list.extend(["python3.12", "-c", python_exec])
+            cmd_list.extend([interpreter, "-c", python_exec, b64_cfg])
+            return cmd_list, my_env
+
+        target = f"{user}@{host}" if user else host
+        cmd_list.extend(["ssh", target])
+
+        env_prefix = []
+        if env:
+            env_prefix.append("env")
+            env_prefix.extend(
+                f"{k}={shlex.quote(str(v))}" for k, v in env.items()
+            )
+
+        sudo_prefix = []
+        if sudo:
+            sudo_prefix.extend(["sudo", "-n"])
+            if sudo_preserve_env:
+                sudo_prefix.append("--preserve-env")
+
+        if interpreter and interpreter not in DISCOVERY_MODES:
+            remote_cmd = [
+                *env_prefix,
+                *sudo_prefix,
+                shlex.quote(interpreter),
+                "-c",
+                shlex.quote(python_exec),
+                b64_cfg,
+            ]
         else:
-            user = self.get_option("user")
-            cmd_list.extend(["ssh", f"{user}@{host}"])
+            candidates = " ".join(shlex.quote(c) for c in fallbacks)
+            exec_prefix = " ".join(sudo_prefix)
+            if exec_prefix:
+                exec_cmd = f'exec {exec_prefix} "$_py" -c "$1" "$2"'
+            else:
+                exec_cmd = 'exec "$_py" -c "$1" "$2"'
 
-            remote_cmd = []
-            if env:
-                remote_cmd.extend([f"{k}={v}" for k, v in env.items()])
-            if sudo:
-                remote_cmd.extend(["sudo", "-n"])
-                if sudo_preserve_env:
-                    remote_cmd.append("--preserve-env")
+            discover_script = (
+                f"for _p in {candidates}; do "
+                '_py=$(command -v "$_p" 2>/dev/null) && break; '
+                "done; "
+                '[ -n "$_py" ] || { '
+                'echo "No Python interpreter found on target host" >&2; '
+                "exit 127; }; "
+                f"{exec_cmd}"
+            )
+            remote_cmd = [
+                *env_prefix,
+                "/bin/sh",
+                "-c",
+                shlex.quote(discover_script),
+                "_",
+                shlex.quote(python_exec),
+                b64_cfg,
+            ]
 
-            remote_cmd.extend(["python3.12", "-c", shlex.quote(python_exec)])
-            cmd_list.append(" ".join(remote_cmd))
+        cmd_list.append(" ".join(remote_cmd))
+        return cmd_list, my_env
 
+    def get_inventory(self, path):
+        host = self.get_option("host")
+        get_properties = self.get_option("get_properties")
+        hooks_results = self.get_option("hooks_results") or []
+        inventory_hostname_tag = self.get_option("inventory_hostname_tag")
+        inventory_hostname_required = self.get_option(
+            "inventory_hostname_required"
+        )
+
+        b64_code = base64.b64encode(
+            REMOTE_ENGINE_CODE.encode("utf-8")
+        ).decode("ascii")
+        b64_cfg = base64.b64encode(
+            json.dumps({"hooks_results": hooks_results}).encode("utf-8")
+        ).decode("ascii")
+        python_exec = (
+            "import base64; "
+            f'exec(base64.b64decode("{b64_code}").decode("utf-8"), '
+            '{"__name__": "__main__"})'
+        )
+
+        cmd_list, my_env = self._build_remote_cmd(python_exec, b64_cfg)
+
+        t_stdout = ""
+        t_stderr = ""
         try:
-            p = Popen(cmd_list, stdout=PIPE, stderr=PIPE, env=my_env)
-            stdout, stderr = p.communicate()
+            proc = subprocess.run(
+                cmd_list,
+                capture_output=True,
+                env=my_env,
+                check=False,
+            )
+            t_stdout = to_text(
+                proc.stdout, errors="surrogate_or_strict"
+            ).strip()
+            t_stderr = to_text(
+                proc.stderr, errors="surrogate_or_strict"
+            ).strip()
 
-            t_stdout = to_text(stdout, errors="surrogate_or_strict").strip()
-            t_stderr = to_text(stderr, errors="surrogate_or_strict").strip()
-
-            if p.returncode != 0:
+            if proc.returncode != 0:
                 raise AnsibleError(
-                    f"Failed to run inventory engine (rc={p.returncode}).\nCommand: {' '.join(cmd_list)}\nStderr: {t_stderr}"
+                    f"Failed to run inventory engine (rc={proc.returncode}).\n"
+                    f"Command: {' '.join(cmd_list)}\nStderr: {t_stderr}"
                 )
 
             if not t_stdout:
                 raise AnsibleError(
-                    f"Inventory engine returned empty output.\nCommand: {' '.join(cmd_list)}\nStderr: {t_stderr}"
+                    "Inventory engine returned empty output.\n"
+                    f"Command: {' '.join(cmd_list)}\nStderr: {t_stderr}"
                 )
 
             remote_data = json.loads(t_stdout)
             if "error" in remote_data:
-                raise AnsibleError(f"Inventory engine error: {remote_data['error']}")
-        except json.JSONDecodeError as e:
+                raise AnsibleError(
+                    f"Inventory engine error: {remote_data['error']}"
+                )
+        except json.JSONDecodeError as exc:
             raise AnsibleError(
-                f"Invalid JSON received from inventory engine: {e}\nRaw output: {t_stdout}\nStderr: {t_stderr}"
-            ) from e
-        except Exception as e:
+                f"Invalid JSON received from inventory engine: {exc}\n"
+                f"Raw output: {t_stdout}\nStderr: {t_stderr}"
+            ) from exc
+        except AnsibleError:
+            raise
+        except Exception as exc:
             raise AnsibleParserError(
-                f"Failed to execute inventory engine on {host}: {e}"
-            ) from e
+                f"Failed to execute inventory engine on {host}: {exc}"
+            ) from exc
+
+        for warning in remote_data.get("warnings", []):
+            self.display.warning(f"iocage2 ({host}): {warning}")
 
         results = {"_meta": {"hostvars": {}}}
-        iocage_pool = remote_data.get("pool")
         jails_raw = remote_data.get("jails", {})
 
         for jail_name, info in jails_raw.items():
             ip4_dict = _parse_ip4(info["raw_ip4"])
-            clean_ip4 = (",".join([d["ip"] for d in ip4_dict["ip4"]]) if ip4_dict["ip4"] else "-")
+            clean_ip4 = (
+                ",".join(d["ip"] for d in ip4_dict["ip4"])
+                if ip4_dict["ip4"]
+                else "-"
+            )
 
             host_entry = {
                 "iocage_jid": info["jid"],
@@ -399,80 +731,56 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
             if get_properties:
                 host_entry["iocage_properties"] = info["properties"]
 
-            results["_meta"]["hostvars"][jail_name] = host_entry
+            if hooks_results and "hooks" in info:
+                iocage_hooks = info["hooks"]
+                host_entry["iocage_hooks"] = iocage_hooks
 
-        if hooks_results and iocage_pool:
-            for hostname in list(results["_meta"]["hostvars"].keys()):
-                iocage_hooks = []
-                for hook in hooks_results:
-                    hook_path = (f"/{iocage_pool}/iocage/jails/{hostname}/root{hook}")
-
-                    if host == "localhost":
-                        cmd_cat = []
-                        if sudo:
-                            cmd_cat.extend(["sudo", "-n"])
-                            if sudo_preserve_env:
-                                cmd_cat.append("--preserve-env")
-                        cmd_cat.extend(["cat", hook_path])
-                    else:
-                        user = self.get_option("user")
-                        cat_parts = [f"{k}={v}" for k, v in env.items()]
-                        if sudo:
-                            cat_parts.extend(["sudo", "-n"])
-                            if sudo_preserve_env:
-                                cat_parts.append("--preserve-env")
-                        cat_parts.extend(["cat", hook_path])
-                        cmd_cat = ["ssh", f"{user}@{host}", " ".join(cat_parts)]
-
-                    try:
-                        p = Popen(cmd_cat, stdout=PIPE, stderr=PIPE, env=my_env)
-                        stdout, stderr = p.communicate()
-                        if p.returncode != 0:
-                            iocage_hooks.append("-")
-                        else:
-                            iocage_hooks.append(
-                                to_text(
-                                    stdout, errors="surrogate_or_strict"
-                                ).strip()
-                            )
-                    except Exception:
-                        iocage_hooks.append("-")
-
-                results["_meta"]["hostvars"][hostname]["iocage_hooks"] = iocage_hooks
-
-                # If IP address could not be parsed from ip4_addr, resolve from hooks
-                current_ip4 = results["_meta"]["hostvars"][hostname]["iocage_ip4"]
-                if current_ip4 in ["-", "none", "DHCP"]:
+                if host_entry["iocage_ip4"] in ("-", "none", "DHCP"):
                     for idx, hook_res in enumerate(iocage_hooks):
                         if hook_res and hook_res != "-":
                             hook_def = hooks_results[idx]
-                            match = re.search(r"dhclient-hook\.address\.([a-zA-Z0-9]+)", hook_def)
+                            match = re.search(
+                                r"dhclient-hook\.address\.([a-zA-Z0-9._-]+)",
+                                hook_def,
+                            )
                             default_ifc = match.group(1) if match else "dhcp"
-                            parsed_hook_ip = _parse_ip4(hook_res, default_ifc=default_ifc)
+                            parsed_hook_ip = _parse_ip4(
+                                hook_res, default_ifc=default_ifc
+                            )
                             if parsed_hook_ip["ip4"]:
-                                results["_meta"]["hostvars"][hostname]["iocage_ip4_dict"] = parsed_hook_ip
-                                results["_meta"]["hostvars"][hostname]["iocage_ip4"] = ",".join(
-                                    [d["ip"] for d in parsed_hook_ip["ip4"]]
+                                host_entry["iocage_ip4_dict"] = parsed_hook_ip
+                                host_entry["iocage_ip4"] = ",".join(
+                                    d["ip"] for d in parsed_hook_ip["ip4"]
                                 )
                                 break
+
+            results["_meta"]["hostvars"][jail_name] = host_entry
 
         if inventory_hostname_tag:
             if not get_properties:
                 raise AnsibleError(
-                    "Jail properties are needed to use inventory_hostname_tag. Enable get_properties"
+                    "Jail properties are needed to use inventory_hostname_tag. "
+                    "Enable get_properties"
                 )
             update = {}
             for hostname, host_vars in results["_meta"]["hostvars"].items():
-                notes_str = host_vars.get("iocage_properties", {}).get("notes", "")
-                tags = dict(tag.split("=", 1) for tag in notes_str.split() if "=" in tag)
+                notes_str = host_vars.get("iocage_properties", {}).get(
+                    "notes", ""
+                )
+                tags = dict(
+                    tag.split("=", 1) for tag in notes_str.split() if "=" in tag
+                )
                 if inventory_hostname_tag in tags:
                     update[hostname] = tags[inventory_hostname_tag]
                 elif inventory_hostname_required:
                     raise AnsibleError(
-                        f"Mandatory tag {inventory_hostname_tag!r} is missing in the properties notes."
+                        f"Mandatory tag {inventory_hostname_tag!r} is missing "
+                        "in the properties notes."
                     )
             for hostname, alias in update.items():
-                results["_meta"]["hostvars"][alias] = results["_meta"]["hostvars"].pop(hostname)
+                results["_meta"]["hostvars"][alias] = (
+                    results["_meta"]["hostvars"].pop(hostname)
+                )
 
         return results
 
