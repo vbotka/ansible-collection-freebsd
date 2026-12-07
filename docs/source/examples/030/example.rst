@@ -139,13 +139,18 @@ Display custom fact script
 
 .. important::
 
-   The script needs ``/usr/local/bin/python``. Install ``lang/python``:
+   The script needs ``python3``. Install ``lang/python3``:
 
-   "This is a meta port to the Python interpreter and provides
-   symbolic links to bin/python, bin/pydoc, bin/idle and so on to allow
-   compatibility with version agnostic python scripts."
+   "This is a meta port to the Python 3.x interpreter and provides symbolic
+   links to bin/python3, bin/pydoc3, bin/idle3 and so on to allow compatibility
+   with minor version agnostic python scripts."
 
-   -- FreeBSD Ports Description (lang/python)
+   -- FreeBSD Ports Description (lang/python3)
+
+.. hint::
+
+   See other scripts for Ansible `custom facts`_ provided by the `role
+   vbotka.freebsd.iocage`_ in the directory ``files``.
 
 Playbook pb-test.yml
 ^^^^^^^^^^^^^^^^^^^^

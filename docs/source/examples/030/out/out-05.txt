@@ -1,28 +1,49 @@
-#!/usr/local/bin/python
+#!/usr/bin/env python3
+
+"""Generate a JSON summary of FreeBSD iocage lists on the active pool.
+
+Intended for use as an executable Ansible local fact script
+(ansible.builtin.setup with filter: ansible_local). Runs 'iocage list'
+with CRYPTOGRAPHY_OPENSSL_NO_LEGACY=1 to collect raw command output for
+jails, plugins, releases, and templates.
+
+Outputs a pretty-printed JSON object keyed by list category (jails,
+plugins, releases, templates) containing the stdout text of each
+'iocage list' invocation.
+"""
+
+from __future__ import annotations
 
 import json
 import os
-from subprocess import Popen, PIPE
+import subprocess
 
-data = {}
+IOCAGE_LIST_ARGS = {
+    "jails": ["--long"],
+    "plugins": ["--plugins"],
+    "releases": ["--release", "--header"],
+    "templates": ["--template", "--long"],
+}
 
-my_env = os.environ.copy()
-my_env.update({'CRYPTOGRAPHY_OPENSSL_NO_LEGACY': '1'})
 
-cmds = {'jails': ['--long'],
-        'plugins': ['--plugins'],
-        'releases': ['--release', '--header'],
-        'templates': ['--template', '--long']
-        }
+def main() -> None:
+    """Collect 'iocage list' outputs and print them as JSON."""
+    env = {**os.environ, "CRYPTOGRAPHY_OPENSSL_NO_LEGACY": "1"}
+    data: dict[str, str] = {}
 
-cmd = ['iocage', 'list']
+    for key, args in IOCAGE_LIST_ARGS.items():
+        result = subprocess.run(
+            ["iocage", "list", *args],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+        )
+        data[key] = result.stdout
 
-for list, attrs in cmds.items():
-    my_cmd = cmd + attrs
-    p = Popen(my_cmd, stdout=PIPE, stderr=PIPE, env=my_env)
-    stdout, stderr = p.communicate()
-    data[list] = stdout.decode("utf-8")
+    print(json.dumps(data, indent=2))
 
-json_formatted_str = json.dumps(data, indent=2)
 
-print(json_formatted_str)
+if __name__ == "__main__":
+    main()

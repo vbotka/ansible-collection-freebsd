@@ -23,7 +23,8 @@ Minor Changes
 * Docs. Update UG installation options.
 * Docs. Add UG chapter Dynamic inventory methods. Add sandbox 916.
 * Docs. UG best practice chapters moved to the dict best-practice.
-* Docs. UG update sandbox 030; add 031 and 032. Test custom fact iocage-\*.fact
+* Docs. UG update example and sandbox 030; add 932 and 933. Test custom fact
+  iocage-\*.fact
 
 Bugfixes
 --------

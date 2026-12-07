@@ -31,6 +31,8 @@
 929 Templates create all
 930 List of jails incl. properties.
 931 Filter combine_properties.
+932 Test custom fact script iocage-zfs.fact provided by role vbotka.freebsd.iocage
+933 Test custom fact script iocage-libs.fact provided by role vbotka.freebsd.iocage
 
 ## Notes
 
