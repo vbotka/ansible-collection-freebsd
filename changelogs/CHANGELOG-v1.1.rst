@@ -16,7 +16,7 @@ Major Changes
 
 Minor Changes
 --------------
-* Inventory plugin iocage2 upgrade. Tested in sendbox 020 and 021.
+* Inventory plugin iocage2 upgrade. Tested in sandbox 020 and 021.
 * Role iocage upgraded to 1.4.1
 * Add playbook pb_iocage_sanity_duplicate_jail_names
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names
@@ -26,6 +26,7 @@ Minor Changes
 * Docs. UG best practice chapters moved to the dict best-practice.
 * Docs. UG update example and sandbox 030; add 932 and 933. Test custom fact
   iocage-\*.fact
+* Docs. UG update examples 020 and 021. Tested inventory plugin iocage2 upgrade.
 
 Bugfixes
 --------

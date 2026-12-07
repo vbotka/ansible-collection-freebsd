@@ -2,42 +2,42 @@
 PLAY [Test connection.] ********************************************************
 
 TASK [command] *****************************************************************
+changed: [www_p3]
 changed: [db_p1]
+changed: [www_p2]
 changed: [db_p2]
 changed: [www_p1]
-changed: [www_p2]
-changed: [www_p3]
-changed: [db_d2]
-changed: [www_d2]
+changed: [db_d1]
 changed: [www_d1]
 changed: [www_d3]
-changed: [db_d1]
+changed: [db_d2]
+changed: [www_d2]
 
 TASK [debug] *******************************************************************
-ok: [www_p3] => 
+ok: [db_p1] => 
     msg: |-
         inv        hostname
         -------------------
-        www_p3     a82cdd6a
-        db_p2      b4366392
-        www_p2     d872adc6
-        db_p1      4f2fb435
-        www_p1     680e6eaa
-        db_d2      f91b6104
-        www_d3     fb3eaf11
-        db_d1      75aec436
-        www_d2     636c5a5c
-        www_d1     43e16879
+        db_p1      5ef504a8
+        db_p2      be38ce0d
+        www_p2     293cbad4
+        www_p1     e93af1a1
+        www_p3     72d13ef7
+        www_d1     cb41c21b
+        db_d1      61a11aae
+        www_d3     92275ac2
+        db_d2      230935f6
+        www_d2     ce071046
 
 PLAY RECAP *********************************************************************
 db_d1                      : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 db_d2                      : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-db_p1                      : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+db_p1                      : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 db_p2                      : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 www_d1                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 www_d2                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 www_d3                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 www_p1                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 www_p2                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-www_p3                     : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+www_p3                     : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
