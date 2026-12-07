@@ -2,11 +2,16 @@
 
 """Generate a JSON inventory of FreeBSD iocage jails on the active pool.
 
-Discovers the active iocage ZFS pool via the org.freebsd.ioc:active
-property (falling back to 'iocage get -p'), queries ZFS for jail
-datasets under <pool>/iocage/jails (and optionally templates), merges
-local/received org.freebsd.ioc:* properties with each jail's
-config.json, and resolves running state and JID via 'jls --libxo=json'.
+Intended for use as an executable Ansible local fact script
+(ansible.builtin.setup with filter: ansible_local). Discovers the active
+iocage ZFS pool via the org.freebsd.ioc:active property (falling back to
+'iocage get -p'), queries ZFS for jail datasets under
+<pool>/iocage/jails (and optionally templates), merges local/received
+org.freebsd.ioc:* properties with each jail's config.json, and resolves
+running state and JID via 'jls --libxo=json'.
+
+Warnings and errors are logged to syslog (LOG_DAEMON) and mirrored to
+stderr only when attached to an interactive terminal.
 
 Outputs a JSON object keyed by jail name containing summary fields
 (jid, boot, state, type, release, ip4, ip6, template, basejail) and the
@@ -21,15 +26,62 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import subprocess
 import sys
+import syslog
 from pathlib import Path
 from typing import Any
 
 TRUTHY_VALUES = frozenset({"1", "yes", "true", "on"})
 UNMOUNTABLE_MOUNTPOINTS = frozenset({"", "-", "none", "legacy"})
 IOC_PROP_PREFIX = "org.freebsd.ioc:"
+
+logger = logging.getLogger("iocage_fact")
+
+
+class _SyslogHandler(logging.Handler):
+    """Forward log records to FreeBSD syslog via libc syslog(3)."""
+
+    LEVEL_MAP = {
+        logging.DEBUG: syslog.LOG_DEBUG,
+        logging.INFO: syslog.LOG_INFO,
+        logging.WARNING: syslog.LOG_WARNING,
+        logging.ERROR: syslog.LOG_ERR,
+        logging.CRITICAL: syslog.LOG_CRIT,
+    }
+
+    def __init__(self, ident: str = "ansible-fact-iocage") -> None:
+        super().__init__()
+        syslog.openlog(ident, syslog.LOG_PID, syslog.LOG_DAEMON)
+
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            priority = self.LEVEL_MAP.get(record.levelno, syslog.LOG_WARNING)
+            syslog.syslog(priority, self.format(record))
+        except Exception:
+            self.handleError(record)
+
+
+def setup_logging() -> None:
+    """Configure syslog logging (plus stderr when run interactively)."""
+    if logger.handlers:
+        return
+
+    logger.setLevel(logging.WARNING)
+    logger.propagate = False
+
+    formatter = logging.Formatter("%(levelname)s: %(message)s")
+
+    syslog_handler = _SyslogHandler()
+    syslog_handler.setFormatter(formatter)
+    logger.addHandler(syslog_handler)
+
+    if sys.stderr.isatty():
+        stderr_handler = logging.StreamHandler(sys.stderr)
+        stderr_handler.setFormatter(formatter)
+        logger.addHandler(stderr_handler)
 
 
 def is_truthy(value: Any) -> bool:
@@ -40,7 +92,7 @@ def is_truthy(value: Any) -> bool:
 
 
 def run_command(cmd: list[str], timeout: int = 30) -> str | None:
-    """Run a command and return stdout, logging failures to stderr."""
+    """Run a command and return stdout, logging failures."""
     try:
         result = subprocess.run(
             cmd,
@@ -50,22 +102,33 @@ def run_command(cmd: list[str], timeout: int = 30) -> str | None:
             timeout=timeout,
         )
         return result.stdout
-    except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as exc:
-        print(f"Warning: command {' '.join(cmd)} failed: {exc}", file=sys.stderr)
+    except (
+        subprocess.CalledProcessError,
+        FileNotFoundError,
+        subprocess.TimeoutExpired,
+    ) as exc:
+        logger.warning("command '%s' failed: %s", " ".join(cmd), exc)
         return None
 
 
 def get_active_pool() -> str | None:
-    """
-    Find the active iocage zpool by checking ZFS property 'org.freebsd.ioc:active=yes'
-    directly, falling back to 'iocage get -p' if needed.
-    """
+    """Find the active iocage zpool via ZFS, falling back to 'iocage get -p'."""
     pools_out = run_command(["zpool", "list", "-H", "-o", "name"])
     if pools_out:
-        pools = [line.strip() for line in pools_out.splitlines() if line.strip()]
+        pools = [
+            line.strip() for line in pools_out.splitlines() if line.strip()
+        ]
         if pools:
             props_out = run_command(
-                ["zfs", "get", "-H", "-o", "name,source,value", f"{IOC_PROP_PREFIX}active", *pools]
+                [
+                    "zfs",
+                    "get",
+                    "-H",
+                    "-o",
+                    "name,source,value",
+                    f"{IOC_PROP_PREFIX}active",
+                    *pools,
+                ]
             )
             if props_out:
                 for line in props_out.splitlines():
@@ -86,10 +149,7 @@ def get_active_pool() -> str | None:
 
 
 def get_zfs_jail_datasets(parent_dataset: str) -> dict[str, dict[str, Any]]:
-    """
-    Fetch mount info and local/received org.freebsd.ioc:* properties for all direct
-    child filesystems of parent_dataset in a single ZFS call.
-    """
+    """Fetch mount info and local/received org.freebsd.ioc:* ZFS properties."""
     output = run_command(
         [
             "zfs",
@@ -135,17 +195,19 @@ def get_zfs_jail_datasets(parent_dataset: str) -> dict[str, dict[str, Any]]:
             entry["mountpoint"] = value
         elif prop == "mounted":
             entry["mounted"] = value == "yes"
-        elif prop.startswith(IOC_PROP_PREFIX) and source in ("local", "received"):
-            key = prop[len(IOC_PROP_PREFIX):]
-            entry["ioc_props"][key] = value
+        elif prop.startswith(IOC_PROP_PREFIX):
+            if source in ("local", "received"):
+                key = prop[len(IOC_PROP_PREFIX):]
+                entry["ioc_props"][key] = value
 
     return datasets
 
 
 def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
-    """
-    Query active FreeBSD jails using 'jls --libxo=json'.
-    Returns lookup tables mapping jail name -> jid and normalized path -> jid.
+    """Query active FreeBSD jails using 'jls --libxo=json'.
+
+    Returns lookup tables mapping jail name -> jid and normalized
+    path -> jid.
     """
     by_name: dict[str, str] = {}
     by_path: dict[str, str] = {}
@@ -158,7 +220,7 @@ def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
         data = json.loads(output)
         jails = data.get("jail-information", {}).get("jail", [])
     except (json.JSONDecodeError, AttributeError) as exc:
-        print(f"Warning: failed to parse jls JSON output: {exc}", file=sys.stderr)
+        logger.warning("failed to parse jls JSON output: %s", exc)
         return by_name, by_path
 
     for jail in jails:
@@ -192,11 +254,11 @@ def load_config_json(mountpoint: str | None, mounted: bool) -> dict[str, Any]:
             data = json.load(fh)
         return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"Warning: failed to read {config_file}: {exc}", file=sys.stderr)
+        logger.warning("failed to read %s: %s", config_file, exc)
         return {}
 
 
-def build_inventory(include_templates: bool = False) -> dict[str, dict[str, Any]]:
+def build_inventory(include_templates: bool = False) -> dict[str, Any]:
     """Build a dictionary describing all iocage jails on the active pool."""
     pool_name = get_active_pool()
     if not pool_name:
@@ -217,16 +279,14 @@ def build_inventory(include_templates: bool = False) -> dict[str, dict[str, Any]
             mounted: bool = info["mounted"]
 
             config_data = load_config_json(mountpoint, mounted)
-            # config.json is authoritative in modern iocage; ZFS properties serve as fallback
+            # config.json is authoritative; ZFS properties serve as fallback
             merged_properties = {**info["ioc_props"], **config_data}
 
-            # Match against FreeBSD kernel jail name (ioc-<name>, dots -> underscores) or root path
+            # Match kernel jail name (ioc-<name>, dots -> underscores) or path
             ioc_kernel_name = f"ioc-{jail_name.replace('.', '_')}"
-            root_path = (
-                os.path.normpath(os.path.join(mountpoint, "root"))
-                if mountpoint and mountpoint not in UNMOUNTABLE_MOUNTPOINTS
-                else None
-            )
+            root_path = None
+            if mountpoint and mountpoint not in UNMOUNTABLE_MOUNTPOINTS:
+                root_path = os.path.normpath(os.path.join(mountpoint, "root"))
 
             jid = running_by_name.get(ioc_kernel_name)
             if jid is None:
@@ -235,17 +295,24 @@ def build_inventory(include_templates: bool = False) -> dict[str, dict[str, Any]
                 jid = running_by_path.get(root_path)
             is_running = jid is not None
 
+            default_type = "template" if is_template_dataset else "jail"
             template_default = "1" if is_template_dataset else "0"
+            boot_on = is_truthy(merged_properties.get("boot", "off"))
+            is_template = is_truthy(
+                merged_properties.get("template", template_default)
+            )
+            is_basejail = is_truthy(merged_properties.get("basejail", "0"))
+
             inventory[jail_name] = {
                 "jid": jid if is_running else "-",
-                "boot": "on" if is_truthy(merged_properties.get("boot", "off")) else "off",
+                "boot": "on" if boot_on else "off",
                 "state": "up" if is_running else "down",
-                "type": merged_properties.get("type") or ("template" if is_template_dataset else "jail"),
+                "type": merged_properties.get("type") or default_type,
                 "release": merged_properties.get("release") or "-",
                 "ip4": merged_properties.get("ip4_addr") or "-",
                 "ip6": merged_properties.get("ip6_addr") or "-",
-                "template": "yes" if is_truthy(merged_properties.get("template", template_default)) else "no",
-                "basejail": "yes" if is_truthy(merged_properties.get("basejail", "0")) else "no",
+                "template": "yes" if is_template else "no",
+                "basejail": "yes" if is_basejail else "no",
                 "iocage_properties": merged_properties,
             }
 
@@ -253,8 +320,16 @@ def build_inventory(include_templates: bool = False) -> dict[str, dict[str, Any]
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Output FreeBSD iocage jail inventory as JSON.")
-    parser.add_argument("--pretty", action="store_true", help="Pretty-print JSON output.")
+    setup_logging()
+
+    parser = argparse.ArgumentParser(
+        description="Output FreeBSD iocage jail inventory as JSON."
+    )
+    parser.add_argument(
+        "--pretty",
+        action="store_true",
+        help="Pretty-print JSON output.",
+    )
     parser.add_argument(
         "--include-templates",
         action="store_true",

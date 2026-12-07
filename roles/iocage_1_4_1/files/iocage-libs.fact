@@ -2,10 +2,15 @@
 
 """Generate a JSON inventory of FreeBSD iocage jails on the active pool.
 
-Uses native Python and C bindings without spawning external binaries:
+Intended for use as an executable Ansible local fact script
+(ansible.builtin.setup with filter: ansible_local). Uses native Python
+and C bindings without spawning external binaries:
   - libzfs (filesystems/py-libzfs) for pool and ZFS dataset inspection
   - iocage_lib (sysutils/iocage) for jail configuration loading
   - libc jail_get(2) via ctypes for running jail state and JID lookup
+
+Warnings and errors are logged to syslog (LOG_DAEMON) and mirrored to
+stderr only when attached to an interactive terminal.
 
 Outputs a JSON object keyed by jail name containing summary fields
 (jid, boot, state, type, release, ip4, ip6, template, basejail) and the
@@ -23,8 +28,10 @@ import ctypes
 import ctypes.util
 import errno
 import json
+import logging
 import os
 import sys
+import syslog
 from pathlib import Path
 from typing import Any
 
@@ -37,6 +44,31 @@ IOC_PROP_PREFIX = "org.freebsd.ioc:"
 MAXHOSTNAMELEN = 256
 MAXPATHLEN = 1024
 
+logger = logging.getLogger("iocage_fact")
+
+
+class _SyslogHandler(logging.Handler):
+    """Forward log records to FreeBSD syslog via libc syslog(3)."""
+
+    LEVEL_MAP = {
+        logging.DEBUG: syslog.LOG_DEBUG,
+        logging.INFO: syslog.LOG_INFO,
+        logging.WARNING: syslog.LOG_WARNING,
+        logging.ERROR: syslog.LOG_ERR,
+        logging.CRITICAL: syslog.LOG_CRIT,
+    }
+
+    def __init__(self, ident: str = "ansible-fact-iocage") -> None:
+        super().__init__()
+        syslog.openlog(ident, syslog.LOG_PID, syslog.LOG_DAEMON)
+
+    def emit(self, record: logging.LogRecord) -> None:
+        try:
+            priority = self.LEVEL_MAP.get(record.levelno, syslog.LOG_WARNING)
+            syslog.syslog(priority, self.format(record))
+        except Exception:
+            self.handleError(record)
+
 
 class _Iovec(ctypes.Structure):
     """C struct iovec for FreeBSD jail_get(2)."""
@@ -45,6 +77,26 @@ class _Iovec(ctypes.Structure):
         ("iov_base", ctypes.c_void_p),
         ("iov_len", ctypes.c_size_t),
     ]
+
+
+def setup_logging() -> None:
+    """Configure syslog logging (plus stderr when run interactively)."""
+    if logger.handlers:
+        return
+
+    logger.setLevel(logging.WARNING)
+    logger.propagate = False
+
+    formatter = logging.Formatter("%(levelname)s: %(message)s")
+
+    syslog_handler = _SyslogHandler()
+    syslog_handler.setFormatter(formatter)
+    logger.addHandler(syslog_handler)
+
+    if sys.stderr.isatty():
+        stderr_handler = logging.StreamHandler(sys.stderr)
+        stderr_handler.setFormatter(formatter)
+        logger.addHandler(stderr_handler)
 
 
 def is_truthy(value: Any) -> bool:
@@ -82,17 +134,14 @@ def get_active_pool(zfs: libzfs.ZFS) -> str | None:
             if prop.value == "yes" and _is_local_or_received(prop, pool.name):
                 return str(pool.name)
     except libzfs.ZFSException as exc:
-        print(f"Warning: libzfs pool lookup failed: {exc}", file=sys.stderr)
+        logger.warning("libzfs pool lookup failed: %s", exc)
 
     try:
         pool = ioc_json.IOCJson(silent=True).json_get_value("pool")
         if pool:
             return str(pool)
     except (Exception, SystemExit) as exc:
-        print(
-            f"Warning: iocage_lib pool lookup failed: {exc}",
-            file=sys.stderr,
-        )
+        logger.warning("iocage_lib pool lookup failed: %s", exc)
 
     return None
 
@@ -157,7 +206,7 @@ def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
         libc = ctypes.CDLL(libc_name, use_errno=True)
         jail_get = libc.jail_get
     except (OSError, AttributeError) as exc:
-        print(f"Warning: failed to load jail_get(2): {exc}", file=sys.stderr)
+        logger.warning("failed to load jail_get(2): %s", exc)
         return by_name, by_path
 
     jail_get.argtypes = [ctypes.POINTER(_Iovec), ctypes.c_uint, ctypes.c_int]
@@ -190,10 +239,7 @@ def get_running_jails() -> tuple[dict[str, str], dict[str, str]]:
         if jid < 0:
             err = ctypes.get_errno()
             if err != errno.ENOENT:
-                print(
-                    f"Warning: jail_get(2) failed: {os.strerror(err)}",
-                    file=sys.stderr,
-                )
+                logger.warning("jail_get(2) failed: %s", os.strerror(err))
             break
 
         jid_str = str(jid)
@@ -226,10 +272,10 @@ def load_jail_config(mountpoint: str | None, mounted: bool) -> dict[str, Any]:
         if isinstance(conf, dict):
             return conf
     except (Exception, SystemExit) as exc:
-        print(
-            f"Warning: IOCJson failed for {norm_mp} ({exc}); "
-            "falling back to config.json",
-            file=sys.stderr,
+        logger.warning(
+            "IOCJson failed for %s (%s); falling back to config.json",
+            norm_mp,
+            exc,
         )
 
     config_file = Path(norm_mp) / "config.json"
@@ -241,7 +287,7 @@ def load_jail_config(mountpoint: str | None, mounted: bool) -> dict[str, Any]:
             data = json.load(fh)
         return data if isinstance(data, dict) else {}
     except (OSError, json.JSONDecodeError) as exc:
-        print(f"Warning: failed to read {config_file}: {exc}", file=sys.stderr)
+        logger.warning("failed to read %s: %s", config_file, exc)
         return {}
 
 
@@ -249,7 +295,13 @@ def build_inventory(include_templates: bool = False) -> dict[str, Any]:
     """Build a dictionary describing all iocage jails on the active pool."""
     inventory: dict[str, dict[str, Any]] = {}
 
-    with libzfs.ZFS() as zfs:
+    try:
+        zfs_ctx = libzfs.ZFS()
+    except libzfs.ZFSException as exc:
+        logger.error("failed to open libzfs handle: %s", exc)
+        return inventory
+
+    with zfs_ctx as zfs:
         pool_name = get_active_pool(zfs)
         if not pool_name:
             return inventory
@@ -309,6 +361,8 @@ def build_inventory(include_templates: bool = False) -> dict[str, Any]:
 
 
 def main() -> None:
+    setup_logging()
+
     parser = argparse.ArgumentParser(
         description="Output FreeBSD iocage jail inventory as JSON."
     )
