@@ -27,6 +27,7 @@ Minor Changes
 * Docs. UG update example and sandbox 030; add 932 and 933. Test custom fact
   iocage-\*.fact
 * Docs. UG update examples 020 and 021. Tested inventory plugin iocage2 upgrade.
+* Docs. UG update chapter 'Inventory vbotka.freebsd.iocage2'.
 
 Bugfixes
 --------
