@@ -16,6 +16,7 @@ Major Changes
 
 Minor Changes
 --------------
+* Role postinstall upgraded to 2.10.0
 * Inventory plugin iocage2 upgrade. Tested in sandbox 020 and 021.
 * Module cgetnet upgrade. Tested in example 302. Add sandbox 302.
 * Role iocage upgraded to 1.4.1
