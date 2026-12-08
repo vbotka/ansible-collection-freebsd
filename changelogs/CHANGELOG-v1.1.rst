@@ -28,6 +28,7 @@ Minor Changes
   iocage-\*.fact
 * Docs. UG update examples 020 and 021. Tested inventory plugin iocage2 upgrade.
 * Docs. UG update chapter 'Inventory vbotka.freebsd.iocage2'.
+* Docs. UG update chapter 'Best practice'.
 
 Bugfixes
 --------
