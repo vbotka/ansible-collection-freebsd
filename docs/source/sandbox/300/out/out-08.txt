@@ -2,23 +2,28 @@
 PLAY [Test module vbotka.freebsd.service. Get running jails sendmail rcvar(s).] ***
 
 TASK [Get sendmail rcvar(s).] **************************************************
-ok: [test-152]
-ok: [test-153]
-ok: [test-151]
+ok: [pkg-repo]
+ok: [repos-devel]
+ok: [repos]
+ok: [log-server-01]
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [test-152] => 
+ok: [repos-devel] => 
     out.rcvar:
         sendmail_enable: 'NO'
-ok: [test-153] => 
+ok: [pkg-repo] => 
     out.rcvar:
         sendmail_enable: 'NO'
-ok: [test-151] => 
+ok: [log-server-01] => 
+    out.rcvar:
+        sendmail_enable: 'NO'
+ok: [repos] => 
     out.rcvar:
         sendmail_enable: 'NO'
 
 PLAY RECAP *********************************************************************
-test-151                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test-152                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test-153                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+log-server-01              : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+pkg-repo                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+repos                      : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+repos-devel                : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

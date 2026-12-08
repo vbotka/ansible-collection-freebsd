@@ -1,10 +1,12 @@
 @all:
   |--@ungrouped:
   |--@state_up:
-  |  |--test-153
-  |  |--test-152
-  |  |--test-151
+  |  |--repos-devel
+  |  |--pkg-repo
+  |  |--log-server-01
+  |  |--repos
   |--@vmm_iocage_06:
-  |  |--test-153
-  |  |--test-152
-  |  |--test-151
+  |  |--repos-devel
+  |  |--pkg-repo
+  |  |--log-server-01
+  |  |--repos

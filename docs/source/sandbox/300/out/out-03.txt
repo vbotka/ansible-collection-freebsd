@@ -2,54 +2,68 @@
 PLAY [Test module vbotka.freebsd.service. Get running jails sshd rcvar.] *******
 
 TASK [Get sshd rcvar.] *********************************************************
-ok: [test-153]
-ok: [test-151]
-ok: [test-152]
+ok: [log-server-01]
+ok: [repos]
+ok: [repos-devel]
+ok: [pkg-repo]
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [test-152] => 
+ok: [pkg-repo] => 
     out.stdout: |-
         # sshd : Secure Shell Daemon
         #
-        sshd_enable="YES"
+        sshd_enable="NO"
         #   (default: "")
-ok: [test-153] => 
+ok: [repos] => 
     out.stdout: |-
         # sshd : Secure Shell Daemon
         #
-        sshd_enable="YES"
+        sshd_enable="NO"
         #   (default: "")
-ok: [test-151] => 
+ok: [repos-devel] => 
     out.stdout: |-
         # sshd : Secure Shell Daemon
         #
-        sshd_enable="YES"
+        sshd_enable="NO"
+        #   (default: "")
+ok: [log-server-01] => 
+    out.stdout: |-
+        # sshd : Secure Shell Daemon
+        #
+        sshd_enable="NO"
         #   (default: "")
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [test-152] => 
+ok: [pkg-repo] => 
     sshd_rcvar:
-        sshd_enable: 'YES'
-ok: [test-151] => 
+        sshd_enable: 'NO'
+ok: [repos] => 
     sshd_rcvar:
-        sshd_enable: 'YES'
-ok: [test-153] => 
+        sshd_enable: 'NO'
+ok: [repos-devel] => 
     sshd_rcvar:
-        sshd_enable: 'YES'
+        sshd_enable: 'NO'
+ok: [log-server-01] => 
+    sshd_rcvar:
+        sshd_enable: 'NO'
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [test-153] => 
+ok: [pkg-repo] => 
     out.rcvar:
-        sshd_enable: 'YES'
-ok: [test-152] => 
+        sshd_enable: 'NO'
+ok: [repos] => 
     out.rcvar:
-        sshd_enable: 'YES'
-ok: [test-151] => 
+        sshd_enable: 'NO'
+ok: [repos-devel] => 
     out.rcvar:
-        sshd_enable: 'YES'
+        sshd_enable: 'NO'
+ok: [log-server-01] => 
+    out.rcvar:
+        sshd_enable: 'NO'
 
 PLAY RECAP *********************************************************************
-test-151                   : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
-test-152                   : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
-test-153                   : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+log-server-01              : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+pkg-repo                   : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+repos                      : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+repos-devel                : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
 

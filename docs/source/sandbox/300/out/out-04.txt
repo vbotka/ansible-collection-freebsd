@@ -15,94 +15,118 @@ ok: [iocage_06] =>
         - iocage
         - list
         - --long
-        delta: '0:00:00.671509'
-        end: '2026-08-27 09:56:06.306458'
+        delta: '0:00:00.585350'
+        end: '2026-09-15 06:51:39.673278'
         failed: false
         msg: ''
         rc: 0
-        start: '2026-08-27 09:56:05.634949'
+        start: '2026-09-15 06:51:39.087928'
         stderr: ''
         stderr_lines: []
         stdout: |-
-            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-            | JID |   NAME   | BOOT | STATE | TYPE |     RELEASE     |          IP4          | IP6 |    TEMPLATE    | BASEJAIL |
-            +=====+==========+======+=======+======+=================+=======================+=====+================+==========+
-            | 23  | test-151 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.189 | -   | ansible-client | no       |
-            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-            | 24  | test-152 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.188 | -   | ansible-client | no       |
-            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-            | 22  | test-153 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.118 | -   | ansible-client | no       |
-            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+            | JID |     NAME      | BOOT | STATE | TYPE |     RELEASE     |          IP4          | IP6 |     TEMPLATE     | BASEJAIL |
+            +=====+===============+======+=======+======+=================+=======================+=====+==================+==========+
+            | 1   | log-server-01 | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.10/24 | -   | ansible-init     | no       |
+            +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+            | 2   | pkg-repo      | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.23/24 | -   | ansible-pkg-repo | no       |
+            +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+            | 3   | repos         | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.21/24 | -   | ansible-repos    | no       |
+            +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+            | 4   | repos-devel   | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.22/24 | -   | ansible-repos    | no       |
+            +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
         stdout_lines:
-        - +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-        - '| JID |   NAME   | BOOT | STATE | TYPE |     RELEASE     |          IP4          |
-            IP6 |    TEMPLATE    | BASEJAIL |'
-        - +=====+==========+======+=======+======+=================+=======================+=====+================+==========+
-        - '| 23  | test-151 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.189
-            | -   | ansible-client | no       |'
-        - +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-        - '| 24  | test-152 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.188
-            | -   | ansible-client | no       |'
-        - +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
-        - '| 22  | test-153 | off  | up    | jail | 15.1-RELEASE-p1 | epair0b|172.16.99.118
-            | -   | ansible-client | no       |'
-        - +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+        - +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+        - '| JID |     NAME      | BOOT | STATE | TYPE |     RELEASE     |          IP4          |
+            IP6 |     TEMPLATE     | BASEJAIL |'
+        - +=====+===============+======+=======+======+=================+=======================+=====+==================+==========+
+        - '| 1   | log-server-01 | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.10/24
+            | -   | ansible-init     | no       |'
+        - +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+        - '| 2   | pkg-repo      | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.23/24
+            | -   | ansible-pkg-repo | no       |'
+        - +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+        - '| 3   | repos         | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.21/24
+            | -   | ansible-repos    | no       |'
+        - +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
+        - '| 4   | repos-devel   | on   | up    | jail | 15.1-RELEASE-p1 | vnet0|172.16.99.22/24
+            | -   | ansible-repos    | no       |'
+        - +-----+---------------+------+-------+------+-----------------+-----------------------+-----+------------------+----------+
 
 TASK [ansible.builtin.debug] ***************************************************
 ok: [iocage_06] => 
     jails | to_yaml: |-
-        test-151:
+        log-server-01:
           basejail: 'no'
-          boot: 'off'
-          ip4: 172.16.99.189
+          boot: 'on'
+          ip4: 172.16.99.10
           ip4_dict:
             ip4:
-            - {ifc: epair0b, ip: 172.16.99.189, mask: '-'}
+            - {ifc: vnet0, ip: 172.16.99.10, mask: '24'}
             msg: ''
           ip6: '-'
-          jid: '23'
+          jid: '1'
+          name: log-server-01
           release: 15.1-RELEASE-p1
           state: up
-          template: ansible-client
+          template: ansible-init
           type: jail
-        test-152:
+        pkg-repo:
           basejail: 'no'
-          boot: 'off'
-          ip4: 172.16.99.188
+          boot: 'on'
+          ip4: 172.16.99.23
           ip4_dict:
             ip4:
-            - {ifc: epair0b, ip: 172.16.99.188, mask: '-'}
+            - {ifc: vnet0, ip: 172.16.99.23, mask: '24'}
             msg: ''
           ip6: '-'
-          jid: '24'
+          jid: '2'
+          name: pkg-repo
           release: 15.1-RELEASE-p1
           state: up
-          template: ansible-client
+          template: ansible-pkg-repo
           type: jail
-        test-153:
+        repos:
           basejail: 'no'
-          boot: 'off'
-          ip4: 172.16.99.118
+          boot: 'on'
+          ip4: 172.16.99.21
           ip4_dict:
             ip4:
-            - {ifc: epair0b, ip: 172.16.99.118, mask: '-'}
+            - {ifc: vnet0, ip: 172.16.99.21, mask: '24'}
             msg: ''
           ip6: '-'
-          jid: '22'
+          jid: '3'
+          name: repos
           release: 15.1-RELEASE-p1
           state: up
-          template: ansible-client
+          template: ansible-repos
+          type: jail
+        repos-devel:
+          basejail: 'no'
+          boot: 'on'
+          ip4: 172.16.99.22
+          ip4_dict:
+            ip4:
+            - {ifc: vnet0, ip: 172.16.99.22, mask: '24'}
+            msg: ''
+          ip6: '-'
+          jid: '4'
+          name: repos-devel
+          release: 15.1-RELEASE-p1
+          state: up
+          template: ansible-repos
           type: jail
 
 TASK [ansible.builtin.debug] ***************************************************
 ok: [iocage_06] => 
     jids | to_yaml: |-
-        ['23', '24', '22']
+        ['1', '2', '3', '4']
 
 TASK [Jails service sshd rcvar.] ***********************************************
-ok: [iocage_06] => (item=23)
-ok: [iocage_06] => (item=24)
-ok: [iocage_06] => (item=22)
+ok: [iocage_06] => (item=1)
+ok: [iocage_06] => (item=2)
+ok: [iocage_06] => (item=3)
+ok: [iocage_06] => (item=4)
 
 TASK [ansible.builtin.debug] ***************************************************
 ok: [iocage_06] => 
@@ -114,73 +138,95 @@ ok: [iocage_06] =>
         -   ansible_loop_var: item
             changed: false
             failed: false
-            item: '23'
+            item: '1'
             rc: 0
             rcvar:
-                sshd_enable: 'YES'
+                sshd_enable: 'NO'
             stderr: ''
             stderr_lines: []
             stdout: |-
                 # sshd : Secure Shell Daemon
                 #
-                sshd_enable="YES"
+                sshd_enable="NO"
                 #   (default: "")
             stdout_lines:
             - '# sshd : Secure Shell Daemon'
             - '#'
-            - sshd_enable="YES"
+            - sshd_enable="NO"
             - '#   (default: "")'
             - ''
         -   ansible_loop_var: item
             changed: false
             failed: false
-            item: '24'
+            item: '2'
             rc: 0
             rcvar:
-                sshd_enable: 'YES'
+                sshd_enable: 'NO'
             stderr: ''
             stderr_lines: []
             stdout: |-
                 # sshd : Secure Shell Daemon
                 #
-                sshd_enable="YES"
+                sshd_enable="NO"
                 #   (default: "")
             stdout_lines:
             - '# sshd : Secure Shell Daemon'
             - '#'
-            - sshd_enable="YES"
+            - sshd_enable="NO"
             - '#   (default: "")'
             - ''
         -   ansible_loop_var: item
             changed: false
             failed: false
-            item: '22'
+            item: '3'
             rc: 0
             rcvar:
-                sshd_enable: 'YES'
+                sshd_enable: 'NO'
             stderr: ''
             stderr_lines: []
             stdout: |-
                 # sshd : Secure Shell Daemon
                 #
-                sshd_enable="YES"
+                sshd_enable="NO"
                 #   (default: "")
             stdout_lines:
             - '# sshd : Secure Shell Daemon'
             - '#'
-            - sshd_enable="YES"
+            - sshd_enable="NO"
+            - '#   (default: "")'
+            - ''
+        -   ansible_loop_var: item
+            changed: false
+            failed: false
+            item: '4'
+            rc: 0
+            rcvar:
+                sshd_enable: 'NO'
+            stderr: ''
+            stderr_lines: []
+            stdout: |-
+                # sshd : Secure Shell Daemon
+                #
+                sshd_enable="NO"
+                #   (default: "")
+            stdout_lines:
+            - '# sshd : Secure Shell Daemon'
+            - '#'
+            - sshd_enable="NO"
             - '#   (default: "")'
             - ''
 
 TASK [ansible.builtin.debug] ***************************************************
 ok: [iocage_06] => 
     jid_rcvar:
-        '22':
-            sshd_enable: 'YES'
-        '23':
-            sshd_enable: 'YES'
-        '24':
-            sshd_enable: 'YES'
+        '1':
+            sshd_enable: 'NO'
+        '2':
+            sshd_enable: 'NO'
+        '3':
+            sshd_enable: 'NO'
+        '4':
+            sshd_enable: 'NO'
 
 PLAY RECAP *********************************************************************
 iocage_06                  : ok=7    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

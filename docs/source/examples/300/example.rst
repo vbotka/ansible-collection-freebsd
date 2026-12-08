@@ -10,8 +10,8 @@
 .. index::
    single: module vbotka.freebsd.service; Example 300
    single: vbotka.freebsd.service; Example 300
-   single: module community.general.ini; Example 300
-   single: community.general.ini; Example 300
+   single: filter community.general.jc; Example 300
+   single: community.general.jc; Example 300
 
 Use case
 ^^^^^^^^
@@ -36,9 +36,9 @@ Synopsis
 
   * In the playbook ``pb-test.yml``, display:
 
-    * ``sshd`` rcvar.
-    * ``sshd`` status.
-    * ``sshd`` synopsis.
+    * ``sshd`` ``rcvar``.
+    * ``sshd`` ``status``.
+    * ``sshd`` ``synopsis``.
     * Enabled services.
 
 Requirements
@@ -53,7 +53,7 @@ Notes
 
 .. seealso::
 
-   * `man service`_
+   * `man service(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^
