@@ -17,6 +17,7 @@ Major Changes
 Minor Changes
 --------------
 * Inventory plugin iocage2 upgrade. Tested in sandbox 020 and 021.
+* Module cgetnet upgrade. Tested in example 302. Add sandbox 302.
 * Role iocage upgraded to 1.4.1
 * Add playbook pb_iocage_sanity_duplicate_jail_names
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names

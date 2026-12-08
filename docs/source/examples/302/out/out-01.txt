@@ -66,16 +66,60 @@ ok: [iocage_05]
 TASK [Display result.] *********************************************************
 ok: [iocage_06] => 
     ansible_facts.cgetent.daemon:
+        copyright: /etc/COPYRIGHT
+        coredumpsize: unlimited
+        cputime: unlimited
+        datasize: unlimited
+        filesize: unlimited
+        ignoretime: false
+        kqueues: unlimited
+        maxproc: unlimited
         memorylocked: 128M
-        tc: default
+        memoryuse: unlimited
+        nologin: /var/run/nologin
+        openfiles: unlimited
+        passwd_format: sha512
+        path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+        priority: '0'
+        pseudoterminals: unlimited
+        sbsize: unlimited
+        setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+        stacksize: unlimited
+        swapuse: unlimited
+        umask: '022'
+        umtxp: unlimited
+        vmemoryuse: unlimited
+        welcome: /etc/motd
 ok: [iocage_05] => 
     ansible_facts.cgetent.daemon:
+        copyright: /etc/COPYRIGHT
+        coredumpsize: unlimited
+        cputime: unlimited
+        datasize: unlimited
+        filesize: unlimited
+        ignoretime: false
+        kqueues: unlimited
+        maxproc: unlimited
         memorylocked: 128M
-        tc: default
+        memoryuse: unlimited
+        nologin: /var/run/nologin
+        openfiles: unlimited
+        passwd_format: sha512
+        path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+        priority: '0'
+        pseudoterminals: unlimited
+        sbsize: unlimited
+        setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+        stacksize: unlimited
+        swapuse: unlimited
+        umask: '022'
+        umtxp: unlimited
+        vmemoryuse: unlimited
+        welcome: /etc/motd
 
 TASK [Fetch lp record from /etc/printcap] **************************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Display result.] *********************************************************
 ok: [iocage_05] => 
@@ -84,15 +128,37 @@ ok: [iocage_06] =>
     ansible_facts.cgetent.lp: null
 
 TASK [Fetch all records from /etc/login.conf] **********************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Display result.] *********************************************************
 ok: [iocage_05] => 
     ansible_facts.cgetent:
         daemon:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
             memorylocked: 128M
-            tc: default
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         default:
             copyright: /etc/COPYRIGHT
             coredumpsize: unlimited
@@ -119,11 +185,57 @@ ok: [iocage_05] =>
             vmemoryuse: unlimited
             welcome: /etc/motd
         dialer:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         haproxy:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 128M
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
             openfiles-cur: '524288'
             openfiles-max: '1048576'
-            tc: daemon
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         insecure:
             copyright: /etc/COPYRIGHT
             coredumpsize: 8M
@@ -148,26 +260,185 @@ ok: [iocage_05] =>
             vmemoryuse: 100M
             welcome: /etc/motd
         news:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         root:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
             ignorenologin: true
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
             memorylocked: unlimited
-            tc: default
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         russian|Russian Users Account:
             charset: UTF-8
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
             lang: ru_RU.UTF-8
-            tc: default
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         staff:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         standard:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         xuser:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
 ok: [iocage_06] => 
     ansible_facts.cgetent:
         daemon:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
             memorylocked: 128M
-            tc: default
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         default:
             copyright: /etc/COPYRIGHT
             coredumpsize: unlimited
@@ -194,11 +465,57 @@ ok: [iocage_06] =>
             vmemoryuse: unlimited
             welcome: /etc/motd
         dialer:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         haproxy:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 128M
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
             openfiles-cur: '524288'
             openfiles-max: '1048576'
-            tc: daemon
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         insecure:
             copyright: /etc/COPYRIGHT
             coredumpsize: 8M
@@ -223,21 +540,158 @@ ok: [iocage_06] =>
             vmemoryuse: 100M
             welcome: /etc/motd
         news:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         root:
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
             ignorenologin: true
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
             memorylocked: unlimited
-            tc: default
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         russian|Russian Users Account:
             charset: UTF-8
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
             lang: ru_RU.UTF-8
-            tc: default
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         staff:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         standard:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
         xuser:
-            tc: default
+            copyright: /etc/COPYRIGHT
+            coredumpsize: unlimited
+            cputime: unlimited
+            datasize: unlimited
+            filesize: unlimited
+            ignoretime: false
+            kqueues: unlimited
+            maxproc: unlimited
+            memorylocked: 64K
+            memoryuse: unlimited
+            nologin: /var/run/nologin
+            openfiles: unlimited
+            passwd_format: sha512
+            path: /sbin /bin /usr/sbin /usr/bin /usr/local/sbin /usr/local/bin ~/bin
+            priority: '0'
+            pseudoterminals: unlimited
+            sbsize: unlimited
+            setenv: MAIL=/var/mail/$,BLOCKSIZE=K
+            stacksize: unlimited
+            swapuse: unlimited
+            umask: '022'
+            umtxp: unlimited
+            vmemoryuse: unlimited
+            welcome: /etc/motd
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=8    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

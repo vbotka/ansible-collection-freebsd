@@ -33,7 +33,7 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook ``pb-test-01.yml``, execute the examples.
+  * In the playbook ``pb-test-01.yml``, test the module :ref:`ug_module_cgetent`.
 
 Requirements
 ^^^^^^^^^^^^
