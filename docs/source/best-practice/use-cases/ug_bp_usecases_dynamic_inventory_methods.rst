@@ -3,11 +3,13 @@
 .. index::
    single: dynamic inventory methods; Best practice - use cases
    single: custom facts; Dynamic inventory methods
+   single: inventory vbotka.freebsd.iocage2; Dynamic inventory methods
+   single: filter vbotka.freebsd.clean_unsafe; Dynamic inventory methods
 
 Dynamic inventory methods
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-This chapter outlines three methods for gathering ``iocage`` jail inventories
+This chapter outlines four methods for gathering ``iocage`` jail inventories
 on FreeBSD hosts within an Ansible playbook:
 
 1. The :ref:`vbotka.freebsd.iocage <ug_module_iocage>` module queries the host
@@ -21,6 +23,11 @@ on FreeBSD hosts within an Ansible playbook:
    `custom facts`_ script in ``/etc/ansible/facts.d/``, and the
    :ref:`vbotka.freebsd.iocage <ug_filter_iocage>` filter parses it into a
    dictionary.
+
+4. The :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>` inventory plugin
+   queries the host via ``ansible-inventory``, and the
+   :ref:`vbotka.freebsd.clean_unsafe <ug_filter_clean_unsafe>` filter unwraps
+   ``__ansible_unsafe`` values into a clean ``iocage_jails`` dictionary.
 
 Custom Facts Script Implementation
 """"""""""""""""""""""""""""""""""
@@ -78,8 +85,8 @@ executable (``chmod +x /etc/ansible/facts.d/iocage.fact``). It executes
 Demonstration Playbook
 """"""""""""""""""""""
 
-The following playbook demonstrates all three approaches against the ``iocage``
-host group:
+The following playbook demonstrates the first three approaches against the
+``iocage`` host group:
 
 .. code-block:: yaml+jinja
 
@@ -169,6 +176,140 @@ identical jail key lists across all three methods:
    iocage_05                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
    iocage_06                  : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
 
+Query iocage2 Inventory Plugin
+""""""""""""""""""""""""""""""
+
+Method 4 queries the :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>`
+inventory plugin locally with ``ansible-inventory`` instead of running
+``iocage`` commands directly in a task. Because ``ansible-inventory --list
+--export`` serializes untrusted inventory values as ``{"__ansible_unsafe": ...}``
+dictionaries, the output is piped through
+:ref:`vbotka.freebsd.clean_unsafe <ug_filter_clean_unsafe>` to restore clean
+native Python types.
+
+.. note::
+
+   The ``register`` projection syntax used in ``pb-01.yml`` requires
+   ``ansible-core`` 2.19 or newer.
+
+Configure the ``iocage2`` inventory source in ``hosts/06_iocage2.yml`` and the
+managed host inventory in ``iocage.ini``:
+
+.. code-block:: yaml
+   :caption: hosts/06_iocage2.yml
+
+   plugin: vbotka.freebsd.iocage2
+   host: iocage_06
+   user: admin
+   get_properties: true
+   inventory_hostname_tag: alias
+   hooks_results:
+     - /var/db/dhclient-hook.address.epair0b
+
+.. code-block:: ini
+   :caption: iocage.ini
+
+   [iocage]
+   iocage_06
+
+   [iocage:vars]
+   ansible_user=admin
+   ansible_become=true
+   ansible_python_interpreter=auto_silent
+
+Create the playbook ``pb-01.yml``:
+
+.. code-block:: yaml+jinja
+   :caption: pb-01.yml
+
+   - name: Create jails dictionary.
+     hosts: iocage
+
+     tasks:
+
+       - name: Query iocage2 inventory plugin.
+         delegate_to: localhost
+         register:
+           iocage_jails: (_task.result.stdout
+                          | from_yaml
+                          | vbotka.freebsd.clean_unsafe)._meta.hostvars
+         changed_when: false
+         ansible.builtin.command:
+           cmd: "ansible-inventory -i hosts --list --export"
+
+       - name: Display iocage_jails
+         ansible.builtin.debug:
+           var: iocage_jails.keys()
+
+       - name: Display iocage_jails
+         when: debug | d(false) | bool
+         ansible.builtin.debug:
+           var: iocage_jails.repos
+
+Running the playbook with ``-e debug=true`` displays both the jail keys and
+the cleaned ``iocage_jails.repos`` dictionary:
+
+.. code-block:: console
+
+   (penv) > ansible-playbook -i iocage.ini -e debug=true pb-01.yml
+
+.. code-block:: text
+
+   PLAY [Create jails dictionary.] ************************************************
+
+   TASK [Query iocage2 inventory plugin.] *****************************************
+   ok: [iocage_06 -> localhost]
+
+   TASK [Display iocage_jails] ****************************************************
+   ok: [iocage_06] =>
+       iocage_jails.keys():
+       - repos
+       - repos_devel
+
+   TASK [Display iocage_jails] ****************************************************
+   ok: [iocage_06] =>
+       iocage_jails.repos:
+           iocage_basejail: 'no'
+           iocage_boot: 'on'
+           iocage_hooks:
+           - '-'
+           iocage_ip4: 172.16.99.21
+           iocage_ip4_dict:
+               ip4:
+               -   ifc: vnet0
+                   ip: 172.16.99.21
+                   mask: '24'
+               msg: ''
+           iocage_ip6: '-'
+           iocage_jid: '1'
+           iocage_properties:
+               boot: '1'
+               cloned_release: 15.1-RELEASE
+               defaultrouter: 172.16.99.1
+               host_hostname: repos
+               host_hostuuid: repos
+               ip4: disable
+               ip4_addr: vnet0|172.16.99.21/24
+               ip6: disable
+               ip6_addr: none
+               jail_zfs_dataset: iocage/jails/repos/data
+               last_started: '2026-12-09 00:09:01'
+               notes: vmm=iocage_06 class=repos
+               release: 15.1-RELEASE-p1
+               source_template: ansible-repos
+               state: up
+               type: jail
+               vnet: '1'
+               vnet0_mac: f6289db7c30a f6289db7c30b
+           iocage_release: 15.1-RELEASE-p1
+           iocage_state: up
+           iocage_template: ansible-repos
+           iocage_type: jail
+
+   PLAY RECAP *********************************************************************
+   iocage_06                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
 .. seealso::
 
-   Example :ref:`example_030`.
+   * Example :ref:`example_021`
+   * Example :ref:`example_030`

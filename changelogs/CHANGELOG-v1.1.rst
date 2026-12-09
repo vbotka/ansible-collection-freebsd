@@ -13,12 +13,14 @@ Release Summary
 
 Major Changes
 -------------
+* Filter clean_unsafe upgrade. Add unit test.
 * Filter iocage upgrade.
 
 Minor Changes
 --------------
+* Docs. UG update BP use case 'Dynamic inventory methods'.
+* Docs. UG update 'Filter vbotka.freebsd.clean_unsafe'.
 * Docs. UG update BP References.
-
 
 Bugfixes
 --------
