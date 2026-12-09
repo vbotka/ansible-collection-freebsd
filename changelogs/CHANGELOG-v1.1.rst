@@ -13,6 +13,7 @@ Release Summary
 
 Major Changes
 -------------
+* Filter iocage upgrade.
 
 Minor Changes
 --------------
