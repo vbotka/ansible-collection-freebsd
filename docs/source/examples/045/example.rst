@@ -23,32 +23,30 @@ Test the filter :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_prope
 Tree
 ^^^^
 
-::
+.. code-block:: console
 
-  shell> tree .
-  .
-  ├── ansible.cfg
-  ├── iocage.ini
-  ├── pb-project.yml
-  └── pb.yml
+   shell> tree .
+   .
+   ├── ansible.cfg
+   ├── iocage.ini
+   ├── pb-project.yml
+   └── pb.yml
 
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* In the playbook ``pb.yml``, use the filter
+  :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_properties>` to
+  combine `iocage properties`_ for dictionaries of:
 
-  * In the playbook ``pb.yml`` use the filter
-    :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_properties>` to
-    combine `iocage properties`_ for a dictionary of:
+  * Jails: Use the default ``notes`` (``['vmm', 'class']``).
 
-    * Jails. Create ``default notes``.
+  * Swarms: Set ``notes=['vmm', 'class', 'swarm']``.
 
-    * Swarms. Set option ``notes=[vmm, class, swarm]``.
-
-  * In the playbook ``pb-project.yml`` use the filter
-    :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_properties>` to
-    combine `iocage properties`_ for the dictionary :ref:`project
-    <ug_concepts_project>`.
+* In the playbook ``pb-project.yml``, use the filter
+  :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_properties>` to
+  combine `iocage properties`_ for the dictionary
+  :ref:`project <ug_concepts_project>`.
 
 Requirements
 ^^^^^^^^^^^^
@@ -58,11 +56,13 @@ Requirements
 Notes
 ^^^^^
 
-* TBD
+* Filter plugins execute on the Ansible control node; the playbooks target
+  ``iocage_06`` so ``inventory_hostname`` resolves to that host.
 
 .. seealso::
 
-   * TBD
+   * :ref:`ug_filter_combine_properties`
+   * :ref:`ug_concepts_project`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -82,15 +82,16 @@ Playbook pb.yml
 .. literalinclude:: pb.yml
    :language: yaml+jinja
 
-Playbook output - Test swarms
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Test jails and swarms
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
    (env) > ansible-playbook -i iocage.ini -l iocage_06 pb.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml+jinja
+   :language: yaml
+   :force:
 
 Playbook pb-project.yml
 ^^^^^^^^^^^^^^^^^^^^^^^
@@ -106,4 +107,5 @@ Playbook output - Test project
    (env) > ansible-playbook -i iocage.ini -l iocage_06 pb-project.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml+jinja
+   :language: yaml
+   :force:

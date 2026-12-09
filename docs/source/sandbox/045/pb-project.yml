@@ -21,7 +21,6 @@
         vmm: iocage_04
 
     properties:
-      bpf: 1
       dhcp: 1
       vnet: 1
 
@@ -31,9 +30,6 @@
                      | vbotka.freebsd.combine_properties(inventory_hostname, item) }}"
 
   tasks:
-
-    - debug:
-        var: vmm
 
     # Combine jail properties (default notes: vmm, class)
     - name: Combine jail properties.
