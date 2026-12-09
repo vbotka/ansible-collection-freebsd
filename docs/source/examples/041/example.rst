@@ -16,14 +16,14 @@ Use case
 ^^^^^^^^
 
 Use the filter :ref:`vbotka.freebsd.project <ug_filter_project>` to restructure
-a :ref:`project <ug_concepts_project>` dictionary.
+a ``project`` dictionary.
 
 See the concept :ref:`ug_concepts_project`.
 
 Tree
 ^^^^
 
-::
+.. code-block:: console
 
   shell> tree .
   .
@@ -33,23 +33,18 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* Restructure a dictionary of jails and their hosts defined with ``vmm`` and
-  ``class`` attributes:
+* Restructure a dictionary of jails defined with ``vmm`` (host) and ``class``
+  attributes:
 
-  * Group full service specifications under their respective host (``vmm``).
+  * Group full jail specifications under their respective host (``vmm``).
 
   * Invert the ``class`` attribute into a reverse-lookup dictionary mapping
-    class names to lists of ``jails``.
+    class names to lists of jail names.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_filter_project`
-
-Notes
-^^^^^
-
-* TBD
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -72,5 +67,6 @@ Playbook output - Test filter project
    (env) > ansible-playbook -i localhost, pb.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml+jinja
-   :emphasize-lines: 6-25,29-33
+   :language: yaml
+   :force:
+   :emphasize-lines: 6-24,29-33

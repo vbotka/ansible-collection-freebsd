@@ -9,11 +9,11 @@
 Filter vbotka.freebsd.project
 -----------------------------
 
-The ``project`` filter restructures a dictionary of jails and their hosts (jail
-managers) defined with ``vmm`` and ``class`` attributes.  Groups jail
-specifications under their respective jail manager (``vmm``).  Inverts the
-``class`` attribute into a reverse-lookup dictionary mapping ``class`` names to
-lists of jail names.
+The ``project`` filter restructures a dictionary of jails defined with
+``vmm`` (jail manager) and ``class`` attributes. It groups jail specifications
+under their respective jail manager (``vmm``) and inverts the ``class``
+attribute into a reverse-lookup dictionary mapping class names to lists of
+jail names.
 
 .. hint::
 
@@ -25,5 +25,6 @@ lists of jail names.
 
 .. seealso::
 
-   * The concept :ref:`ug_concepts_project`.
+   * Concept :ref:`ug_concepts_project`
+   * Example :ref:`example_041`
    * Ansible Galaxy `filter project`_
