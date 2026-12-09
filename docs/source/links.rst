@@ -120,6 +120,7 @@
 .. _UCL: https://wiki.freebsd.org/UniversalConfigurationLanguage
 .. _Understanding privilege escalation: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_privilege_escalation.html
 .. _Understanding variable precedence: https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_variables.html#understanding-variable-precedence
+.. _Using Ansible on BSD: https://docs.ansible.com/projects/ansible/latest/os_guide/index.html#using-ansible-on-windows-bsd-and-z-os-unix/
 .. _Using Ansible on Windows, BSD, and z/OS UNIX: https://docs.ansible.com/projects/ansible/latest/os_guide/index.html#using-ansible-on-windows-bsd-and-z-os-unix/
 .. _Using GIT on FreeBSD: https://forums.freebsd.org/threads/using-git-on-freebsd-why-and-how.64898/
 .. _Using Templates: https://freebsd.github.io/iocage/templates.html

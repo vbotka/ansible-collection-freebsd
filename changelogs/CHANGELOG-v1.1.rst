@@ -16,6 +16,8 @@ Major Changes
 
 Minor Changes
 --------------
+* Docs. UG update BP References.
+
 
 Bugfixes
 --------

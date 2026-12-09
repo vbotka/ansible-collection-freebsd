@@ -19,5 +19,5 @@ Other
 ^^^^^
 
 * `Ansible concepts`_
-* `Using Ansible on Windows, BSD, and z/OS UNIX`_
+* `Using Ansible on BSD`_
 * `Good Practices for Ansible`_
