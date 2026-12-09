@@ -10,6 +10,7 @@ vbotka.freebsd 1.1 Release Notes
 
 Release Summary
 ---------------
+Ansible 2.22 upgrade.
 
 Major Changes
 -------------
@@ -17,19 +18,17 @@ Major Changes
 Minor Changes
 --------------
 * Role postinstall upgraded to 2.10.0
-* Inventory plugin iocage2 upgrade. Tested in sandbox 020 and 021.
-* Module cgetnet upgrade. Tested in example 302. Add sandbox 302.
-* Module service upgrade. Tested in example 300. Update sandbox 300.
 * Role iocage upgraded to 1.4.1
+* Inventory plugin iocage2 upgrade. Tested in examples 020 and 021.
+* Module cgetnet upgrade. Tested in example 302.
+* Module service upgrade. Tested in example 300.
 * Add playbook pb_iocage_sanity_duplicate_jail_names
 * Docs. Add UG chapter pb_iocage_sanity_duplicate_jail_names
-* Docs. Add index 'duplicate inventory hosts'. Update example 523 and QA.
-* Docs. Update UG installation options.
 * Docs. Add UG chapter Dynamic inventory methods. Add sandbox 916.
-* Docs. UG best practice chapters moved to the dict best-practice.
-* Docs. UG update example and sandbox 030; add 932 and 933. Test custom fact
-  iocage-\*.fact
-* Docs. UG update examples 020 and 021. Tested inventory plugin iocage2 upgrade.
+* Docs. Add index 'duplicate inventory hosts'. Update example 523 and QA.
+* Docs. UG update installation options.
+* Docs. UG 'Best practice' chapters moved to the dict best-practice.
+* Docs. UG update example 030, 932 and 933. Test custom facts.
 * Docs. UG update chapter 'Inventory vbotka.freebsd.iocage2'.
 * Docs. UG update chapter 'Best practice'.
 
