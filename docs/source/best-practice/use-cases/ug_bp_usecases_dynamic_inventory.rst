@@ -5,10 +5,10 @@ Dynamic inventory
 ^^^^^^^^^^^^^^^^^
 
 .. index::
-   single: dynamic inventory; Best practice
+   single: dynamic inventory; Best practice - use cases
 
 A common use case involves managing environments where the operator lacks
-``root`` access on the `iocage`_ host. Unprivileged access on the host is
+``root`` access on the `iocage(8)`_ host. Unprivileged access on the host is
 sufficient to execute ``iocage list`` commands and generate the ``dynamic
 inventory``, allowing the user to manage individual jail guests without
 escalated root privileges (see :ref:`example_010`).

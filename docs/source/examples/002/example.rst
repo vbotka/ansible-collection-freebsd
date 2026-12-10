@@ -15,7 +15,7 @@
 Use case
 ^^^^^^^^
 
-Use the `role vbotka.freebsd.iocage`_ to activate `iocage`_.
+Use the `role vbotka.freebsd.iocage`_ to activate `iocage(8)`_.
 
 Tree
 ^^^^
@@ -40,13 +40,13 @@ Synopsis
 
   * Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
 
-    * Activate `iocage`_.
+    * Activate `iocage(8)`_.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* The `iocage`_ binary.
+* The `iocage(8)`_ binary.
 * Root privileges on the managed nodes.
 
 Notes
@@ -114,4 +114,4 @@ Playbook output - Activate iocage
 
 .. note::
 
-   This debug output shows the result of an already activated `iocage`_.
+   This debug output shows the result of an already activated `iocage(8)`_.

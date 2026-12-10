@@ -231,7 +231,7 @@ pkglist
 
 ``pkglist`` is an optional attribute of the ``templates`` dictionary. Its value
 is the destination path on the iocage host where ``pkgs.json`` is copied. See
-the ``--pkglist`` option in `man iocage`_:
+the ``--pkglist`` option in `man iocage(8)`_:
 
 .. code-block:: yaml
 

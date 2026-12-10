@@ -41,6 +41,6 @@ manager.
 .. seealso::
 
    - `iocage - FreeBSD Jail Manager`_
-   - `man iocage`_
+   - `man iocage(8)`_
    - `Jails and Containers`_
    - Ansible Galaxy `inventory iocage`_

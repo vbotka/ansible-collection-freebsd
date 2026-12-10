@@ -36,7 +36,7 @@
 Use case
 ^^^^^^^^
 
-Configure `iocage`_ hosts.
+Configure `iocage(8)`_ hosts.
 
 Tree
 ^^^^

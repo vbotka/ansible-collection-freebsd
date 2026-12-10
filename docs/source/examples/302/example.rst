@@ -33,7 +33,8 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook ``pb-test-01.yml``, test the module :ref:`ug_module_cgetent`.
+  * In the playbook ``pb-test-01.yml``, test the module
+    :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>`.
 
 Requirements
 ^^^^^^^^^^^^

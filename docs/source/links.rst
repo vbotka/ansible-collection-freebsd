@@ -81,6 +81,7 @@
 .. _Module iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _Module service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _Module ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
+.. _Module vbotka.freebsd.cgetent: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/cgetent/
 .. _Module vbotka.freebsd.iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _Module vbotka.freebsd.service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _Module vbotka.freebsd.ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
@@ -262,6 +263,7 @@
 .. _iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _iocage_template: https://github.com/vbotka/ansible-freebsd-iocage-template/
+.. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
 .. _jail parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-jail
 .. _jail property: https://freebsd.github.io/iocage/basic-use.html?highlight=properties#set-jail-property
 .. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
@@ -274,9 +276,11 @@
 .. _man 4 if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man 8 iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage
 .. _man dhclient-script: https://man.freebsd.org/cgi/man.cgi?dhclient-script
+.. _man dhclient-script(8): https://man.freebsd.org/cgi/man.cgi?dhclient-script
 .. _man if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man ifconfig: https://man.freebsd.org/cgi/man.cgi?query=ifconfig
 .. _man iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
+.. _man iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _man jail: https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _man jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _man pkg.conf: https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
@@ -287,6 +291,7 @@
 .. _module iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _module service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _module ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
+.. _module vbotka.freebsd.cgetent: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/cgetent/
 .. _module vbotka.freebsd.iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _module vbotka.freebsd.service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _module vbotka.freebsd.ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/

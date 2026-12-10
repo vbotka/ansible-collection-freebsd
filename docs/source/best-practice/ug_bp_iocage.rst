@@ -12,7 +12,7 @@ iocage
 Binary Complexity vs. Module Coverage
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The `iocage`_ CLI provides an extensive set of subcommands and options.
+The `iocage(8)`_ CLI provides an extensive set of subcommands and options.
 Attempting to support every feature natively within the
 :ref:`vbotka.freebsd.iocage <ug_module_iocage>` Ansible module makes
 maintenance and testing difficult.
@@ -37,7 +37,7 @@ For non-idempotent operations (such as provisioning multiple instances with the
 .. seealso::
 
    * `iocage Best Practices`_
-   * `man iocage`_
+   * `man iocage(8)`_
    * `iocage - FreeBSD Jail Manager`_
    * :ref:`ug_qa_iocage_storage_structure`
    * `iocage jail type - base jail vs clone. Which to choose?`_

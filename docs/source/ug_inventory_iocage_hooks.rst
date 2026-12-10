@@ -46,7 +46,7 @@ where ``/zroot/iocage`` is the activated ZFS pool:
    zroot/iocage/templates/ansible-client        681M   446G   432K  /zroot/iocage/templates/ansible-client
    zroot/iocage/templates/ansible-client/root   681M   446G  3.53G  /zroot/iocage/templates/ansible-client/root
 
-.. seealso:: `man dhclient-script`_
+.. seealso:: `man dhclient-script(8)`_
 
 Update the inventory configuration ``hosts/02_iocage.yml`` to use the
 ``hooks_results`` parameter instead of ``sudo``:

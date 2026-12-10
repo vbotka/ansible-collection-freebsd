@@ -1,7 +1,7 @@
 Tags
 ^^^^
 
-Quoting `man iocage`_:
+Quoting `man iocage(8)`_:
 
 .. code-block:: text
 

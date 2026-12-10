@@ -12,7 +12,7 @@ When managing FreeBSD jails located on remote jail hosts, running an SSH daemon
 inside every jail is not always desirable or necessary. The custom connection
 plugin :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`
 allows Ansible to execute commands directly inside jails through the host system
-via ``jexec(8)``.
+via `jexec(8)`_.
 
 .. code-block:: text
    :caption: Connection plugin vbotka.freebsd.jailexec
@@ -64,7 +64,7 @@ Instead of establishing an SSH connection directly into the jail:
    transport).
 
 2. Commands and module payloads are delegated directly into the target jail
-   using FreeBSD's native `jexec`_ utility on the host.
+   using FreeBSD's native `jexec(8)`_ utility on the host.
 
 3. This eliminates the need for:
 
@@ -103,7 +103,7 @@ The connection is configured by the following composed host variables:
   ``iocage_jid`` targets the jail by its ``JID``.
 
 * **ansible_jail_privilege_escalation**: The command used to escalate privileges
-  on the jail host to invoke `jexec`_, typically ``sudo`` or ``doas`` (default).
+  on the jail host to invoke `jexec(8)`_, typically ``sudo`` or ``doas`` (default).
 
 Executing playbooks
 """""""""""""""""""
@@ -116,7 +116,7 @@ special command-line flags or task modifications:
    (env) > ansible-playbook -i hosts pb-test.yml
 
 Ansible connects to the parent host, runs the tasks inside the jail via
-`jexec`_, and returns module results back to the controller.
+`jexec(8)`_, and returns module results back to the controller.
 
 .. seealso::
 

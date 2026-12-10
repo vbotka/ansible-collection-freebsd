@@ -15,7 +15,7 @@ on FreeBSD hosts within an Ansible playbook:
 1. The :ref:`vbotka.freebsd.iocage <ug_module_iocage>` module queries the host
    and creates the ``iocage_jails`` dictionary.
 
-2. The `iocage`_ command-line utility lists the jails, and the
+2. The `iocage(8)`_ command-line utility lists the jails, and the
    :ref:`vbotka.freebsd.iocage <ug_filter_iocage>` filter parses the output
    into a dictionary.
 

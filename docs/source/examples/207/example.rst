@@ -84,7 +84,7 @@ Synopsis
   * In the playbook :ref:`ug_pb-iocage-project-create`, use:
 
 
-    * Module ``ansible.builtin.command`` and `iocage`_ utility to:
+    * Module ``ansible.builtin.command`` and `iocage(8)`_ utility to:
 
       * Create jails.
       * Set properties.

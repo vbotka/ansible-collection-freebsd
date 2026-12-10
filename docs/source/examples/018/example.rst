@@ -68,7 +68,7 @@ Synopsis
 
     * Display `iocage datasets`_.
 
-  * In the playbook ``pb-iocage-start.yml``, use `iocage`_ to:
+  * In the playbook ``pb-iocage-start.yml``, use `iocage(8)`_ to:
 
     * Start cloned jails.
 

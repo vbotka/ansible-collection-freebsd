@@ -25,11 +25,11 @@ in ``iocage2.yml`` or ``iocage2.yaml``.
 Overview
 ^^^^^^^^
 
-While the ``iocage`` inventory plugin executes the high-level `iocage`_
+While the ``iocage`` inventory plugin executes the high-level `iocage(8)`_
 command-line utility via shell subprocesses, ``iocage2`` communicates directly
 with the underlying FreeBSD system using native Python and C bindings
 (`filesystems/py-libzfs`_, `sysutils/iocage`_, and FreeBSD ``libc``
-``jail_get(2)``). It runs on the Python interpreter configured or discovered by
+`jail_get(2)`_). It runs on the Python interpreter configured or discovered by
 Ansible without invoking external binaries on the target host.
 
 Comparison Matrix
@@ -57,7 +57,7 @@ Direct libzfs and Kernel Integration
 filesystem datasets under ``<pool>/iocage/jails`` via ``libzfs.ZFS()``, loads
 jail configuration through ``iocage_lib`` (with ``config.json`` and local ZFS
 ``org.freebsd.ioc:*`` properties), and queries running jail states and JIDs
-directly from the kernel via ``libc`` ``jail_get(2)``. This eliminates CLI
+directly from the kernel via ``libc`` `jail_get(2)`_. This eliminates CLI
 subprocess overhead and fragile stdout parsing over SSH.
 
 Template Discovery

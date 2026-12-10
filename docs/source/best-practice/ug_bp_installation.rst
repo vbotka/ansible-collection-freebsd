@@ -6,7 +6,7 @@
 Installation
 ------------
 
-Install and configure `iocage`_ using tasks from `role vbotka.freebsd.iocage`_
+Install and configure `iocage(8)`_ using tasks from `role vbotka.freebsd.iocage`_
 to ensure a consistent host setup. Begin by installing the `sysutils/iocage`_
 package or port:
 

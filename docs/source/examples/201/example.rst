@@ -64,7 +64,7 @@ Notes
 * ``root`` is not needed to run ``iocage list ...`` on the ``iocage`` hosts when
   DHCP isn't used.
 
-* Quoting from `man iocage`_::
+* Quoting from `man iocage(8)`_::
 
           list    List  the  specified dataset type. By default, all jails are listed.
 

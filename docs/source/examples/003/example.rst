@@ -15,7 +15,7 @@
 Use case
 ^^^^^^^^
 
-Use the `role vbotka.freebsd.iocage`_ to audit the configuration of an `iocage`_ host.
+Use the `role vbotka.freebsd.iocage`_ to audit the configuration of an `iocage(8)`_ host.
 
 Tree
 ^^^^
@@ -43,13 +43,13 @@ Synopsis
 
   * Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
 
-    * Audit the configuration of the `iocage`_ hosts.
+    * Audit the configuration of the `iocage(8)`_ hosts.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* The `iocage`_ binary.
+* The `iocage(8)`_ binary.
 * Root privileges on the managed nodes.
 
 Notes

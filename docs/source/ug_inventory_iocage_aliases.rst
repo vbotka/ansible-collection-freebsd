@@ -147,6 +147,11 @@ assign `inventory aliases`_:
    shell> iocage set notes="vmm=iocage_02 project=bar alias=srv_3" 9d94cc9e
    notes: none -> vmm=iocage_02 project=bar alias=srv_3
 
+.. seealso::
+
+   * :ref:`ug_qa_ansible_dash_vs_underscore`
+   * :ref:`ug_qa_iocage_dash_vs_underscore`
+
 Update the inventory configuration file ``hosts/02_iocage.yml``. Set
 ``inventory_hostname_tag: alias`` so that each host is named by its
 alias.  Enable ``get_properties: true`` so the plugin retrieves jail
