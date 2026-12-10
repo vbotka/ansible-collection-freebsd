@@ -11,10 +11,10 @@ changed: [iocage_05] => (item=ansible-test 14.5-RELEASE)
 
 TASK [Clone from basejail.] ****************************************************
 changed: [iocage_05] => (item=test-511 ansible-test)
-changed: [iocage_05] => (item=test-512 ansible-test)
 changed: [iocage_06] => (item=test-611 ansible-test)
-changed: [iocage_05] => (item=test-513 ansible-test)
+changed: [iocage_05] => (item=test-512 ansible-test)
 changed: [iocage_06] => (item=test-612 ansible-test)
+changed: [iocage_05] => (item=test-513 ansible-test)
 changed: [iocage_06] => (item=test-613 ansible-test)
 
 TASK [Start clones.] ***********************************************************
@@ -26,15 +26,15 @@ ok: [iocage_06] =>
     msg: |-
         [15.0-RELEASE, 15.1-RELEASE]
         []
-        [ansible-apache, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos, ansible-syslogng-client,
-          ansible-syslogng-server]
-        [ansible-test, log-server-01, pkg-repo, repos, repos-devel, test-611, test-612, test-613]
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos,
+          ansible-syslogng-client, ansible-syslogng-server]
+        [ansible-test, repos, repos-devel, test-611, test-612, test-613]
 ok: [iocage_05] => 
     msg: |-
         [14.5-RELEASE]
         []
-        []
-        [ansible-test, test-511, test-512, test-513]
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
+        [ansible-test, repos, repos-devel, test-511, test-512, test-513]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

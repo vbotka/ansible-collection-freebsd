@@ -55,16 +55,16 @@ Synopsis
     and the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
 
     * Fetch the releases.
-    * Create a basejails.
-    * Clone 3 jails from the basejails.
+    * Create a basejail.
+    * Clone 3 jails from the basejail.
     * Start 1 jail.
-    * Display iocage datasets.
+    * Display lists of bases, plugins, templates, and jails.
 
   * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
 
     * Compose variables and create inventory groups.
 
-* On cloned jails in the group ``test``:
+* Targeting the cloned jails in the group ``test``:
 
   * Use the playbook ``pb-test.yml`` to:
 
@@ -76,8 +76,8 @@ Requirements
 
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage`
-* Activated `iocage(8)`_.
-* Root privileges on the managed nodes.
+* Activated `iocage(8)`_
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^

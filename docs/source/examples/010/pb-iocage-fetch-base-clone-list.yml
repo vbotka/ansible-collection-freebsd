@@ -6,6 +6,7 @@
 
     - name: Fetch releases.
       vbotka.freebsd.iocage:
+        state: fetched
         release: "{{ item }}"
       loop: "{{ fetch }}"
 

@@ -2,17 +2,17 @@
 PLAY [test] ********************************************************************
 
 TASK [debug] *******************************************************************
-ok: [test-512] => 
-    msg: |-
-        inventory_hostname: test-512
-        ansible_host: 172.16.95.212
-        release: 14.5
-        release_major: 14
-        release_minor: 5
 ok: [test-511] => 
     msg: |-
         inventory_hostname: test-511
         ansible_host: 172.16.95.211
+        release: 14.5
+        release_major: 14
+        release_minor: 5
+ok: [test-512] => 
+    msg: |-
+        inventory_hostname: test-512
+        ansible_host: 172.16.95.212
         release: 14.5
         release_major: 14
         release_minor: 5
@@ -28,10 +28,10 @@ TASK [debug] *******************************************************************
 ok: [test-511] => 
     msg: |-
         groups:
-          all: [ansible-test, test-511, test-512, test-513]
-          distro_14_5_RELEASE_p1: [ansible-test, test-511, test-512, test-513]
+          all: [ansible-test, repos, repos-devel, test-511, test-512, test-513]
+          distro_14_5_RELEASE_p1: [ansible-test, repos, repos-devel, test-511, test-512, test-513]
           state_down: [ansible-test, test-512, test-513]
-          state_up: [test-511]
+          state_up: [repos, repos-devel, test-511]
           test: [test-511, test-512, test-513]
           ungrouped: []
 

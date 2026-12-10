@@ -1,40 +1,42 @@
---- iocage.py.orig	2026-08-29 15:28:29.209873283 +0200
-+++ iocage.py	2026-08-29 15:00:27.688138379 +0200
-@@ -178,7 +178,7 @@
+diff --git a/iocage.py b/iocage.py
+index b55467b..5227de3 100644
+--- a/iocage.py
++++ b/iocage.py
+@@ -179,7 +179,7 @@ seealso:
  
  EXAMPLES = r"""
  - name: Create Ansible facts iocage_*. This is the default state.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: facts
  
  - name: Display lists of bases, plugins, templates, and jails
-@@ -190,16 +190,16 @@
+@@ -191,16 +191,16 @@ EXAMPLES = r"""
        {{ ansible_facts.iocage_jails.keys() | list }}
  
  - name: Fetch the remote host's version of base
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: fetched
  
  - name: Fetch base 13.0-RELEASE
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: fetched
      release: 13.0-RELEASE
  
  - name: Fetch only components base.txz and doc.txz of the base 13.0-RELEASE
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: fetched
      release: 13.0-RELEASE
      components:
-@@ -207,14 +207,14 @@
+@@ -208,14 +208,14 @@ EXAMPLES = r"""
        - doc.txz
  
  - name: Fetch plugin Tarsnap. Keep jails on failure.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: fetched
      plugin: Tarsnap
      args: -k
@@ -42,138 +44,130 @@
  - name: Update or fetch components base.txz and doc.txz of the remote host's release.
          Fetch plugin Tarsnap. Keep jails on failure.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: fetched
      bupdate: true
      components:
-@@ -224,53 +224,53 @@
+@@ -225,53 +225,53 @@ EXAMPLES = r"""
      args: -k
  
  - name: Update the jail. This will start the jail.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: present
      bupdate: true
      name: foo
  
  - name: Start jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: started
      name: foo
  
  - name: Start all jails
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: started
      name: ALL
  
  - name: Start all jails with boot=on
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: started
      args: '--rc'
  
  - name: Stop jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: stopped
      name: foo
  
  - name: Stop all jails
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: stopped
      name: ALL
  
  - name: Stop all jails with boot=on
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: stopped
      args: '--rc'
  
  - name: Restart jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: restarted
      name: foo
  
  - name: Restart all jails
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: restarted
      name: ALL
  
  - name: Set IP address of the jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: set
      name: foo
      properties:
-@@ -280,7 +280,7 @@
+@@ -281,7 +281,7 @@ EXAMPLES = r"""
  
  - name: Create jail without cloning, install packages, and set properties.
          Use release of the remote host.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: present
      name: foo
      pkglist: /path/to/pkglist.json
-@@ -292,7 +292,7 @@
+@@ -293,7 +293,7 @@ EXAMPLES = r"""
  
  - name: Create template, install packages, and set properties.
          Use release of the remote host.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: template
      name: tplfoo
      pkglist: /path/to/pkglist.json
-@@ -304,7 +304,7 @@
+@@ -305,7 +305,7 @@ EXAMPLES = r"""
  
  - name: Create the jail from the template tplfoo.
          Install packages and set properties.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: cloned
      name: foo
      clone_from: tplfoo
-@@ -317,7 +317,7 @@
+@@ -318,7 +318,7 @@ EXAMPLES = r"""
  
  - name: Create the jail from the template tplfoo.
          The name is automatically generated.
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: cloned
      clone_from: tplfoo
    register: result
-@@ -327,19 +327,19 @@
+@@ -328,19 +328,19 @@ EXAMPLES = r"""
      jname: "{{ result.uuid_short }}"
  
  - name: Execute command in running jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: exec
      name: foo
      cmd: service sshd start
  
  - name: Execute pkg command in running jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: pkg
      name: foo
      cmd: info
  
  - name: Destroy jail
 -  iocage:
-+  vbotka.freebsd.iocage:
++  vbotka.freebsd.iocage
      state: absent
      name: foo
  """
-@@ -387,6 +387,7 @@
- 
- import re
- import shlex
-+
- from ansible.module_utils.basic import AnsibleModule
- 
- 
