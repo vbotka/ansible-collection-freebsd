@@ -7,6 +7,8 @@ Lookup vbotka.freebsd.galaxy_info
    single: lookup vbotka.freebsd.galaxy_info; Lookup galaxy_info
    single: vbotka.freebsd.galaxy_info; Lookup galaxy_info
    single: galaxy_info; Lookup galaxy_info
+   single: galaxy.yml; Lookup galaxy_info
+   single: MANIFEST.json; Lookup galaxy_info
 
 The ``galaxy_info`` lookup plugin retrieves collection metadata from
 ``MANIFEST.json`` or ``galaxy.yml``.
