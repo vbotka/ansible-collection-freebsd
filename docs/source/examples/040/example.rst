@@ -11,17 +11,18 @@
    single: lookup vbotka.freebsd.galaxy_info; Example 040
    single: vbotka.freebsd.galaxy_info; Example 040
    single: galaxy.yml; Example 040
+   single: MANIFEST.json; Example 040
 
 Use case
 ^^^^^^^^
 
 Use the lookup plugin :ref:`vbotka.freebsd.galaxy_info <ug_lookup_galaxy_info>`
-to get the metadata from ``galaxy.yml``.
+to get the collection metadata from ``MANIFEST.json`` or ``galaxy.yml``.
 
 Tree
 ^^^^
 
-::
+.. code-block:: console
 
   shell> tree .
   .
@@ -32,10 +33,10 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes, in the playbook ``pb.yml``, use the lookup plugin
-  :ref:`vbotka.freebsd.galaxy_info <ug_lookup_galaxy_info>` to:
+* In the playbook ``pb.yml``, use the lookup plugin
+  :ref:`vbotka.freebsd.galaxy_info <ug_lookup_galaxy_info>` on the control node to:
 
-  * Display the complete metadata dictionary from ``galaxy.yml``.
+  * Display the complete collection metadata dictionary.
   * Display the attributes ``authors`` and ``version``.
 
 Requirements
@@ -61,7 +62,7 @@ Playbook pb.yml
 .. literalinclude:: pb.yml
    :language: yaml+jinja
 
-Playbook output - galaxy.yml metadata
+Playbook output - collection metadata
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console

@@ -19,6 +19,7 @@ Major Changes
 * Filter iocage upgrade.
 * Filter combine_properties upgrade.
 * Filter project upgrade.
+* Lookup galaxy_info upgrade.
 
 Minor Changes
 --------------
@@ -28,7 +29,7 @@ Minor Changes
 * Docs. UG update 'Filter vbotka.freebsd.project'.
 * Docs. UG update 'Inventory vbotka.freebsd.iocage'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019, 041, 045.
+* Docs. UG update examples 010-019, 040, 041, 045.
 * Docs. Remove duplicate examples from sandbox.
 
 Bugfixes
