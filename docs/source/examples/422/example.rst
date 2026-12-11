@@ -79,7 +79,7 @@ Notes
    * `Apache HTTP Server`_
    * `PHP manual Apache PHP`_
    * `PHP manual phpinfo`_
-   * `man 8 iocage`_
+   * man `iocage(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^

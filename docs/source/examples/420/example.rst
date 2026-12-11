@@ -68,7 +68,7 @@ Notes
 
    * `FreeBSD Handbook 32.9. Apache HTTP Server`_
    * `Apache HTTP Server`_
-   * `man 8 iocage`_
+   * man `iocage(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^

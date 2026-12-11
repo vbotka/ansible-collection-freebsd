@@ -123,4 +123,4 @@ Declare plugin details, repositories, and properties in the
 
 .. seealso::
 
-   * `man iocage(8)`_
+   * man `iocage(8)`_

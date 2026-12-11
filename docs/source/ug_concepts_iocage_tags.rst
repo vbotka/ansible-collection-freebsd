@@ -30,7 +30,7 @@ Property notes
 ^^^^^^^^^^^^^^
 
 The ``iocage`` property ``notes`` is used to store ``iocage tags``. As described
-in `man iocage(8)`_:
+in man `iocage(8)`_:
 
 .. code-block:: text
 

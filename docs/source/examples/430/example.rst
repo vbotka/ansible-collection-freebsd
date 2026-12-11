@@ -86,7 +86,7 @@ Notes
    * `FreeBSD Handbook 32.9.3.1. SSL support`_
    * `Apache HTTP Server`_
    * `Apache HTTP Server - SSL/TLS Strong Encryption`_
-   * `man 8 iocage`_
+   * man `iocage(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^

@@ -87,7 +87,7 @@ Notes
 
 .. seealso::
 
-   * `man 8 iocage`_
+   * man `iocage(8)`_
 
    * ``pkgdict_*.yaml`` variables in the `role vbotka.freebsd.postinstall
      defaults`_

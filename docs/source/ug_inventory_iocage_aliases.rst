@@ -154,7 +154,7 @@ assign `inventory aliases`_:
 
 Update the inventory configuration file ``hosts/02_iocage.yml``. Set
 ``inventory_hostname_tag: alias`` so that each host is named by its
-alias.  Enable ``get_properties: true`` so the plugin retrieves jail
+alias. Enable ``get_properties: true`` so the plugin retrieves jail
 properties:
 
 .. code-block:: yaml+jinja
@@ -182,6 +182,7 @@ To verify the parsed tags and inventory groups, create the playbook
 .. code-block:: yaml+jinja
 
    - hosts: all
+     gather_facts: false
      remote_user: admin
 
      tasks:

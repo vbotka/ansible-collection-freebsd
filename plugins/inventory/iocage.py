@@ -6,7 +6,7 @@ from __future__ import annotations
 
 DOCUMENTATION = r"""
 name: iocage
-short_description: C(iocage) inventory source
+short_description: iocage inventory source
 version_added: 0.3.0
 author:
   - Vladimir Botka (@vbotka)
@@ -35,7 +35,7 @@ options:
   user:
     description:
       - C(iocage) user. It is expected that the O(user) is able to connect to the O(host) with SSH and execute the command
-        C(iocage list). This option is not required if O(host=localhost).
+        C(iocage list). This option is not required if O(host=localhost) or if configured via SSH config.
     type: str
   sudo:
     description:
@@ -91,8 +91,8 @@ notes:
   - If you run this inventory plugin on V(localhost) C(ssh) is not used. In this case, test the command C(iocage list -l).
   - This inventory plugin creates variables C(iocage_*) for each added host.
   - The values of these variables are collected from the output of the command C(iocage list -l).
-  - The names of these variables correspond to the output columns.
-  - The column C(NAME) is used to name the added host.
+  - The names of these variables correspond to the output columns (including C(iocage_name)).
+  - The column C(NAME) is used to name the added host unless O(inventory_hostname_tag) overrides it.
   - The option O(hooks_results) expects the C(poolname) of a jail is mounted to C(/poolname). For example, if you activate
     the pool C(iocage) this plugin expects to find the O(hooks_results) items in the path C(/iocage/iocage/jails/<name>/root).
     If you mount the C(poolname) to a different path the easiest remedy is to create a symlink.
@@ -170,40 +170,63 @@ groups:
   test: inventory_hostname.startswith('test')
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import os
+import posixpath
 import re
-from subprocess import PIPE, Popen
+import shlex
+import subprocess
 
 from ansible.errors import AnsibleError, AnsibleParserError
 from ansible.module_utils.common.text.converters import to_native, to_text
 from ansible.plugins.inventory import BaseInventoryPlugin, Cacheable, Constructable
-from ansible.utils.display import Display
 
-display = Display()
+_IP4_RE = re.compile(r"^([^|]+)\|((?:\d{1,3}\.){3}\d{1,3})(?:/([^/\s]+))?(?:\s+.*)?$")
+_HEADER_SEP_RE = re.compile(r"^\+[=+]+\+$")
 
 
 def _parse_ip4(ip4):
-    """Return dictionary iocage_ip4_dict. default = {ip4: [], msg: ''}.
-    If item matches ifc|IP or ifc|CIDR parse ifc, ip, and mask.
-    Otherwise, append item to msg.
+    """Return dictionary iocage_ip4_dict: {'ip4': [...], 'msg': ''}.
+    If an item matches ifc|IP or ifc|CIDR, parse ifc, ip, and mask.
+    Otherwise, preserve item in msg.
     """
+    ip4_list = []
+    msg_parts = []
 
-    iocage_ip4_dict = {}
-    iocage_ip4_dict["ip4"] = []
-    iocage_ip4_dict["msg"] = ""
-
-    items = ip4.split(",")
-    for item in items:
-        if re.match("^\\w+\\|(?:\\d{1,3}\\.){3}\\d{1,3}.*$", item):
-            i = re.split("\\||/", item)
-            if len(i) == 3:
-                iocage_ip4_dict["ip4"].append({"ifc": i[0], "ip": i[1], "mask": i[2]})
-            else:
-                iocage_ip4_dict["ip4"].append({"ifc": i[0], "ip": i[1], "mask": "-"})
+    for raw_item in ip4.split(","):
+        item = raw_item.strip()
+        if not item:
+            continue
+        match = _IP4_RE.match(item)
+        if match:
+            ifc, ip, mask = match.groups()
+            ip4_list.append({"ifc": ifc, "ip": ip, "mask": mask or "-"})
         else:
-            iocage_ip4_dict["msg"] += item
+            msg_parts.append(item)
 
-    return iocage_ip4_dict
+    return {"ip4": ip4_list, "msg": ",".join(msg_parts)}
+
+
+def _join_wrapped_cells(raw_cells, col_width):
+    """Reconstruct a texttable cell value that may span multiple wrapped lines."""
+    result = ""
+    prev_hard_wrap = False
+
+    for raw in raw_cells:
+        stripped = raw.strip()
+        if not stripped:
+            continue
+        if not result:
+            result = stripped
+        elif prev_hard_wrap or result.endswith((",", "|", "/", "-")):
+            result += stripped
+        else:
+            result += f" {stripped}"
+
+        # texttable pads 1 space on each side; a line reaching col_width - 2 indicates a mid-token wrap
+        prev_hard_wrap = len(raw.rstrip()) >= (col_width - 2)
+
+    return result
 
 
 class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
@@ -212,17 +235,13 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
     NAME = "vbotka.freebsd.iocage"
     IOCAGE = "/usr/local/bin/iocage"
 
-    def __init__(self):
-        super().__init__()
-
     def verify_file(self, path):
-        valid = False
-        if super().verify_file(path):
-            if path.endswith(("iocage.yaml", "iocage.yml")):
-                valid = True
-            else:
-                self.display.vvv('Skipping due to inventory source not ending in "iocage.yaml" nor "iocage.yml"')
-        return valid
+        if not super().verify_file(path):
+            return False
+        if path.endswith(("iocage.yaml", "iocage.yml")):
+            return True
+        self.display.vvv('Skipping due to inventory source not ending in "iocage.yaml" nor "iocage.yml"')
+        return False
 
     def parse(self, inventory, loader, path, cache=True):
         super().parse(inventory, loader, path)
@@ -246,165 +265,226 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
 
         self.populate(results)
 
-    def get_inventory(self, path):
+    def _build_exec_context(self):
         host = self.get_option("host")
+        user = self.get_option("user")
+        env = self.get_option("env")
         sudo = self.get_option("sudo")
         sudo_preserve_env = self.get_option("sudo_preserve_env")
-        env = self.get_option("env")
+
+        if sudo_preserve_env and not sudo:
+            self.display.warning("sudo_preserve_env is enabled without sudo; ignoring sudo_preserve_env.")
+
+        proc_env = os.environ.copy()
+        is_remote = host != "localhost"
+
+        if not is_remote:
+            base_cmd = []
+            proc_env.update({str(k): str(v) for k, v in env.items()})
+        else:
+            target = f"{user}@{host}" if user else host
+            base_cmd = ["ssh", target]
+            if env:
+                # Use `env` so variable assignment works in both POSIX shells and csh/tcsh
+                base_cmd.append("env")
+                base_cmd.extend(shlex.quote(f"{k}={v}") for k, v in env.items())
+
+        return {
+            "base_cmd": base_cmd,
+            "proc_env": proc_env,
+            "is_remote": is_remote,
+            "sudo": sudo,
+            "sudo_preserve_env": sudo_preserve_env,
+        }
+
+    def _exec(self, ctx, args, use_sudo=False, check=True):
+        cmd_args = []
+        if use_sudo and ctx["sudo"]:
+            cmd_args.append("sudo")
+            if ctx["sudo_preserve_env"]:
+                cmd_args.append("--preserve-env")
+        cmd_args.extend(args)
+
+        if ctx["is_remote"]:
+            cmd = ctx["base_cmd"] + [shlex.quote(arg) for arg in cmd_args]
+        else:
+            cmd = ctx["base_cmd"] + cmd_args
+
+        try:
+            proc = subprocess.run(
+                cmd,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env=ctx["proc_env"],
+                check=False,
+            )
+        except (OSError, subprocess.SubprocessError) as e:
+            raise AnsibleError(f"Failed to run cmd={cmd}: {e}") from e
+
+        if proc.returncode != 0:
+            if check:
+                raise AnsibleError(
+                    f"Failed to run cmd={cmd}, rc={proc.returncode}, stderr={to_native(proc.stderr)}"
+                )
+            return proc.returncode, ""
+
+        try:
+            stdout = to_text(proc.stdout, errors="surrogate_or_strict")
+        except UnicodeError as e:
+            raise AnsibleError(f"Invalid (non unicode) input returned: {e}") from e
+
+        return proc.returncode, stdout
+
+    def get_inventory(self, path):
         get_properties = self.get_option("get_properties")
         hooks_results = self.get_option("hooks_results")
         inventory_hostname_tag = self.get_option("inventory_hostname_tag")
         inventory_hostname_required = self.get_option("inventory_hostname_required")
 
-        cmd = []
-        my_env = os.environ.copy()
-        if host == "localhost":
-            my_env.update({str(k): str(v) for k, v in env.items()})
-        else:
-            user = self.get_option("user")
-            cmd.append("ssh")
-            cmd.append(f"{user}@{host}")
-            cmd.extend([f"{k}={v}" for k, v in env.items()])
+        # Validate option combinations before running external commands
+        if inventory_hostname_tag and not get_properties:
+            raise AnsibleParserError(
+                "Jail properties are needed to use inventory_hostname_tag. Enable get_properties."
+            )
+        if inventory_hostname_required and not inventory_hostname_tag:
+            raise AnsibleParserError(
+                "inventory_hostname_required requires inventory_hostname_tag to be configured."
+            )
 
-        cmd_list = cmd.copy()
-        if sudo:
-            cmd_list.append("sudo")
-            if sudo_preserve_env:
-                cmd_list.append("--preserve-env")
-        cmd_list.append(self.IOCAGE)
-        cmd_list.append("list")
-        cmd_list.append("--long")
+        ctx = self._build_exec_context()
+
         try:
-            p = Popen(cmd_list, stdout=PIPE, stderr=PIPE, env=my_env)
-            stdout, stderr = p.communicate()
-            if p.returncode != 0:
-                raise AnsibleError(f"Failed to run cmd={cmd_list}, rc={p.returncode}, stderr={to_native(stderr)}")
-
-            try:
-                t_stdout = to_text(stdout, errors="surrogate_or_strict")
-            except UnicodeError as e:
-                raise AnsibleError(f"Invalid (non unicode) input returned: {e}") from e
-
-        except Exception as e:
+            _, t_stdout = self._exec(ctx, [self.IOCAGE, "list", "--long"], use_sudo=True)
+        except AnsibleError as e:
             raise AnsibleParserError(f"Failed to parse {to_native(path)}: {e}") from e
 
         results = {"_meta": {"hostvars": {}}}
         self.get_jails(t_stdout, results)
 
+        hostnames = list(results["_meta"]["hostvars"].keys())
+        if not hostnames:
+            return results
+
+        # Keep SSH concurrency bounded under OpenSSH's default MaxStartups (10)
+        max_workers = min(4 if ctx["is_remote"] else 8, len(hostnames))
+
         if get_properties:
-            for hostname in results["_meta"]["hostvars"]:
-                cmd_get_properties = cmd.copy()
-                cmd_get_properties.append(self.IOCAGE)
-                cmd_get_properties.append("get")
-                cmd_get_properties.append("--all")
-                cmd_get_properties.append(f"{hostname}")
-                try:
-                    p = Popen(cmd_get_properties, stdout=PIPE, stderr=PIPE, env=my_env)
-                    stdout, stderr = p.communicate()
-                    if p.returncode != 0:
-                        raise AnsibleError(
-                            f"Failed to run cmd={cmd_get_properties}, rc={p.returncode}, stderr={to_native(stderr)}"
-                        )
+            def _fetch_props(hostname):
+                _, prop_stdout = self._exec(ctx, [self.IOCAGE, "get", "--all", hostname])
+                return hostname, prop_stdout
 
-                    try:
-                        t_stdout = to_text(stdout, errors="surrogate_or_strict")
-                    except UnicodeError as e:
-                        raise AnsibleError(f"Invalid (non unicode) input returned: {e}") from e
-
-                except Exception as e:
-                    raise AnsibleError(f"Failed to get properties: {e}") from e
-
-                self.get_properties(t_stdout, results, hostname)
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                for hostname, prop_stdout in executor.map(_fetch_props, hostnames):
+                    self.get_properties(prop_stdout, results, hostname)
 
         if hooks_results:
-            cmd_get_pool = cmd.copy()
-            cmd_get_pool.append(self.IOCAGE)
-            cmd_get_pool.append("get")
-            cmd_get_pool.append("--pool")
-            try:
-                p = Popen(cmd_get_pool, stdout=PIPE, stderr=PIPE, env=my_env)
-                stdout, stderr = p.communicate()
-                if p.returncode != 0:
-                    raise AnsibleError(
-                        f"Failed to run cmd={cmd_get_pool}, rc={p.returncode}, stderr={to_native(stderr)}"
-                    )
-                try:
-                    iocage_pool = to_text(stdout, errors="surrogate_or_strict").strip()
-                except UnicodeError as e:
-                    raise AnsibleError(f"Invalid (non unicode) input returned: {e}") from e
-            except Exception as e:
-                raise AnsibleError(f"Failed to get pool: {e}") from e
+            _, pool_stdout = self._exec(ctx, [self.IOCAGE, "get", "--pool"])
+            iocage_pool = pool_stdout.strip()
+            if not iocage_pool:
+                raise AnsibleError("Failed to determine iocage pool: empty output from 'iocage get --pool'")
 
-            for hostname in results["_meta"]["hostvars"]:
-                iocage_hooks = []
+            def _fetch_hooks(hostname):
+                jail_hooks = []
+                root_dir = f"/{iocage_pool}/iocage/jails/{hostname}/root"
                 for hook in hooks_results:
-                    path = f"/{iocage_pool}/iocage/jails/{hostname}/root{hook}"
-                    cmd_cat_hook = cmd.copy()
-                    cmd_cat_hook.append("cat")
-                    cmd_cat_hook.append(path)
-                    try:
-                        p = Popen(cmd_cat_hook, stdout=PIPE, stderr=PIPE, env=my_env)
-                        stdout, stderr = p.communicate()
-                        if p.returncode != 0:
-                            iocage_hooks.append("-")
-                            continue
+                    hook_path = posixpath.join(root_dir, hook.lstrip("/"))
+                    rc, hook_stdout = self._exec(ctx, ["cat", hook_path], check=False)
+                    jail_hooks.append(hook_stdout.strip() if rc == 0 else "-")
+                return hostname, jail_hooks
 
-                        try:
-                            iocage_hook = to_text(stdout, errors="surrogate_or_strict").strip()
-                        except UnicodeError as e:
-                            raise AnsibleError(f"Invalid (non unicode) input returned: {e}") from e
+            with ThreadPoolExecutor(max_workers=max_workers) as executor:
+                for hostname, jail_hooks in executor.map(_fetch_hooks, hostnames):
+                    results["_meta"]["hostvars"][hostname]["iocage_hooks"] = jail_hooks
 
-                    except Exception:
-                        iocage_hooks.append("-")
-                    else:
-                        iocage_hooks.append(iocage_hook)
-
-                results["_meta"]["hostvars"][hostname]["iocage_hooks"] = iocage_hooks
-
-        # Optionally, get the jails names from the properties notes.
-        # Requires the notes format "t1=v1 t2=v2 ..."
         if inventory_hostname_tag:
-            if not get_properties:
-                raise AnsibleError("Jail properties are needed to use inventory_hostname_tag. Enable get_properties")
-            update = {}
+            renamed_hostvars = {}
             for hostname, host_vars in results["_meta"]["hostvars"].items():
-                tags = dict(tag.split("=", 1) for tag in host_vars["iocage_properties"]["notes"].split() if "=" in tag)
+                notes = host_vars.get("iocage_properties", {}).get("notes", "")
+                tags = dict(tag.split("=", 1) for tag in notes.split() if "=" in tag)
                 if inventory_hostname_tag in tags:
-                    update[hostname] = tags[inventory_hostname_tag]
+                    alias = tags[inventory_hostname_tag]
                 elif inventory_hostname_required:
-                    raise AnsibleError(f"Mandatory tag {inventory_hostname_tag!r} is missing in the properties notes.")
-            for hostname, alias in update.items():
-                results["_meta"]["hostvars"][alias] = results["_meta"]["hostvars"].pop(hostname)
+                    raise AnsibleError(
+                        f"Mandatory tag {inventory_hostname_tag!r} is missing in the properties notes for jail {hostname!r}."
+                    )
+                else:
+                    alias = hostname
+
+                if alias in renamed_hostvars:
+                    raise AnsibleError(
+                        f"Duplicate inventory hostname {alias!r} produced by inventory_hostname_tag "
+                        f"{inventory_hostname_tag!r} (collision on jail {hostname!r})."
+                    )
+                renamed_hostvars[alias] = host_vars
+            results["_meta"]["hostvars"] = renamed_hostvars
 
         return results
 
     def get_jails(self, t_stdout, results):
         lines = t_stdout.splitlines()
-        if len(lines) < 5:
+        sep_idx = next((idx for idx, line in enumerate(lines) if _HEADER_SEP_RE.match(line)), None)
+        if sep_idx is None or sep_idx == 0:
             return
-        indices = [i for i, val in enumerate(lines[1]) if val == "|"]
-        for line in lines[3::2]:
-            jail = [line[i + 1 : j].strip() for i, j in zip(indices[:-1], indices[1:])]
-            iocage_name = jail[1]
-            iocage_ip4_dict = _parse_ip4(jail[6])
-            if iocage_ip4_dict["ip4"]:
-                iocage_ip4 = ",".join([d["ip"] for d in iocage_ip4_dict["ip4"]])
-            else:
-                iocage_ip4 = "-"
-            results["_meta"]["hostvars"][iocage_name] = {}
-            results["_meta"]["hostvars"][iocage_name]["iocage_jid"] = jail[0]
-            results["_meta"]["hostvars"][iocage_name]["iocage_boot"] = jail[2]
-            results["_meta"]["hostvars"][iocage_name]["iocage_state"] = jail[3]
-            results["_meta"]["hostvars"][iocage_name]["iocage_type"] = jail[4]
-            results["_meta"]["hostvars"][iocage_name]["iocage_release"] = jail[5]
-            results["_meta"]["hostvars"][iocage_name]["iocage_ip4_dict"] = iocage_ip4_dict
-            results["_meta"]["hostvars"][iocage_name]["iocage_ip4"] = iocage_ip4
-            results["_meta"]["hostvars"][iocage_name]["iocage_ip6"] = jail[7]
-            results["_meta"]["hostvars"][iocage_name]["iocage_template"] = jail[8]
-            results["_meta"]["hostvars"][iocage_name]["iocage_basejail"] = jail[9]
+
+        header_line = lines[sep_idx - 1]
+        indices = [i for i, val in enumerate(header_line) if val == "|"]
+        if len(indices) < 2:
+            return
+
+        spans = [(i + 1, j) for i, j in zip(indices[:-1], indices[1:])]
+        headers = [header_line[start:end].strip().lower() for start, end in spans]
+        current_cells = [[] for _ in headers]
+
+        def _commit_row():
+            if not any(cell.strip() for col in current_cells for cell in col):
+                return
+            values = [
+                _join_wrapped_cells(col_lines, end - start)
+                for col_lines, (start, end) in zip(current_cells, spans)
+            ]
+            row = dict(zip(headers, values))
+            iocage_name = row.get("name", "")
+            if not iocage_name:
+                return
+
+            iocage_ip4_dict = _parse_ip4(row.get("ip4", "-"))
+            iocage_ip4 = (
+                ",".join(d["ip"] for d in iocage_ip4_dict["ip4"])
+                if iocage_ip4_dict["ip4"]
+                else "-"
+            )
+
+            results["_meta"]["hostvars"][iocage_name] = {
+                "iocage_name": iocage_name,
+                "iocage_jid": row.get("jid", "-"),
+                "iocage_boot": row.get("boot", "-"),
+                "iocage_state": row.get("state", "-"),
+                "iocage_type": row.get("type", "-"),
+                "iocage_release": row.get("release", "-"),
+                "iocage_ip4_dict": iocage_ip4_dict,
+                "iocage_ip4": iocage_ip4,
+                "iocage_ip6": row.get("ip6", "-"),
+                "iocage_template": row.get("template", "-"),
+                "iocage_basejail": row.get("basejail", "-"),
+            }
+
+        data_start = sep_idx + 1
+        for line in lines[data_start:]:
+            if line.startswith("+"):
+                _commit_row()
+                current_cells = [[] for _ in headers]
+            elif line.startswith("|"):
+                for col_idx, (start, end) in enumerate(spans):
+                    current_cells[col_idx].append(line[start:end])
+
+        _commit_row()
 
     def get_properties(self, t_stdout, results, hostname):
-        properties = dict(x.split(":", 1) for x in t_stdout.splitlines())
+        properties = {}
+        for line in t_stdout.splitlines():
+            if ":" in line:
+                key, val = line.split(":", 1)
+                properties[key] = val
         results["_meta"]["hostvars"][hostname]["iocage_properties"] = properties
 
     def populate(self, results):
@@ -414,6 +494,6 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
             self.inventory.add_host(hostname, group="all")
             for var, value in host_vars.items():
                 self.inventory.set_variable(hostname, var, value)
-            self._set_composite_vars(self.get_option("compose"), host_vars, hostname, strict=True)
+            self._set_composite_vars(self.get_option("compose"), host_vars, hostname, strict=strict)
             self._add_host_to_composed_groups(self.get_option("groups"), host_vars, hostname, strict=strict)
             self._add_host_to_keyed_groups(self.get_option("keyed_groups"), host_vars, hostname, strict=strict)

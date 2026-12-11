@@ -224,14 +224,14 @@ Create ``dhclient`` hooks in ``<dataset>/root/etc/``:
    * These hooks are required to configure ``hooks_results`` in the
      :ref:`ug_inventory_iocage`.
 
-   * See `man dhclient-script`_.
+   * See man `dhclient-script(8)`_.
 
 pkglist
 ^^^^^^^
 
 ``pkglist`` is an optional attribute of the ``templates`` dictionary. Its value
 is the destination path on the iocage host where ``pkgs.json`` is copied. See
-the ``--pkglist`` option in `man iocage(8)`_:
+the ``--pkglist`` option in man `iocage(8)`_:
 
 .. code-block:: yaml
 

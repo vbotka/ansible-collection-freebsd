@@ -1,0 +1,14 @@
+iocage
+======
+
+* sudo scope preserved for backwards compatibility: In the original code, sudo
+  only wraps iocage list --long (matching the documented NOPASSWD:
+  /usr/local/bin/iocage list* sudoers rule), whereas iocage get --all, iocage
+  get --pool, and cat do not use sudo. Applying sudo to get or cat automatically
+  would break existing users' sudoers rules. If elevated privileges are ever
+  needed for get_properties or hooks_results, adding a separate opt-in boolean
+  (e.g., sudo_all) is safer than changing sudo's existing scope.
+
+* No shared instance state across parse() calls: _build_exec_context() returns a
+  local context dictionary rather than mutating self, which prevents option
+  bleed if Ansible parses multiple .iocage.yml inventory files in the same run.

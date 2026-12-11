@@ -37,7 +37,7 @@ For non-idempotent operations (such as provisioning multiple instances with the
 .. seealso::
 
    * `iocage Best Practices`_
-   * `man iocage(8)`_
+   * man `iocage(8)`_
    * `iocage - FreeBSD Jail Manager`_
    * :ref:`ug_qa_iocage_storage_structure`
    * `iocage jail type - base jail vs clone. Which to choose?`_

@@ -1,7 +1,9 @@
+.. _ug_inventory_iocage_tags:
+
 Tags
 ^^^^
 
-Quoting `man iocage(8)`_:
+Quoting man `iocage(8)`_:
 
 .. code-block:: text
 
@@ -16,9 +18,9 @@ We use the format ``notes="tag1=value1 tag2=value2 ..."``.
 
 .. note::
 
-   The iocage tags are not related to `Ansible tags`_.
+   The ``iocage`` tags are not related to `Ansible tags`_.
 
-As root on the iocage host, set the ``notes`` property for each jail:
+As root on the ``iocage`` host, set the ``notes`` property for each jail:
 
 .. code-block:: console
    :emphasize-lines: 1,3,5
@@ -58,11 +60,11 @@ Update the inventory configuration file ``hosts/02_iocage.yml``. Enable the
      ``notes``.
 
    * Here, the composed variable ``iocage_tags`` expects space-delimited
-     key-value pairs in ``notes`` (``key1=val1 key2=val2 ...``).
+     key-value pairs in ``notes`` (``tag1=value1 tag2=value2 ...``).
 
    * Alternative approaches can also be used, such as regex extraction:
 
-     .. code-block:: yaml
+     .. code-block:: yaml+jinja
 
         iocage_tags: dict(iocage_properties.notes | regex_findall('(\w+)=([\w\-]+)'))
 
@@ -71,6 +73,7 @@ To verify the tags and groups, create the playbook ``pb-test-groups.yml``:
 .. code-block:: yaml+jinja
 
    - hosts: all
+     gather_facts: false
      remote_user: admin
 
      vars:

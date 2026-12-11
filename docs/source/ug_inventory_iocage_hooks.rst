@@ -3,12 +3,11 @@
 Hooks
 ^^^^^
 
-The ``iocage`` utility internally opens a console to a jail to
-retrieve its DHCP address, an operation that requires root
-privileges. If you run ``iocage list -l`` as an unprivileged user, the
-IP4 field displays ``DHCP (running -- address requires root)``.  If
-granting root or ``sudo`` privileges is not desired, configure
-``/etc/dhclient-exit-hooks`` inside the jail to record the assigned
+The ``iocage`` utility internally opens a console to a jail to retrieve its DHCP
+address, an operation that requires root privileges. If you run ``iocage list
+-l`` as an unprivileged user, the IP4 field displays ``DHCP (running -- address
+requires root)``.  If granting root or ``sudo`` privileges is not desired,
+configure ``/etc/dhclient-exit-hooks`` inside the jail to record the assigned
 address. For example:
 
 .. code-block:: sh
@@ -16,11 +15,12 @@ address. For example:
    # /zroot/iocage/jails/srv_1/root/etc/dhclient-exit-hooks
    case "$reason" in
        "BOUND"|"REBIND"|"REBOOT"|"RENEW")
-       echo "$new_ip_address" > "/var/db/dhclient-hook.address.$interface"
-       ;;
+           echo "$new_ip_address" > "/var/db/dhclient-hook.address.$interface"
+           ;;
    esac
 
-where ``/zroot/iocage`` is the activated ZFS pool:
+where ``zroot`` is the activated ZFS pool (with dataset ``zroot/iocage`` mounted
+at ``/zroot/iocage``):
 
 .. code-block:: console
    :emphasize-lines: 1
@@ -46,7 +46,7 @@ where ``/zroot/iocage`` is the activated ZFS pool:
    zroot/iocage/templates/ansible-client        681M   446G   432K  /zroot/iocage/templates/ansible-client
    zroot/iocage/templates/ansible-client/root   681M   446G  3.53G  /zroot/iocage/templates/ansible-client/root
 
-.. seealso:: `man dhclient-script(8)`_
+.. seealso:: man `dhclient-script(8)`_
 
 Update the inventory configuration ``hosts/02_iocage.yml`` to use the
 ``hooks_results`` parameter instead of ``sudo``:
@@ -61,11 +61,11 @@ Update the inventory configuration ``hosts/02_iocage.yml`` to use the
 
 .. note::
 
-   The ``hooks_results`` parameter expects the active pool to be
-   mounted at ``/<poolname>``. For example, if you activate the pool
-   ``zroot``, the plugin expects to find ``hooks_results`` files at
-   ``/zroot/iocage/jails/<name>/root``.  If your pool is mounted
-   elsewhere, create a symlink to this path.
+   The ``hooks_results`` parameter expects the active pool to be mounted at
+   ``/<poolname>``. For example, if you activate the pool ``zroot``, the plugin
+   expects to find ``hooks_results`` files at
+   ``/zroot/iocage/jails/<name>/root``.  If your pool is mounted elsewhere,
+   create a symlink to this path.
 
 As admin on the control node, display the inventory:
 
@@ -125,8 +125,8 @@ As admin on the control node, display the inventory:
              iocage_template: ansible-client
              iocage_type: jail
 
-Update ``hosts/02_iocage.yml`` to `compose`_ ``ansible_host`` from the
-hook output:
+Update ``hosts/02_iocage.yml`` to `compose`_ ``ansible_host`` from the hook
+output:
 
 .. code-block:: yaml+jinja
    :emphasize-lines: 7
@@ -139,8 +139,7 @@ hook output:
    compose:
      ansible_host: (iocage_hooks.0 == '-') | ternary(iocage_ip4, iocage_hooks.0)
 
-To test connectivity to the jails, create the playbook
-``pb-test-uname.yml``:
+To test connectivity to the jails, create the playbook ``pb-test-uname.yml``:
 
 .. code-block:: yaml
 
@@ -155,7 +154,7 @@ To test connectivity to the jails, create the playbook
          ansible.builtin.command: uname -a
          register: out
 
-       - name: Display uname output
+       - name: Display uname
          ansible.builtin.debug:
            var: out.stdout
 
@@ -191,5 +190,4 @@ Run the playbook:
 
 .. note:: 
 
-   This playbook and inventory configuration also work with `Shared IP
-   jails`_.
+   This playbook and inventory configuration also work with `Shared IP jails`_.

@@ -89,7 +89,7 @@ Notes
    * `FreeBSD Handbook 32.9.2. Virtual Hosting`_
    * `Apache HTTP Server Virtual Host`_
    * `Apache HTTP Server - SSL/TLS Strong Encryption`_
-   * `man 8 iocage`_
+   * man `iocage(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^

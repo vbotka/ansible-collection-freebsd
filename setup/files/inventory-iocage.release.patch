@@ -1,11 +1,11 @@
-diff --git a/setup/distfiles/inventory/iocage.py b/setup/distfiles/inventory/iocage.py
-index 96d0873..f6fb183 100644
---- a/setup/distfiles/inventory/iocage.py
-+++ b/setup/distfiles/inventory/iocage.py
+diff --git a/plugins/inventory/iocage.py b/plugins/inventory/iocage.py
+index 2839ceb54..c62b2c416 100644
+--- a/plugins/inventory/iocage.py
++++ b/plugins/inventory/iocage.py
 @@ -7,7 +7,7 @@ from __future__ import annotations
  DOCUMENTATION = r"""
  name: iocage
- short_description: C(iocage) inventory source
+ short_description: iocage inventory source
 -version_added: 10.2.0
 +version_added: 0.3.0
  author:
@@ -123,7 +123,7 @@ index 96d0873..f6fb183 100644
  host: 10.1.0.73
  user: admin
  hooks_results:
-@@ -209,7 +209,7 @@ def _parse_ip4(ip4):
+@@ -232,7 +232,7 @@ def _join_wrapped_cells(raw_cells, col_width):
  class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
      """Host inventory parser for ansible using iocage as source."""
  
@@ -131,4 +131,4 @@ index 96d0873..f6fb183 100644
 +    NAME = "vbotka.freebsd.iocage"
      IOCAGE = "/usr/local/bin/iocage"
  
-     def __init__(self):
+     def verify_file(self, path):

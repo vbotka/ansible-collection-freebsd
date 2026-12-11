@@ -13,6 +13,7 @@ Release Summary
 
 Major Changes
 -------------
+* Inventory iocage update current
 * Module iocage update current.
 * Filter clean_unsafe upgrade. Add unit test.
 * Filter iocage upgrade.
@@ -25,6 +26,7 @@ Minor Changes
 * Docs. UG update 'Filter vbotka.freebsd.clean_unsafe'.
 * Docs. UG update 'Filter vbotka.freebsd.combine_properties'.
 * Docs. UG update 'Filter vbotka.freebsd.project'.
+* Docs. UG update 'Invewntory vbotka.freebsd.iocage'.
 * Docs. UG update BP References.
 * Docs. UG update examples 010, 041, 045.
 * Docs. Remove duplicate examples from sandbox.

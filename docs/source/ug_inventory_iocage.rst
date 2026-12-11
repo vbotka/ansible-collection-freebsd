@@ -5,8 +5,8 @@
 Inventory vbotka.freebsd.iocage
 -------------------------------
 
-This ``iocage`` inventory plugin gets the inventory from the `iocage(8)`_ jail
-manager.
+This ``iocage`` inventory plugin retrieves inventory hosts from the `iocage(8)`_
+jail manager.
 
 .. toctree::
    :maxdepth: 1
@@ -32,15 +32,14 @@ manager.
 
    - Requires `sysutils/iocage`_ on the jail host.
 
-   - Extends `inventory plugin ansible.builtin.constructed`_. See the
-     `Examples`_.
+   - Extends the `ansible.builtin.constructed`_ inventory plugin (see its
+     `Examples`_).
 
-   - Implements inventory caching. See `Enabling inventory cache
-     plugins`_.
+   - Implements inventory caching (see `Enabling inventory cache plugins`_).
 
 .. seealso::
 
    - `iocage - FreeBSD Jail Manager`_
-   - `man iocage(8)`_
+   - man `iocage(8)`_
    - `Jails and Containers`_
-   - Ansible Galaxy `inventory iocage`_
+   - Ansible Galaxy: `inventory iocage`_

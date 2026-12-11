@@ -3,8 +3,8 @@
 Basics
 ^^^^^^
 
-As root on the iocage host, create three `VNET jails`_ with a DHCP
-interface from the template ``ansible-client``:
+As root on the ``iocage`` host, create three `VNET jails`_ with DHCP interfaces
+from the template ``ansible-client``:
 
 .. code-block:: console
    :emphasize-lines: 1,3,5
@@ -15,10 +15,6 @@ interface from the template ``ansible-client``:
    srv_2 successfully created!
    shell> iocage create --template ansible-client --name srv_3 bpf=1 dhcp=1 vnet=1
    srv_3 successfully created!
-
-.. seealso::
-
-   `Configuring a VNET Jail`_
 
 As admin on the control node, list the jails:
 
@@ -65,6 +61,7 @@ Display the inventory:
                msg: DHCP (not running)
              iocage_ip6: '-'
              iocage_jid: None
+             iocage_name: srv_1
              iocage_release: 14.2-RELEASE-p3
              iocage_state: down
              iocage_template: ansible-client
@@ -78,6 +75,7 @@ Display the inventory:
                msg: DHCP (not running)
              iocage_ip6: '-'
              iocage_jid: None
+             iocage_name: srv_2
              iocage_release: 14.2-RELEASE-p3
              iocage_state: down
              iocage_template: ansible-client
@@ -91,12 +89,16 @@ Display the inventory:
                msg: DHCP (not running)
              iocage_ip6: '-'
              iocage_jid: None
+             iocage_name: srv_3
              iocage_release: 14.2-RELEASE-p3
              iocage_state: down
              iocage_template: ansible-client
              iocage_type: jail
 
 Alternatively, create `Shared IP jails`_:
+
+
+List the jails:
 
 .. code-block:: console
    :emphasize-lines: 1,3,5
@@ -121,10 +123,6 @@ Alternatively, create `Shared IP jails`_:
    +------+-------+------+-------+------+-----------------+-------------------+-----+----------------+----------+
    | None | srv_3 | off  | down  | jail | 14.2-RELEASE-p3 | em0|10.1.0.103/24 | -   | ansible-client | no       |
    +------+-------+------+-------+------+-----------------+-------------------+-----+----------------+----------+
-
-.. seealso::
-
-   `Configuring a Shared IP Jail`_
 
 .. hint::
 

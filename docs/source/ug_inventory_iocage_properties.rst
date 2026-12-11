@@ -24,6 +24,7 @@ To inspect the retrieved properties, create the playbook
 .. code-block:: yaml
 
    - hosts: all
+     gather_facts: false
      remote_user: admin
 
      vars:
@@ -197,3 +198,18 @@ Run the playbook, limiting execution to ``srv_3``:
 
    PLAY RECAP **********************************************************************************************************
    srv_3                      : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+.. hint::
+
+   Because ``get_properties: true`` executes ``iocage get --all`` once per jail,
+   inventory lookups take longer as the jail count grows.  Enable inventory
+   caching to reuse results across runs:
+
+   .. code-block:: yaml
+      :emphasize-lines: 5
+
+      plugin: vbotka.freebsd.iocage
+      host: 10.1.0.73
+      user: admin
+      get_properties: true
+      cache: true

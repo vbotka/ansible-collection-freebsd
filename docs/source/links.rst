@@ -203,6 +203,7 @@
 .. _defaults/main: https://github.com/vbotka/ansible-freebsd-postinstall/tree/master/defaults/main
 .. _devel/uclcmd: https://www.freshports.org/devel/uclcmd/
 .. _dhclient-exit-hooks: https://man.freebsd.org/cgi/man.cgi?dhclient-script(8)
+.. _dhclient-script(8): https://man.freebsd.org/cgi/man.cgi?dhclient-script
 .. _display_ok_hosts: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_ok_hosts
 .. _display_skipped_hosts: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_skipped_hosts
 .. _env: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage#parameters
@@ -263,10 +264,10 @@
 .. _iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _iocage_template: https://github.com/vbotka/ansible-freebsd-iocage-template/
-.. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
 .. _jail parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-jail
 .. _jail property: https://freebsd.github.io/iocage/basic-use.html?highlight=properties#set-jail-property
 .. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
+.. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
 .. _jexec(8): https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
@@ -274,13 +275,9 @@
 .. _lookup galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _lookup vbotka.freebsd.galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _man 4 if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
-.. _man 8 iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage
-.. _man dhclient-script: https://man.freebsd.org/cgi/man.cgi?dhclient-script
-.. _man dhclient-script(8): https://man.freebsd.org/cgi/man.cgi?dhclient-script
 .. _man if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man ifconfig: https://man.freebsd.org/cgi/man.cgi?query=ifconfig
-.. _man iocage: https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
-.. _man iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
+.. _iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _man jail: https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _man jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _man pkg.conf: https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
