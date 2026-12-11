@@ -28,6 +28,7 @@ Minor Changes
 * Docs. UG update 'Filter vbotka.freebsd.combine_properties'.
 * Docs. UG update 'Filter vbotka.freebsd.project'.
 * Docs. UG update 'Inventory vbotka.freebsd.iocage'.
+* Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
 * Docs. UG update BP References.
 * Docs. UG update examples 010-019, 040, 041, 045.
 * Docs. Remove duplicate examples from sandbox.

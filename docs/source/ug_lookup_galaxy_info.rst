@@ -1,14 +1,15 @@
 .. _ug_lookup_galaxy_info:
 
+Lookup vbotka.freebsd.galaxy_info
+---------------------------------
+
 .. index::
    single: lookup vbotka.freebsd.galaxy_info; Lookup galaxy_info
    single: vbotka.freebsd.galaxy_info; Lookup galaxy_info
    single: galaxy_info; Lookup galaxy_info
 
-Lookup vbotka.freebsd.galaxy_info
----------------------------------
-
-The ``galaxy_info`` lookup plugin retrieves metadata from ``galaxy.yml``.
+The ``galaxy_info`` lookup plugin retrieves collection metadata from
+``MANIFEST.json`` or ``galaxy.yml``.
 
 .. hint::
 
