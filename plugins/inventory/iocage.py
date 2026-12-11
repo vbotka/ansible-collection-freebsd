@@ -354,7 +354,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
         ctx = self._build_exec_context()
 
         try:
-            _, t_stdout = self._exec(ctx, [self.IOCAGE, "list", "--long"], use_sudo=True)
+            _rc, t_stdout = self._exec(ctx, [self.IOCAGE, "list", "--long"], use_sudo=True)
         except AnsibleError as e:
             raise AnsibleParserError(f"Failed to parse {to_native(path)}: {e}") from e
 
@@ -370,7 +370,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
 
         if get_properties:
             def _fetch_props(hostname):
-                _, prop_stdout = self._exec(ctx, [self.IOCAGE, "get", "--all", hostname])
+                _rc, prop_stdout = self._exec(ctx, [self.IOCAGE, "get", "--all", hostname])
                 return hostname, prop_stdout
 
             with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -378,7 +378,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
                     self.get_properties(prop_stdout, results, hostname)
 
         if hooks_results:
-            _, pool_stdout = self._exec(ctx, [self.IOCAGE, "get", "--pool"])
+            _rc, pool_stdout = self._exec(ctx, [self.IOCAGE, "get", "--pool"])
             iocage_pool = pool_stdout.strip()
             if not iocage_pool:
                 raise AnsibleError("Failed to determine iocage pool: empty output from 'iocage get --pool'")
@@ -433,7 +433,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
 
         spans = [(i + 1, j) for i, j in zip(indices[:-1], indices[1:])]
         headers = [header_line[start:end].strip().lower() for start, end in spans]
-        current_cells = [[] for _ in headers]
+        current_cells = [[] for _header in headers]
 
         def _commit_row():
             if not any(cell.strip() for col in current_cells for cell in col):
@@ -472,7 +472,7 @@ class InventoryModule(BaseInventoryPlugin, Constructable, Cacheable):
         for line in lines[data_start:]:
             if line.startswith("+"):
                 _commit_row()
-                current_cells = [[] for _ in headers]
+                current_cells = [[] for _header in headers]
             elif line.startswith("|"):
                 for col_idx, (start, end) in enumerate(spans):
                     current_cells[col_idx].append(line[start:end])
