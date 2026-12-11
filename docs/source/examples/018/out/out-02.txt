@@ -3,10 +3,10 @@ PLAY [Create clones.] **********************************************************
 
 TASK [Clone from basejail.] ****************************************************
 changed: [iocage_05] => (item=test_511 ansible-test)
-changed: [iocage_05] => (item=test_512 ansible-test)
 changed: [iocage_06] => (item=test_611 ansible-test)
-changed: [iocage_05] => (item=test_513 ansible-test)
+changed: [iocage_05] => (item=test_512 ansible-test)
 changed: [iocage_06] => (item=test_612 ansible-test)
+changed: [iocage_05] => (item=test_513 ansible-test)
 changed: [iocage_06] => (item=test_613 ansible-test)
 
 TASK [Display lists of bases, plugins, templates, and jails.] ******************
@@ -14,15 +14,15 @@ ok: [iocage_05] =>
     msg: |-
         [14.5-RELEASE]
         []
-        [ansible-client]
-        [ab3d9dc8, ansible-test, f00df506, f515d3a0]
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
+        [3ee44082, ansible-test, bd017db3, daef6266, repos, repos-devel]
 ok: [iocage_06] => 
     msg: |-
         [15.0-RELEASE, 15.1-RELEASE]
         []
         [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos,
           ansible-syslogng-client, ansible-syslogng-server]
-        [31f3565a, 95d14b88, ansible-test, e7e6756e, log-server-01, pkg-repo, repos, repos-devel]
+        [2e5ede60, 5e50e6b1, 68b89745, ansible-test, repos, repos-devel]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   

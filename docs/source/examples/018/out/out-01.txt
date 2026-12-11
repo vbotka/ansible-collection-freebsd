@@ -12,13 +12,13 @@ ok: [iocage_06] =>
         []
         [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos,
           ansible-syslogng-client, ansible-syslogng-server]
-        [ansible-test, log-server-01, pkg-repo, repos, repos-devel]
+        [ansible-test, repos, repos-devel]
 ok: [iocage_05] => 
     msg: |-
         [14.5-RELEASE]
         []
-        [ansible-client]
-        [ansible-test]
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
+        [ansible-test, repos, repos-devel]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   

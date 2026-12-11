@@ -16,15 +16,15 @@ ok: [test-511] =>
 TASK [debug] *******************************************************************
 ok: [test-511] => 
     msg: |-
-        all: ['ansible-test', 'test-511', 'test-512', 'test-513', 'log-server-01', 'pkg-repo', 'repos', 'repos-devel', 'test-611', 'test-612', 'test-613']
+        all: ['ansible-test', 'repos', 'repos-devel', 'test-511', 'test-512', 'test-513', 'test-611', 'test-612', 'test-613']
         ungrouped: []
         test_05: ['test-511', 'test-512', 'test-513']
         test_06: ['test-611', 'test-612', 'test-613']
         state_down: ['ansible-test', 'test-511', 'test-512', 'test-513', 'test-611', 'test-612', 'test-613']
-        vmm_iocage_06: ['ansible-test', 'log-server-01', 'pkg-repo', 'repos', 'repos-devel', 'test-611', 'test-612', 'test-613']
+        vmm_iocage_06: ['ansible-test', 'repos', 'repos-devel', 'test-611', 'test-612', 'test-613']
+        state_up: ['repos', 'repos-devel']
         test: ['test-511', 'test-512', 'test-513', 'test-611', 'test-612', 'test-613']
         vmm_iocage_05: ['test-511', 'test-512', 'test-513']
-        state_up: ['log-server-01', 'pkg-repo', 'repos', 'repos-devel']
 
 PLAY RECAP *********************************************************************
 test-511                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

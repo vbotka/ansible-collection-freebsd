@@ -8,10 +8,10 @@ ok: [test-512] =>
     msg: test-512 running at iocage_05
 ok: [test-513] => 
     msg: test-513 running at iocage_05
-ok: [test-611] => 
-    msg: test-611 running at iocage_06
 ok: [test-612] => 
     msg: test-612 running at iocage_06
+ok: [test-611] => 
+    msg: test-611 running at iocage_06
 ok: [test-613] => 
     msg: test-613 running at iocage_06
 

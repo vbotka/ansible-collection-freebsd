@@ -1,34 +1,30 @@
 @all:
   |--@ungrouped:
-  |--@state_down:
-  |  |--ansible-test
-  |  |--test_513
-  |  |--test_512
-  |  |--test_511
-  |  |--test_611
-  |  |--test_612
-  |  |--test_613
   |--@example_018:
-  |  |--test_513
-  |  |--test_512
   |  |--test_511
-  |  |--test_611
-  |  |--test_612
+  |  |--test_512
+  |  |--test_513
   |  |--test_613
-  |--@vmm_iocage_05:
-  |  |--test_513
-  |  |--test_512
+  |  |--test_612
+  |  |--test_611
+  |--@state_down:
   |  |--test_511
+  |  |--ansible-test
+  |  |--test_512
+  |  |--test_513
+  |  |--test_613
+  |  |--test_612
+  |  |--test_611
+  |--@vmm_iocage_05:
+  |  |--test_511
+  |  |--test_512
+  |  |--test_513
   |--@state_up:
   |  |--repos
-  |  |--log_server_01
-  |  |--pkg_repo
   |  |--repos_devel
   |--@vmm_iocage_06:
   |  |--repos
-  |  |--test_611
-  |  |--test_612
-  |  |--test_613
-  |  |--log_server_01
-  |  |--pkg_repo
   |  |--repos_devel
+  |  |--test_613
+  |  |--test_612
+  |  |--test_611

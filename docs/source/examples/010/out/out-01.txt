@@ -22,6 +22,12 @@ changed: [iocage_05] => (item=test-511)
 changed: [iocage_06] => (item=test-611)
 
 TASK [Display lists of bases, plugins, templates, and jails.] ******************
+ok: [iocage_05] => 
+    msg: |-
+        [14.5-RELEASE]
+        []
+        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
+        [ansible-test, repos, repos-devel, test-511, test-512, test-513]
 ok: [iocage_06] => 
     msg: |-
         [15.0-RELEASE, 15.1-RELEASE]
@@ -29,12 +35,6 @@ ok: [iocage_06] =>
         [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos,
           ansible-syslogng-client, ansible-syslogng-server]
         [ansible-test, repos, repos-devel, test-611, test-612, test-613]
-ok: [iocage_05] => 
-    msg: |-
-        [14.5-RELEASE]
-        []
-        [ansible-apache, ansible-client, ansible-init, ansible-nginx, ansible-pkg-repo, ansible-repos]
-        [ansible-test, repos, repos-devel, test-511, test-512, test-513]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=5    changed=3    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

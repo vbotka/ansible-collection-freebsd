@@ -12,6 +12,7 @@ This example extends :ref:`example_015`.
 .. index::
    single: inventory groups; Example 016
    single: inventory ansible.builtin.constructed; Example 016
+   single: inventory vbotka.freebsd.iocage; Example 016
    single: option compose; Example 016
    single: compose; Example 016
    single: option groups; Example 016

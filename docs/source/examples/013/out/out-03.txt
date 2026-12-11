@@ -18,13 +18,14 @@
   |  |--test-613
   |--@vmm_iocage_06:
   |  |--ansible-test
-  |  |--log-server-01
-  |  |--pkg-repo
   |  |--repos
   |  |--repos-devel
   |  |--test-611
   |  |--test-612
   |  |--test-613
+  |--@state_up:
+  |  |--repos
+  |  |--repos-devel
   |--@test:
   |  |--test-511
   |  |--test-512
@@ -36,8 +37,3 @@
   |  |--test-511
   |  |--test-512
   |  |--test-513
-  |--@state_up:
-  |  |--log-server-01
-  |  |--pkg-repo
-  |  |--repos
-  |  |--repos-devel

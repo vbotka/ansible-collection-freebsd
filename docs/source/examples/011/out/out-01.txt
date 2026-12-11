@@ -7,6 +7,7 @@ ok: [test-613] =>
         inventory_hostname: test-613
         ansible_host: 172.16.99.213
 
+        iocage_name: test-613
         iocage_jid: None
         iocage_boot: off
         iocage_state: down

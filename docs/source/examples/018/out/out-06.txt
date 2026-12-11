@@ -3,9 +3,9 @@ PLAY [Start jails in example 018.] *********************************************
 
 TASK [debug] *******************************************************************
 ok: [iocage_05] => 
-    msg: iocage start f00df506 f515d3a0 ab3d9dc8
+    msg: iocage start bd017db3 3ee44082 daef6266
 ok: [iocage_06] => 
-    msg: iocage start 95d14b88 e7e6756e 31f3565a
+    msg: iocage start 68b89745 5e50e6b1 2e5ede60
 
 TASK [command] *****************************************************************
 changed: [iocage_05]
