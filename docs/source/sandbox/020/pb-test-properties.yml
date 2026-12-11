@@ -1,7 +1,0 @@
-- name: Display iocage_properties.
-  hosts: project_example_020
-
-  tasks:
-
-    - debug:
-        var: iocage_properties

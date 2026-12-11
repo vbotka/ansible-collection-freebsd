@@ -1,6 +1,0 @@
-- name: Configure network.
-  hosts: iocage
-  gather_facts: true
-
-  roles:
-    - vbotka.freebsd.network

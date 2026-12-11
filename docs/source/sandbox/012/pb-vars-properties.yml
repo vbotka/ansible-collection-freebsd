@@ -1,6 +1,0 @@
-- hosts: all
-
-  tasks:
-
-    - debug:
-        var: iocage_properties

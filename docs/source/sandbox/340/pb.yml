@@ -1,6 +1,0 @@
-- name: Test role vbotka.freebsd.config_light
-  hosts: state_up
-  gather_facts: true
-
-  roles:
-    - vbotka.freebsd.config_light

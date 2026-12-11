@@ -1,4 +1,0 @@
-plugin: vbotka.freebsd.iocage2
-host: iocage_06
-user: admin
-sudo: true

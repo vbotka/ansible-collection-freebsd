@@ -1,8 +1,0 @@
-alias: [www_d1, www_d2, www_d3, db_d1, db_d2]
-swarms:
-  www_devel:
-    count: 3
-    template: ansible-client
-  db_devel:
-    count: 2
-    template: ansible-client
