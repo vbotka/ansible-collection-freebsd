@@ -292,11 +292,11 @@
 .. _module vbotka.freebsd.iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _module vbotka.freebsd.service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _module vbotka.freebsd.ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
+.. _msgpack package: https://pypi.org/project/msgpack/
 .. _name parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-name
 .. _official Ansible documentation: https://docs.ansible.com/ansible/latest/
 .. _package crossplane: https://pypi.org/project/crossplane/
 .. _package ucl: https://pypi.org/project/ucl/
-.. _ucl package: https://pypi.org/project/ucl/
 .. _pf and bridge: https://forums.freebsd.org/threads/pf-and-bridge-4.77952/
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
@@ -343,6 +343,7 @@
 .. _sysutils/py-iocage: https://www.freshports.org/sysutils/py-iocage/
 .. _sysutils/syslog-ng: https://www.freshports.org/sysutils/syslog-ng/
 .. _textproc/libucl: https://www.freshports.org/textproc/libucl
+.. _ucl package: https://pypi.org/project/ucl/
 .. _uclcmd - Command line tool for working with UCL config files: https://www.freshports.org/devel/uclcmd/
 .. _uclcmd: https://www.freshports.org/devel/uclcmd/
 .. _use_globs: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-use_globs

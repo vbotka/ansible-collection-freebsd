@@ -15,7 +15,7 @@ The ``from_ucl`` filter parses a `UCL`_ string into a Python data structure
 
 .. note::
 
-   This filter requires the ``ucl`` Python bindings for ``libucl`` to be
+   This filter requires the `ucl package`_ Python bindings for ``libucl`` to be
    installed on the Ansible controller.
 
 .. hint::

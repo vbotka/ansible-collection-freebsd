@@ -4,6 +4,7 @@
    single: UCL (Universal Configuration Language); Filter to_ucl
    single: ucl; Filter to_ucl
    single: libucl; Filter to_ucl
+   single: msgpack; Filter to_ucl
 
 .. _ug_filter_to_ucl:
 
@@ -11,6 +12,13 @@ Filter vbotka.freebsd.to_ucl
 ----------------------------
 
 The ``to_ucl`` filter converts a YAML dictionary to a `UCL`_ string.
+
+.. note::
+
+   Requirements on the Ansible controller:
+
+   * `ucl package`_ (Python bindings for ``libucl``)
+   * `msgpack package`_ (optional; required only when ``input_format=msgpack``)
 
 .. hint::
 
