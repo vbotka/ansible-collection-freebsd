@@ -1,0 +1,52 @@
+- name: Test other input formats in to_ucl filter.
+  hosts: localhost
+  connection: local
+
+  vars:
+
+    simple_json: '{"enabled": true, "count": 1}'
+    simple_yaml:
+      enabled: true
+      count: 1
+    simple_yaml_str: |
+      enabled: true
+      count: 1
+    simple_ucl: |
+      enabled = true;
+      count = 1;
+    simple_msgpack: !!binary gqdlbmFibGVkw6Vjb3VudAE=
+
+  tasks:
+
+    - name: Convert a JSON string to UCL.
+      ansible.builtin.debug:
+        msg: |
+          {{ simple_json }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ simple_json | vbotka.freebsd.to_ucl('json') }}
+
+    - name: Convert a YAML dictionary to UCL.
+      ansible.builtin.debug:
+        msg: |
+          {{ simple_yaml | to_yaml | trim }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ simple_yaml | vbotka.freebsd.to_ucl('yaml') }}
+
+    - name: Convert a YAML string to UCL.
+      ansible.builtin.debug:
+        msg: |
+          {{ simple_yaml_str | trim }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ simple_yaml_str | vbotka.freebsd.to_ucl('yaml') }}
+
+    - name: Normalize a UCL string and convert booleans to yes/no.
+      ansible.builtin.debug:
+        msg: |
+          {{ simple_ucl | trim }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ simple_ucl | vbotka.freebsd.to_ucl('ucl', bool_as_yesno=true) }}
+
+    - name: Convert MessagePack bytes to UCL.
+      ansible.builtin.debug:
+        msg: |
+          {{ simple_msgpack | vbotka.freebsd.to_ucl('msgpack') }}

@@ -271,13 +271,13 @@
 .. _jexec(8): https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
+.. _libucl: https://www.freshports.org/textproc/libucl
 .. _lighttpd: https://www.lighttpd.net/
 .. _lookup galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _lookup vbotka.freebsd.galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _man 4 if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
 .. _man ifconfig: https://man.freebsd.org/cgi/man.cgi?query=ifconfig
-.. _iocage(8): https://man.freebsd.org/cgi/man.cgi?query=iocage&sektion=8
 .. _man jail: https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
 .. _man jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _man pkg.conf: https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
@@ -296,6 +296,7 @@
 .. _official Ansible documentation: https://docs.ansible.com/ansible/latest/
 .. _package crossplane: https://pypi.org/project/crossplane/
 .. _package ucl: https://pypi.org/project/ucl/
+.. _ucl package: https://pypi.org/project/ucl/
 .. _pf and bridge: https://forums.freebsd.org/threads/pf-and-bridge-4.77952/
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
@@ -341,6 +342,7 @@
 .. _sysutils/iocage: https://www.freshports.org/sysutils/iocage/
 .. _sysutils/py-iocage: https://www.freshports.org/sysutils/py-iocage/
 .. _sysutils/syslog-ng: https://www.freshports.org/sysutils/syslog-ng/
+.. _textproc/libucl: https://www.freshports.org/textproc/libucl
 .. _uclcmd - Command line tool for working with UCL config files: https://www.freshports.org/devel/uclcmd/
 .. _uclcmd: https://www.freshports.org/devel/uclcmd/
 .. _use_globs: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-use_globs

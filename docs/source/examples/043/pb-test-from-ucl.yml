@@ -15,8 +15,24 @@
     pkg_repo_ucl: |
       {{ pkg_repo_config | vbotka.freebsd.to_ucl(bool_as_yesno=true) }}
 
+    pkg_list:
+      - enabled: true
+        name: git
+      - enabled: false
+        name: emacs
+    pkg_list_ucl: |
+      {{ pkg_list | vbotka.freebsd.to_ucl(bool_as_yesno=true) }}
+
   tasks:
 
     - debug:
         msg: |
-          {{ pkg_repo_ucl | vbotka.freebsd.from_ucl }}
+          {{ pkg_repo_ucl }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ pkg_repo_ucl | vbotka.freebsd.from_ucl | to_nice_yaml }}
+
+    - debug:
+        msg: |
+          {{ pkg_list_ucl }}
+          - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          {{ pkg_list_ucl | vbotka.freebsd.from_ucl | to_nice_yaml }}

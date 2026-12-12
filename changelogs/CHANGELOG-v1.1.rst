@@ -19,18 +19,21 @@ Major Changes
 * Filter iocage upgrade.
 * Filter combine_properties upgrade.
 * Filter project upgrade.
+* Filters from_ucl and to_ucl upgrade.
 * Lookup galaxy_info upgrade.
 
 Minor Changes
 --------------
-* Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update 'Filter vbotka.freebsd.clean_unsafe'.
 * Docs. UG update 'Filter vbotka.freebsd.combine_properties'.
+* Docs. UG update 'Filter vbotka.freebsd.from_ucl'.
 * Docs. UG update 'Filter vbotka.freebsd.project'.
+* Docs. UG update 'Filter vbotka.freebsd.to_ucl'.
 * Docs. UG update 'Inventory vbotka.freebsd.iocage'.
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
+* Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019, 040, 041, 045.
+* Docs. UG update examples 010-019,040,041,043,045.
 * Docs. Remove duplicate examples from sandbox.
 
 Bugfixes

@@ -3,7 +3,9 @@
 .. index::
    single: module vbotka.freebsd.ucl; Module ucl
    single: vbotka.freebsd.ucl; Module ucl
+   single: UCL (Universal Configuration Language); Module ucl
    single: ucl; Module ucl
+   single: uclcmd; Module ucl
 
 Module vbotka.freebsd.ucl
 -------------------------

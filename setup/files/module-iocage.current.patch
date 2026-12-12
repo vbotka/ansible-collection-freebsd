@@ -7,7 +7,7 @@ index b55467b..5227de3 100644
  EXAMPLES = r"""
  - name: Create Ansible facts iocage_*. This is the default state.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: facts
  
  - name: Display lists of bases, plugins, templates, and jails
@@ -16,18 +16,18 @@ index b55467b..5227de3 100644
  
  - name: Fetch the remote host's version of base
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: fetched
  
  - name: Fetch base 13.0-RELEASE
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: fetched
      release: 13.0-RELEASE
  
  - name: Fetch only components base.txz and doc.txz of the base 13.0-RELEASE
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: fetched
      release: 13.0-RELEASE
      components:
@@ -36,7 +36,7 @@ index b55467b..5227de3 100644
  
  - name: Fetch plugin Tarsnap. Keep jails on failure.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: fetched
      plugin: Tarsnap
      args: -k
@@ -44,7 +44,7 @@ index b55467b..5227de3 100644
  - name: Update or fetch components base.txz and doc.txz of the remote host's release.
          Fetch plugin Tarsnap. Keep jails on failure.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: fetched
      bupdate: true
      components:
@@ -53,62 +53,62 @@ index b55467b..5227de3 100644
  
  - name: Update the jail. This will start the jail.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: present
      bupdate: true
      name: foo
  
  - name: Start jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: started
      name: foo
  
  - name: Start all jails
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: started
      name: ALL
  
  - name: Start all jails with boot=on
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: started
      args: '--rc'
  
  - name: Stop jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: stopped
      name: foo
  
  - name: Stop all jails
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: stopped
      name: ALL
  
  - name: Stop all jails with boot=on
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: stopped
      args: '--rc'
  
  - name: Restart jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: restarted
      name: foo
  
  - name: Restart all jails
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: restarted
      name: ALL
  
  - name: Set IP address of the jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: set
      name: foo
      properties:
@@ -117,7 +117,7 @@ index b55467b..5227de3 100644
  - name: Create jail without cloning, install packages, and set properties.
          Use release of the remote host.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: present
      name: foo
      pkglist: /path/to/pkglist.json
@@ -126,7 +126,7 @@ index b55467b..5227de3 100644
  - name: Create template, install packages, and set properties.
          Use release of the remote host.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: template
      name: tplfoo
      pkglist: /path/to/pkglist.json
@@ -135,7 +135,7 @@ index b55467b..5227de3 100644
  - name: Create the jail from the template tplfoo.
          Install packages and set properties.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: cloned
      name: foo
      clone_from: tplfoo
@@ -144,7 +144,7 @@ index b55467b..5227de3 100644
  - name: Create the jail from the template tplfoo.
          The name is automatically generated.
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: cloned
      clone_from: tplfoo
    register: result
@@ -153,21 +153,21 @@ index b55467b..5227de3 100644
  
  - name: Execute command in running jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: exec
      name: foo
      cmd: service sshd start
  
  - name: Execute pkg command in running jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: pkg
      name: foo
      cmd: info
  
  - name: Destroy jail
 -  iocage:
-+  vbotka.freebsd.iocage
++  vbotka.freebsd.iocage:
      state: absent
      name: foo
  """

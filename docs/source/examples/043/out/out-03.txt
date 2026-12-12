@@ -1,0 +1,46 @@
+
+PLAY [Test other input formats in to_ucl filter.] ******************************
+
+TASK [Convert a JSON string to UCL.] *******************************************
+ok: [localhost] => 
+    msg: |-
+        {"enabled": true, "count": 1}
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        enabled = true;
+        count = 1;
+
+TASK [Convert a YAML dictionary to UCL.] ***************************************
+ok: [localhost] => 
+    msg: |-
+        {count: 1, enabled: true}
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        enabled = true;
+        count = 1;
+
+TASK [Convert a YAML string to UCL.] *******************************************
+ok: [localhost] => 
+    msg: |-
+        enabled: true
+        count: 1
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        enabled = true;
+        count = 1;
+
+TASK [Normalize a UCL string and convert booleans to yes/no.] ******************
+ok: [localhost] => 
+    msg: |-
+        enabled = true;
+        count = 1;
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        enabled = yes;
+        count = 1;
+
+TASK [Convert MessagePack bytes to UCL.] ***************************************
+ok: [localhost] => 
+    msg: |-
+        enabled = true;
+        count = 1;
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

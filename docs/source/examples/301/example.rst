@@ -10,7 +10,7 @@
 .. index::
    single: module vbotka.freebsd.ucl; Example 301
    single: vbotka.freebsd.ucl; Example 301
-   single: uclcmd; Example 301
+   single: ucl; Example 301
    single: UCL (Universal Configuration Language); Example 301
 
 Use case

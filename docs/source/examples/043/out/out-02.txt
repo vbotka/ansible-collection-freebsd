@@ -3,7 +3,17 @@ PLAY [Test from_ucl filter.] ***************************************************
 
 TASK [debug] *******************************************************************
 ok: [localhost] => 
-    msg:
+    msg: |-
+        FreeBSD {
+            url = "pkg+http://pkg.FreeBSD.org/${ABI}/quarterly";
+            mirror_type = "srv";
+            signature_type = "fingerprints";
+            fingerprints = "/usr/share/keys/pkg";
+            enabled = yes;
+            priority = 100;
+        }
+
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
         FreeBSD:
             enabled: true
             fingerprints: /usr/share/keys/pkg
@@ -12,6 +22,26 @@ ok: [localhost] =>
             signature_type: fingerprints
             url: pkg+http://pkg.FreeBSD.org/${ABI}/quarterly
 
+TASK [debug] *******************************************************************
+ok: [localhost] => 
+    msg: |-
+        [
+            {
+                enabled = yes;
+                name = "git";
+            }
+            {
+                enabled = no;
+                name = "emacs";
+            }
+        ]
+
+        - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+        -   enabled: true
+            name: git
+        -   enabled: false
+            name: emacs
+
 PLAY RECAP *********************************************************************
-localhost                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+localhost                  : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
