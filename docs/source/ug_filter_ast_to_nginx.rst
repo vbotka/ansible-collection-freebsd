@@ -7,8 +7,8 @@
 Filter vbotka.freebsd.ast_to_nginx
 ----------------------------------
 
-The ``ast_to_nginx`` filter uses `crossplane`_ to convert a list of `AST`_
-(Abstract Syntax Tree) to `NGINX`_ config.
+Uses `crossplane`_ to convert an `AST`_ (Abstract Syntax Tree) list of
+directive objects into `NGINX`_ configuration text.
 
 .. hint::
 
@@ -20,8 +20,9 @@ The ``ast_to_nginx`` filter uses `crossplane`_ to convert a list of `AST`_
 
 .. note::
 
-   * This filter requires `crossplane`_
+   This filter requires `crossplane`_ to be installed on the Ansible controller.
 
 .. seealso::
 
+   * :ref:`ug_filter_to_ast`
    * Ansible Galaxy `filter ast_to_nginx`_

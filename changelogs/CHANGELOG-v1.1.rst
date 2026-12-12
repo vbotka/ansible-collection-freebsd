@@ -13,27 +13,30 @@ Release Summary
 
 Major Changes
 -------------
-* Inventory iocage update current
-* Module iocage update current.
 * Filter clean_unsafe upgrade. Add unit test.
-* Filter iocage upgrade.
 * Filter combine_properties upgrade.
+* Filter iocage upgrade.
 * Filter project upgrade.
 * Filters from_ucl and to_ucl upgrade.
+* Filters to_ast and ast_to_nginx upgrade.
+* Inventory iocage update current.
 * Lookup galaxy_info upgrade.
+* Module iocage update current.
 
 Minor Changes
 --------------
+* Docs. UG update 'Filter vbotka.freebsd.ast_to_nginx'.
 * Docs. UG update 'Filter vbotka.freebsd.clean_unsafe'.
 * Docs. UG update 'Filter vbotka.freebsd.combine_properties'.
 * Docs. UG update 'Filter vbotka.freebsd.from_ucl'.
 * Docs. UG update 'Filter vbotka.freebsd.project'.
+* Docs. UG update 'Filter vbotka.freebsd.to_ast'.
 * Docs. UG update 'Filter vbotka.freebsd.to_ucl'.
 * Docs. UG update 'Inventory vbotka.freebsd.iocage'.
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
 * Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019,040,041,043,045.
+* Docs. UG update examples 010-019,040-043,045,527.
 * Docs. Remove duplicate examples from sandbox.
 
 Bugfixes

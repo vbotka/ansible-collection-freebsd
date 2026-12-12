@@ -10,8 +10,8 @@ ok: [iocage_05] => (item=pkg-repo)
 ok: [iocage_06] => (item=pkg-repo)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
-changed: [iocage_05] => (item=pkg-repo)
 changed: [iocage_06] => (item=pkg-repo)
+changed: [iocage_05] => (item=pkg-repo)
 
 TASK [Properties: Set properties.] *********************************************
 ok: [iocage_05] => (item=pkg-repo)

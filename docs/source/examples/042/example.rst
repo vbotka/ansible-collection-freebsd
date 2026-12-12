@@ -18,8 +18,8 @@
 Use case
 ^^^^^^^^
 
-Use the filter :ref:`vbotka.freebsd.to_ast <ug_filter_to_ast>`
-and the filter :ref:`vbotka.freebsd.ast_to_nginx <ug_filter_ast_to_nginx>`
+Use the :ref:`vbotka.freebsd.to_ast <ug_filter_to_ast>` and
+:ref:`vbotka.freebsd.ast_to_nginx <ug_filter_ast_to_nginx>` filters
 to create an `NGINX`_ configuration.
 
 Tree
@@ -36,14 +36,14 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* In the playbook ``pb-test-ast.yml``, use the filter
-  :ref:`vbotka.freebsd.to_ast <ug_filter_to_ast>` to convert a YAML dictionary
-  into a crossplane-compatible AST (Abstract Syntax Tree) list for `NGINX`_
-  configuration generation.
+* In the playbook ``pb-test-ast.yml``, use the
+  :ref:`vbotka.freebsd.to_ast <ug_filter_to_ast>` filter to convert a YAML
+  dictionary into a Crossplane-compatible `AST`_ (Abstract Syntax Tree) list
+  for generating `NGINX`_ configuration.
 
-* In the playbook ``pb-test-nginx.yml``, use the filter
-  :ref:`vbotka.freebsd.ast_to_nginx <ug_filter_ast_to_nginx>` to convert a
-  crossplane AST (Abstract Syntax Tree) list into an `NGINX`_ configuration.
+* In the playbook ``pb-test-nginx.yml``, use the
+  :ref:`vbotka.freebsd.ast_to_nginx <ug_filter_ast_to_nginx>` filter to convert
+  a Crossplane AST list into `NGINX`_ configuration text.
 
 Requirements
 ^^^^^^^^^^^^
@@ -54,7 +54,8 @@ Requirements
 Notes
 ^^^^^
 
-The filter ``ast_to_nginx`` requires the Python `package crossplane`_.
+The ``ast_to_nginx`` filter requires the Python `package crossplane`_
+on the Ansible controller.
 
 .. seealso::
 
@@ -81,7 +82,8 @@ Playbook output - Test to_ast
    (env) > ansible-playbook -i localhost, pb-test-ast.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml+jinja
+   :language: yaml
+   :force:
    :emphasize-lines: 6-30
 
 Playbook pb-test-nginx.yml
@@ -99,5 +101,6 @@ Playbook output - Test ast_to_nginx
    (env) > ansible-playbook -i localhost, pb-test-nginx.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml+jinja
+   :language: yaml
+   :force:
    :emphasize-lines: 6-19

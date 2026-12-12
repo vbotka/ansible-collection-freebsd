@@ -30,12 +30,13 @@
 Use case
 ^^^^^^^^
 
-Create a jail that serves a package repository for other jails. Create the
+Create a jail that serves a package repository for other jails. Build the
 `iocage template`_ ``ansible-pkg-repo`` using the role
 `vbotka.freebsd.iocage_template`_ and configure an `Nginx`_ web server to
-publish the repository. Create jails from the template using the playbook
-:ref:`ug_pb-iocage-project-create-from-templates`. Fetch the selected packages
-into the repository using the playbook ``pb-pkg-repo.yml``.
+publish the repository. Then create jails from the template with the playbook
+:ref:`ug_pb-iocage-project-create-from-templates`, and fetch the selected
+packages into the repository using ``pb-pkg-repo.yml``.
+   
 
 Tree
 ^^^^
@@ -216,7 +217,7 @@ Playbook output - Create templates
    (env) > ansible-playbook -i iocage.ini pb-iocage-template.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml+jinja
+   :language: yaml
    :force:
 
 Templates
@@ -239,7 +240,7 @@ Playbook output - Create jails
                             vbotka.freebsd.pb_iocage_project_create_from_templates.yml
 
 .. literalinclude:: out/out-04.txt
-   :language: yaml+jinja
+   :language: yaml
    :force:
 
 Graph
@@ -251,7 +252,7 @@ Graph
 
 .. important::
 
-   The name of the jail ``pkg-repo`` is identical in all jail managers. The
+   The jail name ``pkg-repo`` is identical in all jail managers. The
    Ansible inventory is flat.
 
    See: :ref:`ug_qa_inventory_flat`
@@ -277,21 +278,20 @@ Playbook output - Fetch packages
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: out/out-08.txt
-   :language: yaml+jinja
+   :language: yaml
    :force:
    :caption: (env) > ansible-playbook -i hosts/05_iocage2.yml -i hosts/99_constructed.yml pb-pkg-repo.yml
 
 .. literalinclude:: out/out-09.txt
-   :language: yaml+jinja
+   :language: yaml
    :force:
    :caption: (env) > ansible-playbook -i hosts/06_iocage2.yml -i hosts/99_constructed.yml pb-pkg-repo.yml
 
 .. important::
 
-   The name of the jail ``pkg-repo`` is identical in all jail
-   managers. Therefore, it is not possible to include them all in a single
-   inventory group. As a result, the play must be run for each jail manager
-   separately.
+   The jail name ``pkg-repo`` is identical in all jail managers. Therefore,
+   they cannot be included in a single inventory group, and the play must be
+   run separately for each jail manager.
 
    See: :ref:`ug_qa_inventory_flat`
 

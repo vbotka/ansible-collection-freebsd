@@ -5,10 +5,11 @@
    single: to_ast; Filter to_ast
 
 Filter vbotka.freebsd.to_ast
----------------------------------
+----------------------------
 
-Converts a YAML dictionary or structured data into a crossplane-compatible list of `AST`_
-(Abstract Syntax Tree) for `NGINX`_ configuration generation.
+Converts a YAML dictionary or list of dictionaries into a Crossplane-compatible
+`AST`_ (Abstract Syntax Tree) list of directive objects for generating `NGINX`_
+configuration.
 
 .. hint::
 
