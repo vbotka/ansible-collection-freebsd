@@ -25,7 +25,7 @@ plugins:
 * [inventory iocage](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage/) - iocage inventory source.
 * [inventory iocage2](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage2/) - iocage inventory source (libzfs & iocage_lib).
 * [filter ast_to_nginx](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/) - Converts AST list to NGINX config.
-* [filter dict_to_ast](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/dict_to_ast/) - Converts YAML dictionary to AST list.
+* [filter to_ast](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ast/) - Converts YAML dictionary to AST.
 * [filter from_ucl](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/from_ucl/) - Parses UCL string to YAML dictionary.
 * [filter iocage](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/iocage/) - Parses iocage lists.
 * [filter to_ucl](https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ucl/) - Converts YAML dictionary to UCL string.

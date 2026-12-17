@@ -39,6 +39,7 @@ Minor Changes
 * Docs. UG update BP References.
 * Docs. UG update examples 010-019,040-043,045,436,437,527.
 * Docs. Remove duplicate examples from sandbox.
+* Update content in GitHub README.md
 
 Bugfixes
 --------
