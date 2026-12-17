@@ -6,12 +6,12 @@ ok: [iocage_06 -> localhost]
 ok: [iocage_05 -> localhost]
 
 TASK [Reject jails without iocage_tags] ****************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Create iocage_jails_tags and iocage_jails_started] ***********************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Stop swarms.] ************************************************************
 ok: [iocage_05] => (item=nginx_cluster)

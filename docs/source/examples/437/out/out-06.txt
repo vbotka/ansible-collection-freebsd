@@ -5,31 +5,31 @@ TASK [Gathering Facts] *********************************************************
 ok: [iocage_05]
 ok: [iocage_06]
 
-TASK [vbotka.freebsd_haproxy : Packages: Install HAProxy packages.] ************
+TASK [vbotka.freebsd.haproxy : Packages: Install HAProxy packages.] ************
 ok: [iocage_05]
 ok: [iocage_06]
 
-TASK [vbotka.freebsd_haproxy : Conf: Configure HAProxy.] ***********************
-changed: [iocage_06]
+TASK [vbotka.freebsd.haproxy : Conf: Configure HAProxy.] ***********************
 changed: [iocage_05]
-
-TASK [vbotka.freebsd_haproxy : Service: Enable and Start HAProxy.] *************
 changed: [iocage_06]
+
+TASK [vbotka.freebsd.haproxy : Service: Enable and Start HAProxy.] *************
 changed: [iocage_05]
-
-TASK [vbotka.freebsd_haproxy : Service: Get haproxy status.] *******************
-ok: [iocage_05]
-ok: [iocage_06]
-
-TASK [vbotka.freebsd_haproxy : Service: Start haproxy.] ************************
 changed: [iocage_06]
-changed: [iocage_05]
 
-RUNNING HANDLER [vbotka.freebsd_haproxy : Enable and start haproxy] ************
+TASK [vbotka.freebsd.haproxy : Service: Get haproxy status.] *******************
 ok: [iocage_06]
 ok: [iocage_05]
 
-RUNNING HANDLER [vbotka.freebsd_haproxy : Reload haproxy] **********************
+TASK [vbotka.freebsd.haproxy : Service: Start haproxy.] ************************
+changed: [iocage_05]
+changed: [iocage_06]
+
+RUNNING HANDLER [vbotka.freebsd.haproxy : Enable and start haproxy] ************
+ok: [iocage_05]
+ok: [iocage_06]
+
+RUNNING HANDLER [vbotka.freebsd.haproxy : Reload haproxy] **********************
 changed: [iocage_05]
 changed: [iocage_06]
 

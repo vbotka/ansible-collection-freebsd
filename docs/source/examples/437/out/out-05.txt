@@ -2,60 +2,60 @@
 PLAY [Configure Nginx servers.] ************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [a98c328f]
-ok: [5c80b457]
-ok: [7ee545b2]
-ok: [57fd9258]
-ok: [790c6ed1]
-ok: [51bc604b]
+ok: [734485ce]
+ok: [9afb50a4]
+ok: [396cbc02]
+ok: [559f1ae2]
+ok: [c3ead645]
+ok: [70263760]
 
 TASK [vbotka.freebsd.nginx : Conf: Configure Nginx.] ***************************
-changed: [a98c328f] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [7ee545b2] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [51bc604b] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [790c6ed1] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [5c80b457] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [57fd9258] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [c3ead645] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [9afb50a4] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [396cbc02] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [734485ce] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [559f1ae2] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [70263760] => (item=/usr/local/etc/nginx/nginx.conf)
 
 TASK [vbotka.freebsd.nginx : Service: Enable and Start Nginx.] *****************
-changed: [7ee545b2]
-changed: [a98c328f]
-changed: [5c80b457]
-changed: [790c6ed1]
-changed: [51bc604b]
-changed: [57fd9258]
+changed: [70263760]
+changed: [734485ce]
+changed: [c3ead645]
+changed: [9afb50a4]
+changed: [396cbc02]
+changed: [559f1ae2]
 
 RUNNING HANDLER [vbotka.freebsd.nginx : Enable and start nginx] ****************
-changed: [7ee545b2]
-changed: [a98c328f]
-changed: [790c6ed1]
-changed: [51bc604b]
-changed: [5c80b457]
-changed: [57fd9258]
+changed: [c3ead645]
+changed: [396cbc02]
+changed: [734485ce]
+changed: [70263760]
+changed: [9afb50a4]
+changed: [559f1ae2]
 
 RUNNING HANDLER [vbotka.freebsd.nginx : Reload nginx] **************************
-ok: [a98c328f]
-ok: [7ee545b2]
-ok: [790c6ed1]
-ok: [51bc604b]
-ok: [5c80b457]
-ok: [57fd9258]
+ok: [c3ead645]
+ok: [734485ce]
+ok: [396cbc02]
+ok: [70263760]
+ok: [9afb50a4]
+ok: [559f1ae2]
 
 PLAY [Create index.html] *******************************************************
 
 TASK [template] ****************************************************************
-changed: [5c80b457]
-changed: [a98c328f]
-changed: [7ee545b2]
-changed: [51bc604b]
-changed: [790c6ed1]
-changed: [57fd9258]
+changed: [734485ce]
+changed: [396cbc02]
+changed: [9afb50a4]
+changed: [c3ead645]
+changed: [70263760]
+changed: [559f1ae2]
 
 PLAY RECAP *********************************************************************
-51bc604b                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-57fd9258                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-5c80b457                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-790c6ed1                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-7ee545b2                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-a98c328f                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+396cbc02                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+559f1ae2                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+70263760                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+734485ce                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+9afb50a4                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+c3ead645                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
 

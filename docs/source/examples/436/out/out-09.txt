@@ -1,1 +1,1 @@
-haproxy is running as pid 242.
+haproxy is running as pid 8756.
