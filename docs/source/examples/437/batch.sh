@@ -3,11 +3,14 @@
 # shellcheck disable=SC1091
 . ../defaults/batch
 
-# Stop Nginx. Port 80 conflict with HAProxy.
+# Stop Nginx.
 ssh admin@iocage_05 sudo service nginx stop
 ssh admin@iocage_05 sudo service nginx status
 ssh admin@iocage_06 sudo service nginx stop
 ssh admin@iocage_06 sudo service nginx status
+
+# Destroy jails.
+cleanup_iocage_test_jails -i "5 6" -n "11 12 13" -p www
 
 # Destroy swarms.
 ansible-playbook -i hosts -i iocage.ini -t swarm_destroy -e swarm_destroy=true -e iocage_jails_source=inventory vbotka.freebsd.pb_iocage_ansible_clients.yml
@@ -48,7 +51,7 @@ if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
     ansible-playbook -i hosts -i iocage.ini -t swarm_destroy -e swarm_destroy=true -e iocage_jails_source=inventory vbotka.freebsd.pb_iocage_ansible_clients.yml | tee out/out-13.txt
 fi
 
-# Stop HAProxy (local repo Nginx is running on port 80).
+# Stop HAProxy.
 ssh admin@iocage_05 sudo service haproxy stop
 ssh admin@iocage_06 sudo service haproxy stop
 sleep 2
@@ -57,7 +60,7 @@ sleep 2
 ssh admin@iocage_05 sudo sysrc haproxy_enable=NO
 ssh admin@iocage_06 sudo sysrc haproxy_enable=NO
 
-# Start Nginx. Port 80 conflict with HAProxy.
+# Start Nginx.
 ssh admin@iocage_05 sudo service nginx start
 ssh admin@iocage_06 sudo service nginx start
 ssh admin@iocage_05 sudo service nginx status

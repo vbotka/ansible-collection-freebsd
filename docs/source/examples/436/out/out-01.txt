@@ -6,9 +6,9 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_05] => (item=www-513)
 ok: [iocage_06] => (item=www-611)
 ok: [iocage_05] => (item=www-511)
+ok: [iocage_05] => (item=www-513)
 ok: [iocage_06] => (item=www-613)
 ok: [iocage_05] => (item=www-512)
 ok: [iocage_06] => (item=www-612)
@@ -25,8 +25,8 @@ TASK [Properties: Set properties.] *********************************************
 ok: [iocage_05] => (item=www-511)
 ok: [iocage_06] => (item=www-611)
 ok: [iocage_05] => (item=www-512)
-ok: [iocage_05] => (item=www-513)
 ok: [iocage_06] => (item=www-612)
+ok: [iocage_05] => (item=www-513)
 ok: [iocage_06] => (item=www-613)
 
 TASK [Start: Start jails.] *****************************************************

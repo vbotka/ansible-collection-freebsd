@@ -89,6 +89,9 @@ Differences compared to :ref:`example_436`:
 * **Inventory for jail creation**: Only ``-i iocage.ini`` is passed when
   creating the jails; the ``hosts`` inventory directory is not required for
   this step.
+* **Configuration**: See the highlighted lines in
+  ``group_vars/iocage/haproxy.yml`` how the ``nginx_cluster_servers`` dictionary
+  is created.
 
 .. note::
 
@@ -142,6 +145,7 @@ group_vars
 .. literalinclude:: group_vars/iocage/haproxy.yml
    :language: yaml+jinja
    :caption:
+   :emphasize-lines: 9-19
 
 .. literalinclude:: group_vars/nginx/nginx.yml
    :language: yaml+jinja

@@ -4,14 +4,19 @@ haproxy_enable: true
 haproxy_start: true
 haproxy_port: 8404
 
-# Dynamic backend server list (list of dicts for the template's `servers` loop)
+# Dynamic backend server dictionary for the template's `servers` loop
 nginx_cluster_port: 80
-nginx_cluster_hosts: "{{ groups['nginx'] | sort }}"
-nginx_cluster_vals_query: "{name: iocage_tags.alias, address: iocage_ip4, port: '{{ nginx_cluster_port }}'}"
-nginx_cluster_servers: "{{ nginx_cluster_hosts
-                           | map('extract', hostvars)
-                           | map('json_query', nginx_cluster_vals_query)
-                           | list }}"
+nginx_cluster_hosts: "{{ groups['nginx']
+                         | intersect(groups['vmm_' ~ inventory_hostname])
+                         | sort }}"
+nginx_cluster_names: "{{ nginx_cluster_hosts
+                         | map('extract', hostvars, ['iocage_properties', 'host_hostname']) }}"
+nginx_cluster_query: "{address: iocage_ip4, port: '{{ nginx_cluster_port }}'}"
+nginx_cluster_vals: "{{ nginx_cluster_hosts
+                        | map('extract', hostvars)
+                        | map('json_query', nginx_cluster_query)
+                        | list }}"
+nginx_cluster_servers: "{{ dict(nginx_cluster_names | zip(nginx_cluster_vals)) }}"
 
 # Template configuration variables
 haproxy_global:
@@ -56,7 +61,7 @@ haproxy_listens:
   stats:
     mode: http
     binds:
-      - "{{ project_hosts[inventory_hostname]['defaultrouter'] }}:80"
+      - "{{ project_hosts[inventory_hostname]['defaultrouter'] }}:{{ haproxy_port }}"
     raw_options:
       - "stats enable"
       - "stats uri /"

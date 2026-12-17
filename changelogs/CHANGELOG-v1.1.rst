@@ -22,7 +22,7 @@ Major Changes
 * Inventory iocage update current.
 * Lookup galaxy_info upgrade.
 * Module iocage update current.
-* Role haproxy upgraded to 1.1.0
+* Role haproxy upgraded to 1.1.1
 
 Minor Changes
 --------------

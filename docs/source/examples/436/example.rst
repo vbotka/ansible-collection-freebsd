@@ -80,7 +80,8 @@ Requirements
 Notes
 ^^^^^
 
-* TBD.
+* See the highlighted lines in ``group_vars/iocage/haproxy.yml`` how the
+  ``nginx_cluster_servers`` dictionary is created.
 
 .. note::
 
@@ -134,6 +135,7 @@ group_vars
 .. literalinclude:: group_vars/iocage/haproxy.yml
    :language: yaml+jinja
    :caption:
+   :emphasize-lines: 9-19
 
 .. literalinclude:: group_vars/nginx/nginx.yml
    :language: yaml+jinja
