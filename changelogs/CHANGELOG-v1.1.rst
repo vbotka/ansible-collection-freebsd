@@ -22,6 +22,7 @@ Major Changes
 * Inventory iocage update current.
 * Lookup galaxy_info upgrade.
 * Module iocage update current.
+* Role haproxy upgraded to 1.1.0
 
 Minor Changes
 --------------
@@ -36,7 +37,7 @@ Minor Changes
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
 * Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019,040-043,045,527.
+* Docs. UG update examples 010-019,040-043,045,436, 527.
 * Docs. Remove duplicate examples from sandbox.
 
 Bugfixes
@@ -44,7 +45,7 @@ Bugfixes
 
 Breaking Changes / Porting Guide
 --------------------------------
-* Filter ast_to_haproxy removed. Use Jinja templates instead.
+* Preview filter ast_to_haproxy removed. Use Jinja templates instead.
 
 
 1.1.1

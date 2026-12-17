@@ -21,7 +21,7 @@ Use case
 Use the `iocage template`_ ``ansible-nginx`` to create jails in the
 :ref:`project <ug_concepts_project>`. Use the role `vbotka.freebsd.nginx`_ to
 configure and run `Nginx`_ servers. Use the role `vbotka.freebsd.haproxy`_ to
-configure and run `HAProxy`_ to loadbalance the `Nginx`_ cluster.
+configure and run `HAProxy`_ to load-balance the `Nginx`_ cluster.
 
 Tree
 ^^^^
@@ -35,17 +35,14 @@ Tree
   │   ├── all
   │   │   ├── project-hosts.yml
   │   │   └── project.yml
+  │   ├── iocage
+  │   │   └── haproxy.yml
   │   └── nginx
   │       └── nginx.yml
   ├── hosts
   │   ├── 05_iocage2.yml
   │   ├── 06_iocage2.yml
   │   └── 99_constructed.yml
-  ├── host_vars
-  │   ├── iocage_05
-  │   │   └── haproxy.yml
-  │   └── iocage_06
-  │       └── haproxy.yml
   ├── iocage.ini
   ├── pb-haproxy.yml
   ├── pb-nginx.yml
@@ -58,12 +55,12 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook
-    :ref:`ug_pb-iocage-project-create-from-templates`,
-    create jails from the :ref:`project <ug_concepts_project>`.
+  * Use the playbook
+    :ref:`ug_pb-iocage-project-create-from-templates`
+    to create jails from the :ref:`project <ug_concepts_project>`.
 
   * Use the role `vbotka.freebsd.haproxy`_ to configure and run the `HAProxy`_
-    loadbalancer.
+    load balancer.
 
 * In the inventory group ``nginx``, use the role `vbotka.freebsd.nginx`_ to
   configure the `Nginx`_ cluster.
@@ -78,7 +75,7 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-project-create-from-templates`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* ``haproxy`` user, group, and login class created in the example :ref:`example_312`.
+* ``haproxy`` user, group, and login class created in :ref:`example_312`.
 
 Notes
 ^^^^^
@@ -134,18 +131,11 @@ group_vars
    :language: yaml+jinja
    :caption:
 
+.. literalinclude:: group_vars/iocage/haproxy.yml
+   :language: yaml+jinja
+   :caption:
+
 .. literalinclude:: group_vars/nginx/nginx.yml
-   :language: yaml+jinja
-   :caption:
-
-host_vars
-^^^^^^^^^
-
-.. literalinclude:: host_vars/iocage_05/haproxy.yml
-   :language: yaml+jinja
-   :caption:
-
-.. literalinclude:: host_vars/iocage_06/haproxy.yml
    :language: yaml+jinja
    :caption:
 
@@ -172,18 +162,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05] iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06] iocage list -l
 
 Playbook pb-nginx.yml
