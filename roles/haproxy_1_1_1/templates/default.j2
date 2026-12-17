@@ -1,0 +1,285 @@
+# {{ ansible_managed }}
+# {{ template_path }}
+
+#---------------------------------------------------------------------
+# Global settings
+#---------------------------------------------------------------------
+global
+{% if haproxy_global.log is defined %}
+{% if haproxy_global.log is string %}
+    log {{ haproxy_global.log }}
+{% else %}
+{% for log_target in haproxy_global.log %}
+    log {{ log_target }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if haproxy_global.chroot is defined and haproxy_global.chroot %}
+    chroot {{ haproxy_global.chroot }}
+{% endif %}
+{% if haproxy_global.pidfile is defined and haproxy_global.pidfile %}
+    pidfile {{ haproxy_global.pidfile }}
+{% endif %}
+{% if haproxy_global.user is defined %}
+    user {{ haproxy_global.user }}
+{% endif %}
+{% if haproxy_global.group is defined %}
+    group {{ haproxy_global.group }}
+{% endif %}
+{% if haproxy_global.daemon | default(true) %}
+    daemon
+{% endif %}
+{% if haproxy_global.nbthread is defined %}
+    nbthread {{ haproxy_global.nbthread }}
+{% endif %}
+{% if haproxy_global.cpu_map is defined %}
+{% if haproxy_global.cpu_map is string %}
+    cpu-map {{ haproxy_global.cpu_map }}
+{% else %}
+{% for cm in haproxy_global.cpu_map %}
+    cpu-map {{ cm }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if haproxy_global.maxconn is defined %}
+    maxconn {{ haproxy_global.maxconn }}
+{% endif %}
+{% if haproxy_global.stats_socket is defined and haproxy_global.stats_socket %}
+    stats socket {{ haproxy_global.stats_socket }}
+{% endif %}
+{% if haproxy_global.stats_timeout is defined %}
+    stats timeout {{ haproxy_global.stats_timeout }}
+{% endif %}
+{% if haproxy_global.ca_base is defined %}
+    ca-base {{ haproxy_global.ca_base }}
+{% endif %}
+{% if haproxy_global.crt_base is defined %}
+    crt-base {{ haproxy_global.crt_base }}
+{% endif %}
+{% if haproxy_global.ssl_default_bind_options is defined %}
+    ssl-default-bind-options {{ haproxy_global.ssl_default_bind_options }}
+{% endif %}
+{% if haproxy_global.ssl_default_bind_ciphers is defined %}
+    ssl-default-bind-ciphers {{ haproxy_global.ssl_default_bind_ciphers }}
+{% endif %}
+{% if haproxy_global.ssl_default_bind_ciphersuites is defined %}
+    ssl-default-bind-ciphersuites {{ haproxy_global.ssl_default_bind_ciphersuites }}
+{% endif %}
+{% if haproxy_global.ssl_default_server_options is defined %}
+    ssl-default-server-options {{ haproxy_global.ssl_default_server_options }}
+{% endif %}
+{% if haproxy_global.ssl_default_server_ciphers is defined %}
+    ssl-default-server-ciphers {{ haproxy_global.ssl_default_server_ciphers }}
+{% endif %}
+{% if haproxy_global.ssl_default_server_ciphersuites is defined %}
+    ssl-default-server-ciphersuites {{ haproxy_global.ssl_default_server_ciphersuites }}
+{% endif %}
+{% for t_key, t_val in (haproxy_global.tune | default({})).items() %}
+    tune.{{ t_key }} {{ t_val }}
+{% endfor %}
+{% for opt in haproxy_global.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+
+#---------------------------------------------------------------------
+# Common defaults
+#---------------------------------------------------------------------
+defaults
+{% if haproxy_defaults.log is defined %}
+    log {{ haproxy_defaults.log }}
+{% endif %}
+{% if haproxy_defaults.mode is defined %}
+    mode {{ haproxy_defaults.mode }}
+{% endif %}
+{% for opt in haproxy_defaults.options | default([]) %}
+    option {{ opt }}
+{% endfor %}
+{% if haproxy_defaults.retries is defined %}
+    retries {{ haproxy_defaults.retries }}
+{% endif %}
+{% if haproxy_defaults.maxconn is defined %}
+    maxconn {{ haproxy_defaults.maxconn }}
+{% endif %}
+{% for t_name, t_val in (haproxy_defaults.timeouts | default({})).items() %}
+    timeout {{ t_name }} {{ t_val }}
+{% endfor %}
+{% for code, file in (haproxy_defaults.errorfiles | default({})).items() %}
+    errorfile {{ code }} {{ file }}
+{% endfor %}
+{% for opt in haproxy_defaults.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+{% if (haproxy_stats | default({})).enabled | default(false) %}
+
+#---------------------------------------------------------------------
+# Stats & Prometheus Exporter
+#---------------------------------------------------------------------
+frontend {{ haproxy_stats.name | default('stats') }}
+    mode http
+    bind {{ haproxy_stats.bind | default('*:8404') }}
+{% if haproxy_stats.no_log | default(true) %}
+    no log
+{% endif %}
+{% if haproxy_stats.prometheus_enabled | default(true) %}
+    http-request use-service prometheus-exporter if { path {{ haproxy_stats.prometheus_path | default('/metrics') }} }
+{% endif %}
+    stats enable
+    stats uri {{ haproxy_stats.uri | default('/stats') }}
+    stats refresh {{ haproxy_stats.refresh | default('10s') }}
+{% if haproxy_stats.auth is defined and haproxy_stats.auth %}
+    stats auth {{ haproxy_stats.auth }}
+{% endif %}
+{% if haproxy_stats.admin is defined and haproxy_stats.admin %}
+    stats admin {{ haproxy_stats.admin }}
+{% endif %}
+{% for opt in haproxy_stats.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+{% endif %}
+{% for name, fe in (haproxy_frontends | default({})).items() %}
+
+#---------------------------------------------------------------------
+# Frontend: {{ name }}
+#---------------------------------------------------------------------
+frontend {{ name }}
+{% if fe.mode is defined %}
+    mode {{ fe.mode }}
+{% endif %}
+{% for bind_addr in fe.binds | default([]) %}
+    bind {{ bind_addr }}
+{% endfor %}
+{% if fe.maxconn is defined %}
+    maxconn {{ fe.maxconn }}
+{% endif %}
+{% for opt in fe.options | default([]) %}
+    option {{ opt }}
+{% endfor %}
+{% for acl in fe.acls | default([]) %}
+{% if acl is string %}
+    acl {{ acl }}
+{% else %}
+    acl {{ acl.name }} {{ acl.condition }}
+{% endif %}
+{% endfor %}
+{% for redir in fe.redirects | default([]) %}
+    redirect {{ redir }}
+{% endfor %}
+{% for opt in fe.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+{% for ub in fe.use_backends | default([]) %}
+{% if ub is string %}
+    use_backend {{ ub }}
+{% else %}
+    use_backend {{ ub.backend }} {{ ub.condition }}
+{% endif %}
+{% endfor %}
+{% if fe.default_backend is defined %}
+    default_backend {{ fe.default_backend }}
+{% endif %}
+{% endfor %}
+{% for name, be in (haproxy_backends | default({})).items() %}
+
+#---------------------------------------------------------------------
+# Backend: {{ name }}
+#---------------------------------------------------------------------
+backend {{ name }}
+{% if be.mode is defined %}
+    mode {{ be.mode }}
+{% endif %}
+{% if be.balance is defined %}
+    balance {{ be.balance }}
+{% endif %}
+{% if be.cookie is defined %}
+    cookie {{ be.cookie }}
+{% endif %}
+{% for opt in be.options | default([]) %}
+    option {{ opt }}
+{% endfor %}
+{% for hc in be.http_checks | default([]) %}
+    http-check {{ hc }}
+{% endfor %}
+{% for opt in be.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+{% if be.default_server is defined %}
+    default-server {{ be.default_server }}
+{% endif %}
+{% if be.servers is defined %}
+{% if be.servers is mapping %}
+{% for srv_name, srv in be.servers.items() %}
+{% if srv is string %}
+    server {{ srv_name }} {{ srv }}
+{% else %}
+    server {{ srv_name }} {{ srv.address }}{% if srv.port is defined and srv.port is not none and srv.port | string | length > 0 %}:{{ srv.port }}{% endif %}{% if srv.check | default(true) %} check{% endif %}{% if srv.backup | default(false) %} backup{% endif %}{% if srv.options is defined %} {{ srv.options if srv.options is string else srv.options | join(' ') }}{% endif %}
+
+{% endif %}
+{% endfor %}
+{% else %}
+{% for srv in be.servers %}
+{% if srv is string %}
+    server {{ srv }}
+{% else %}
+    server {{ srv.name }} {{ srv.address }}{% if srv.port is defined and srv.port is not none and srv.port | string | length > 0 %}:{{ srv.port }}{% endif %}{% if srv.check | default(true) %} check{% endif %}{% if srv.backup | default(false) %} backup{% endif %}{% if srv.options is defined %} {{ srv.options if srv.options is string else srv.options | join(' ') }}{% endif %}
+
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% for name, ls in (haproxy_listens | default({})).items() %}
+
+#---------------------------------------------------------------------
+# Listen: {{ name }}
+#---------------------------------------------------------------------
+listen {{ name }}
+{% if ls.mode is defined %}
+    mode {{ ls.mode }}
+{% endif %}
+{% for bind_addr in ls.binds | default([]) %}
+    bind {{ bind_addr }}
+{% endfor %}
+{% if ls.balance is defined %}
+    balance {{ ls.balance }}
+{% endif %}
+{% if ls.maxconn is defined %}
+    maxconn {{ ls.maxconn }}
+{% endif %}
+{% for opt in ls.options | default([]) %}
+    option {{ opt }}
+{% endfor %}
+{% for opt in ls.raw_options | default([]) %}
+    {{ opt }}
+{% endfor %}
+{% if ls.default_server is defined %}
+    default-server {{ ls.default_server }}
+{% endif %}
+{% if ls.servers is defined %}
+{% if ls.servers is mapping %}
+{% for srv_name, srv in ls.servers.items() %}
+{% if srv is string %}
+    server {{ srv_name }} {{ srv }}
+{% else %}
+    server {{ srv_name }} {{ srv.address }}{% if srv.port is defined and srv.port is not none and srv.port | string | length > 0 %}:{{ srv.port }}{% endif %}{% if srv.check | default(true) %} check{% endif %}{% if srv.backup | default(false) %} backup{% endif %}{% if srv.options is defined %} {{ srv.options if srv.options is string else srv.options | join(' ') }}{% endif %}
+
+{% endif %}
+{% endfor %}
+{% else %}
+{% for srv in ls.servers %}
+{% if srv is string %}
+    server {{ srv }}
+{% else %}
+    server {{ srv.name }} {{ srv.address }}{% if srv.port is defined and srv.port is not none and srv.port | string | length > 0 %}:{{ srv.port }}{% endif %}{% if srv.check | default(true) %} check{% endif %}{% if srv.backup | default(false) %} backup{% endif %}{% if srv.options is defined %} {{ srv.options if srv.options is string else srv.options | join(' ') }}{% endif %}
+
+{% endif %}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% if haproxy_extra_config is defined and haproxy_extra_config %}
+
+#---------------------------------------------------------------------
+# Extra / Custom Sections (resolvers, peers, crt-store, etc.)
+#---------------------------------------------------------------------
+{{ haproxy_extra_config }}
+{% endif %}
