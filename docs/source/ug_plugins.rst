@@ -10,7 +10,6 @@ Plugins
    module ucl <ug_module_ucl>
    inventory iocage <ug_inventory_iocage>
    inventory iocage2 <ug_inventory_iocage2>
-   filter ast_to_haproxy <ug_filter_ast_to_haproxy>
    filter ast_to_nginx <ug_filter_ast_to_nginx>
    filter clean_unsafe <ug_filter_clean_unsafe>
    filter combine_properties <ug_filter_combine_properties>

@@ -42,6 +42,10 @@ Minor Changes
 Bugfixes
 --------
 
+Breaking Changes / Porting Guide
+--------------------------------
+* Filter ast_to_haproxy removed. Use Jinja templates instead.
+
 
 1.1.1
 =====

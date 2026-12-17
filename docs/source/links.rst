@@ -212,7 +212,6 @@
 .. _fact cache plugin: https://docs.ansible.com/ansible/latest/plugins/cache.html#enabling-fact-cache-plugins
 .. _fail2ban: https://github.com/fail2ban/fail2ban
 .. _filesystems/py-libzfs: https://www.freshports.org/filesystems/py-libzfs/
-.. _filter ast_to_haproxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_haproxy/
 .. _filter ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
 .. _filter clean_unsafe: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/clean_unsafe/
 .. _filter combine_properties: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/combine_properties/
@@ -221,7 +220,6 @@
 .. _filter project: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/project/
 .. _filter to_ast: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ast/
 .. _filter to_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ucl/
-.. _filter vbotka.freebsd.ast_to_haproxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_haproxy/
 .. _filter vbotka.freebsd.ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
 .. _filter vbotka.freebsd.clean_unsafe: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/clean_unsafe/
 .. _filter vbotka.freebsd.from_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/from_ucl/
@@ -363,7 +361,6 @@
 .. _vbotka.ansible_lib: https://github.com/vbotka/ansible-lib/
 .. _vbotka.freebsd galaxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/
 .. _vbotka.freebsd.apache: https://ansible-apache.readthedocs.io/en/latest/
-.. _vbotka.freebsd.ast_to_haproxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_haproxy/
 .. _vbotka.freebsd.ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
 .. _vbotka.freebsd.certificate: https://github.com/vbotka/ansible-certificate/
 .. _vbotka.freebsd.config_light: https://ansible-config-light.readthedocs.io/en/latest/
