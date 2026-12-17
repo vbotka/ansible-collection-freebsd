@@ -1,5 +1,3 @@
-.. _ug_plugins:
-
 Plugins
 *******
 
@@ -36,5 +34,5 @@ Plugins
 
    The filters :ref:`project <ug_filter_project>` and :ref:`combine_properties
    <ug_filter_combine_properties>`, used to transform :ref:`project data
-   structures <ug_concepts_project>`, are omitted from this collection's list of
+   structures <ug_concepts_project>`, are omitted from this collection's
    included content.

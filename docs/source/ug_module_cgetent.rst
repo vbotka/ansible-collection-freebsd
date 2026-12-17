@@ -24,4 +24,4 @@ Runs capability database queries on BSD systems against files like
 .. seealso::
 
    * man `getcap(3)`_
-   * Ansible Galaxy `Module vbotka.freebsd.cgetent`_
+   * Ansible Galaxy `module cgetent`_

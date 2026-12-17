@@ -21,4 +21,4 @@ The ``iocage`` module is wrapper to `iocage(8)`_.
 
 .. seealso::
 
-   * Ansible Galaxy `Module vbotka.freebsd.iocage`_
+   * Ansible Galaxy `module iocage`_

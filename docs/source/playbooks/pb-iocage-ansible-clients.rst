@@ -39,7 +39,7 @@ It supports two primary provisioning workflows:
 Requirements
 ^^^^^^^^^^^^
 
-- Collection ``community.general`` installed on the Ansible controller (for ``json_query``).
+- Collection `community.general`_ installed on the Ansible controller (for `json_query`_).
 - Activated ``iocage`` pool with target templates or plugins available on managed nodes.
 - Root or ``sudo``/``doas`` privilege escalation configured on the managed hosts.
 
@@ -306,5 +306,5 @@ Inspect existing jails and their evaluated keys on the jail manager nodes:
    * :ref:`example_202`
    * :ref:`example_203`
    * :ref:`example_206`
-   * :ref:`ug_inventory_iocage2`
-   * :ref:`ug_module_iocage`
+   * :ref:`module iocage <ug_module_iocage>`
+   * :ref:`inventory iocage2 <ug_inventory_iocage2>`

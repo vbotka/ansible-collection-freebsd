@@ -16,11 +16,13 @@ Project
    :local:
    :depth: 2
 
+.. _ug_concepts_project_dictionary:
+
 project dictionary
 ^^^^^^^^^^^^^^^^^^
 
-The ``project`` variable is a dictionary of jails. The ``vmm``
-attribute defines the host on which each jail runs:
+The ``project`` variable is a dictionary of jails. The ``vmm`` attribute defines
+the host on which each jail runs:
 
 .. code-block:: yaml+jinja
 
@@ -43,18 +45,19 @@ attribute defines the host on which each jail runs:
 
 .. important::
 
-   * Use dashes (``-``) in ``project`` keys if the keys represent actual
-     ``jail names``. See :ref:`ug_qa_iocage_dash_vs_underscore`.
+   * Use dashes (``-``) in ``project`` keys if the keys represent actual ``jail
+     names``. See :ref:`ug_qa_iocage_dash_vs_underscore`.
 
    * Do not use dashes (``-``) in ``project`` keys if the keys serve as Ansible
      inventory host ``aliases``. Use underscores (``_``) instead. See
      :ref:`ug_qa_ansible_dash_vs_underscore`.
 
+.. _ug_concepts_project_vmm_dictionary:
+
 vmm dictionary
 ^^^^^^^^^^^^^^
 
-The ``vmm`` dictionary groups jails under the hosts running them.
-Defining:
+The ``vmm`` dictionary groups jails under the hosts running them.  Defining:
 
 .. code-block:: yaml+jinja
 
@@ -84,11 +87,12 @@ produces:
          class: [http, logclient]
          vmm: iocage_04
 
+.. _ug_concepts_project_class_dictionary:
+
 class dictionary
 ^^^^^^^^^^^^^^^^
 
-The ``class`` dictionary maps classes to their member jails.
-Defining:
+The ``class`` dictionary maps classes to their member jails. Defining:
 
 .. code-block:: yaml+jinja
 

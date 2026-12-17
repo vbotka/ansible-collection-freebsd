@@ -24,12 +24,12 @@ The playbook ``vbotka.freebsd.pb_iocage_project_create.yml`` automates the bulk
 creation, property configuration, metadata tagging, and startup of FreeBSD jails
 across one or more jail manager hosts declared in an inventory.
 
-The playbook calculates the delta between declared project jail aliases and
-currently existing inventory hosts to ensure idempotency. It supports optional
-pre-flight sanity checks, batches jail creation using ``iocage create --count``,
-configures custom jail properties and iocage tags (alias, class memberships,
-and host assignment) via ``properties.yml``, and starts newly provisioned jails
-configured to boot.
+The playbook calculates the delta between declared :ref:`project
+<ug_concepts_project>` jail aliases and currently existing inventory hosts to
+ensure idempotency. It supports optional pre-flight sanity checks, batches jail
+creation using ``iocage create --count``, configures custom jail properties and
+iocage tags (alias, class memberships, and host assignment) via
+``properties.yml``, and starts newly provisioned jails configured to boot.
 
 .. hint::
 
@@ -47,8 +47,8 @@ Requirements
   - An inventory describing the jail manager hosts (e.g., ``iocage.ini``).
 
   - An inventory discovering existing jails (e.g., ``hosts/`` using
-    ``vbotka.freebsd.iocage2``) so that ``groups.all`` contains currently
-    deployed jail aliases.
+    :ref:`inventory iocage2 <ug_inventory_iocage2>`) so that `groups.all`_
+    contains currently deployed jail `inventory aliases`_.
 
 Parameters
 ^^^^^^^^^^
@@ -113,7 +113,7 @@ Workflow
 
 3. **Delta Calculation & Batch Creation**:
    The tasks in ``create.yml`` determine missing jails by comparing declared
-   project aliases against ``groups.all``. If missing jails are detected,
+   project aliases against `groups.all`_. If missing jails are detected,
    ``iocage create --short --template <template> --count <count>`` creates
    the required batch of jails with short UUIDs.
 
@@ -127,8 +127,9 @@ Workflow
       alias=<alias> class=<class1,class2,...> vmm=<host>
 
    This metadata is subsequently parsed by plugins such as
-   ``ansible.builtin.constructed`` and ``vbotka.freebsd.iocage2`` to dynamically
-   build inventory groups and host variables.
+   `ansible.builtin.constructed`_ and :ref:`inventory iocage2
+   <ug_inventory_iocage2>` to dynamically build inventory groups and host
+   variables.
 
 5. **Jail Startup**:
    When ``start: true`` (the default) and ``properties.boot`` evaluates to
@@ -152,7 +153,7 @@ Example
 
 2. Configure dynamic jail inventory sources in ``hosts/``:
 
-   .. code-block:: yaml
+   .. code-block:: yaml+jinja
       :caption: hosts/05_iocage2.yml
 
       plugin: vbotka.freebsd.iocage2
@@ -163,7 +164,7 @@ Example
       hooks_results:
         - /var/db/dhclient-hook.address.epair0b
 
-   .. code-block:: yaml
+   .. code-block:: yaml+jinja
       :caption: hosts/06_iocage2.yml
 
       plugin: vbotka.freebsd.iocage2
@@ -174,7 +175,7 @@ Example
       hooks_results:
         - /var/db/dhclient-hook.address.epair0b
 
-   .. code-block:: yaml
+   .. code-block:: yaml+jinja
       :caption: hosts/99_constructed.yml
 
       plugin: ansible.builtin.constructed
@@ -201,7 +202,7 @@ Example
 
 3. Declare project in ``group_vars/all/project.yml``:
 
-   .. code-block:: yaml
+   .. code-block:: yaml+jinja
       :caption: group_vars/all/project.yml
 
       project_template: ansible-client
@@ -253,5 +254,5 @@ Example
 
    * :ref:`ug_pb_comparison_clients_vs_project`
    * :ref:`ug_pb-iocage-project-destroy`
-   * :ref:`ug_inventory_iocage2`
+   * :ref:`inventory iocage2 <ug_inventory_iocage2>`
    * :ref:`example_207`

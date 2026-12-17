@@ -30,4 +30,4 @@ Delete) interface to managing `UCL`_ (Universal Configuration Language) files.
    * `FreeBSD Wiki - UCL`_
    * `UCL - Universal Configuration Language`_
    * `uclcmd - Command line tool for working with UCL config files`_
-   * Ansible Galaxy `Module vbotka.freebsd.ucl`_
+   * Ansible Galaxy `module ucl`_

@@ -130,11 +130,11 @@ Notes:
 * Prefer ``pkglist`` during template creation. Use ``act_pkg`` to install
   additional packages in an already created jail.
 
-* The module `community.general.pkgng`_ is jail-aware::
+* The module `community.general.pkgng`_ is `jail-aware`_::
 
     jail: Pkg will execute in the given jail name or ID.
 
-* A short UUID does not work as a jail name; pass the ID instead::
+* A short ``UUID`` does not work as a jail name; pass the ``ID`` instead::
 
     jail: "{{ iocage_jails[item.key]['jid'] }}"
 
@@ -142,7 +142,6 @@ Notes:
 
    * :ref:`ug_qa_jexec_iocage_name`
    * `Setting the Python interpreter`_
-   * `Understanding privilege escalation`_
 
 act_user
 """"""""
@@ -188,10 +187,6 @@ This creates the following passwordless entry:
 .. code-block:: yaml
 
    line: "{{ _act_user }} ALL=(ALL) NOPASSWD: ALL"
-
-.. note::
-
-   See `Understanding privilege escalation`_.
 
 act_rcconf
 """"""""""

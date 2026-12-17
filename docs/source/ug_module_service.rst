@@ -19,4 +19,4 @@ The ``service`` module is wrapper to `service(8)`_.
 
 .. seealso::
 
-   * Ansible Galaxy `Module vbotka.freebsd.service`_
+   * Ansible Galaxy `module service`_

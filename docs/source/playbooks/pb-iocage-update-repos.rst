@@ -13,4 +13,4 @@ pb_iocage_update_repos
 Synopsis
 ^^^^^^^^
 
-This playbook updates ``pkg`` repositories in running jails.
+This playbook `updates pkg repositories`_ in running jails.

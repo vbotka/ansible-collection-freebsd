@@ -164,4 +164,5 @@ Return Value
 
 .. seealso::
 
-   `Ansible issue #82999: ansible-inventory --list JSON output shows unsafe values as dictionaries with __ansible_unsafe key <https://github.com/ansible/ansible/issues/82999>`_
+   * `Ansible issue #82999: ansible-inventory --list JSON output shows unsafe values as dictionaries with __ansible_unsafe key <https://github.com/ansible/ansible/issues/82999>`_
+   * Ansible Galaxy `filter clean_unsafe`_

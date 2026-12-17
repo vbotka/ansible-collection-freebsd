@@ -78,6 +78,7 @@
 .. _Managing BSD hosts with Ansible: https://docs.ansible.com/ansible/latest/os_guide/intro_bsd.html
 .. _Memory Disks: https://docs.freebsd.org/en/books/handbook/disks/#disks-virtual
 .. _Migrating Roles to Roles in Collections on Galaxy: https://docs.ansible.com/ansible/devel/dev_guide/migrating_roles.html
+.. _Module cgetent: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/cgetent/
 .. _Module iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _Module service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _Module ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
@@ -162,6 +163,7 @@
 .. _ansible.builtin.constructed: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/constructed_inventory.html
 .. _ansible.builtin.getent: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/getent_module.html
 .. _ansible.builtin.include_vars: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/include_vars_module.html
+.. _ansible.builtin.meta: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/meta_module.html
 .. _ansible.builtin.setup: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/setup_module.html
 .. _ansible.builtin.ssh remote_user: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ssh_connection.html#parameter-remote_user
 .. _ansible.builtin.ssh: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/ssh_connection.html
@@ -188,8 +190,8 @@
 .. _community.crypto docs: https://docs.ansible.com/ansible/latest/collections/community/crypto
 .. _community.crypto: https://galaxy.ansible.com/ui/repo/published/community/crypto/
 .. _community.general.iocage: https://docs.ansible.com/ansible/latest/collections/community/general/iocage_inventory.html
+.. _community.general.json_query: https://docs.ansible.com/ansible/latest/collections/community/general/json_query.html
 .. _community.general.pkgng: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html
-.. _community.general.yaml: https://docs.ansible.com/ansible/latest/collections/community/general/yaml_callback.html
 .. _community.general.zpool: https://docs.ansible.com/ansible/devel/collections/community/general/zpool_module.html
 .. _community.general: https://docs.ansible.com/ansible/latest/collections/community/general
 .. _compose: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/constructed_inventory.html#parameter-compose
@@ -212,6 +214,7 @@
 .. _filesystems/py-libzfs: https://www.freshports.org/filesystems/py-libzfs/
 .. _filter ast_to_haproxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_haproxy/
 .. _filter ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
+.. _filter clean_unsafe: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/clean_unsafe/
 .. _filter combine_properties: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/combine_properties/
 .. _filter from_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/from_ucl/
 .. _filter iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/iocage/
@@ -220,6 +223,7 @@
 .. _filter to_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ucl/
 .. _filter vbotka.freebsd.ast_to_haproxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_haproxy/
 .. _filter vbotka.freebsd.ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
+.. _filter vbotka.freebsd.clean_unsafe: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/clean_unsafe/
 .. _filter vbotka.freebsd.from_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/from_ucl/
 .. _filter vbotka.freebsd.iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/iocage/
 .. _filter vbotka.freebsd.project: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/project/
@@ -231,6 +235,7 @@
 .. _git-daemon: https://man.freebsd.org/cgi/man.cgi?query=git-daemon
 .. _git_daemon: https://git-scm.com/book/en/v2/Git-on-the-Server-Git-Daemon
 .. _group_names: https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html#term-group_names
+.. _groups.all: https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_patterns.html#common-patterns
 .. _groups: https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html#term-groups
 .. _inventory aliases: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html#inventory-aliases
 .. _inventory iocage2: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage2/
@@ -267,9 +272,12 @@
 .. _jail parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-jail
 .. _jail property: https://freebsd.github.io/iocage/basic-use.html?highlight=properties#set-jail-property
 .. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
+.. _jail-aware utilities: https://wiki.freebsd.org/Jails/#Jail-specific_and_Jail-aware_Utilities
+.. _jail-aware: https://wiki.freebsd.org/Jails/#Jail-specific_and_Jail-aware_Utilities
 .. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
 .. _jexec(8): https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
 .. _jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
+.. _json_query: https://docs.ansible.com/ansible/latest/collections/community/general/json_query_filter.html
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
 .. _libucl: https://www.freshports.org/textproc/libucl
 .. _lighttpd: https://www.lighttpd.net/
@@ -299,6 +307,7 @@
 .. _package ucl: https://pypi.org/project/ucl/
 .. _pf and bridge: https://forums.freebsd.org/threads/pf-and-bridge-4.77952/
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
+.. _pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
 .. _pkg-origin: https://man.freebsd.org/cgi/man.cgi?query=pkg-install
 .. _postinstall default variables: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/guide-variables.html
@@ -346,6 +355,7 @@
 .. _ucl package: https://pypi.org/project/ucl/
 .. _uclcmd - Command line tool for working with UCL config files: https://www.freshports.org/devel/uclcmd/
 .. _uclcmd: https://www.freshports.org/devel/uclcmd/
+.. _updates pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _use_globs: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-use_globs
 .. _use_vars_plugins: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/constructed_inventory.html#parameter-use_vars_plugins
 .. _vars plugin ansible.builtin.host_group_vars: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/host_group_vars_vars.html

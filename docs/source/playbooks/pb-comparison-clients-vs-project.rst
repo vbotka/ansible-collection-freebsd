@@ -36,7 +36,7 @@ Feature Matrix
      - pb_iocage_ansible_clients
      - pb_iocage_project_create
 
-   * - **Design Philosophy**
+   * - **Design**
      - Task-driven workflows with feature flags and Ansible tags.
      - Orchestration driven by inventory reconciliation.
 
@@ -50,17 +50,17 @@ Feature Matrix
      - Cross-inventory difference: Computes
        ``vmm[inventory_hostname] | difference(groups.all)``.
 
-   * - **Naming Scheme**
+   * - **Naming**
      - Explicitly named (clones) or auto-generated UUIDs without aliases (swarms).
      - Auto-generated short UUIDs mapped to aliases via ``notes``.
 
-   * - **Template Flexibility**
+   * - **Template**
      - Supports per-clone and per-swarm template definitions (and iocage plugins).
      - Uses a uniform project-wide template default (``project_template``).
 
-   * - **Metadata Assignment**
+   * - **Metadata**
      - Inlined at creation time using the filter
-       ``vbotka.freebsd.combine_properties``.
+       :ref:`combine_properties <ug_filter_combine_properties>`.
      - Applied post-creation in a separate loop using
        ``iocage set notes="..." <jail>``.
 
@@ -117,17 +117,17 @@ Idempotency & Inventory Dependencies
   running jail facts or invokes ``ansible-inventory`` dynamically via
   ``delegate_to: localhost``.
 
-- **pb_iocage_project_create**:
-  Depends on a dual-inventory run (e.g., ``-i hosts -i iocage.ini``). The
-  inventory plugins (such as :ref:`ug_inventory_iocage2`) parse existing jails
-  and populate ``groups.all``. The playbook computes:
+- **pb_iocage_project_create**: Depends on a dual-inventory run (e.g., ``-i
+  hosts -i iocage.ini``). The inventory plugins (such as :ref:`inventory iocage2
+  <ug_inventory_iocage2>`) parse existing jails and populate `groups.all`_. The
+  playbook computes:
 
   .. code-block:: jinja
 
      iocage_jails_absent: "{{ vmm[inventory_hostname] | difference(groups.all) }}"
 
   If ``iocage_jails_absent`` is empty, execution terminates immediately for that
-  host via ``ansible.builtin.meta: end_host``.
+  host via `ansible.builtin.meta`_  ``end_host``.
 
 Naming and Inventory Tagging
 """"""""""""""""""""""""""""
