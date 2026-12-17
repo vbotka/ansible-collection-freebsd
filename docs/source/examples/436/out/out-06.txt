@@ -18,8 +18,8 @@ changed: [iocage_05]
 changed: [iocage_06]
 
 TASK [vbotka.freebsd.haproxy : Service: Get haproxy status.] *******************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.haproxy : Service: Start haproxy.] ************************
 changed: [iocage_05]

@@ -37,7 +37,7 @@ Minor Changes
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
 * Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019,040-043,045,436, 527.
+* Docs. UG update examples 010-019,040-043,045,436,437,527.
 * Docs. Remove duplicate examples from sandbox.
 
 Bugfixes

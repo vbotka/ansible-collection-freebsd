@@ -18,10 +18,10 @@
 Use case
 ^^^^^^^^
 
-Use the `iocage template`_ ``ansible-nginx`` to create jails in ``swarm``. Use
-the role `vbotka.freebsd.nginx`_ to configure and run `Nginx`_ servers. Use the
-role `vbotka.freebsd.haproxy`_ to configure and run `HAProxy`_ to loadbalance
-the `Nginx`_ cluster.
+Use the `iocage template`_ ``ansible-nginx`` to create jails in a ``swarm``.
+Use the role `vbotka.freebsd.nginx`_ to configure and run `Nginx`_ servers.
+Use the role `vbotka.freebsd.haproxy`_ to configure and run `HAProxy`_ to
+load-balance the `Nginx`_ cluster.
 
 Tree
 ^^^^
@@ -35,17 +35,14 @@ Tree
   │   ├── all
   │   │   ├── project-hosts.yml
   │   │   └── swarms.yml
+  │   ├── iocage
+  │   │   └── haproxy.yml
   │   └── nginx
   │       └── nginx.yml
   ├── hosts
   │   ├── 05_iocage2.yml
   │   ├── 06_iocage2.yml
   │   └── 99_constructed.yml
-  ├── host_vars
-  │   ├── iocage_05
-  │   │   └── haproxy.yml
-  │   └── iocage_06
-  │       └── haproxy.yml
   ├── iocage.ini
   ├── pb-haproxy.yml
   ├── pb-nginx.yml
@@ -58,11 +55,11 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create jails in a
-    ``swarm`` from the templates.
+  * Use the playbook :ref:`ug_pb-iocage-ansible-clients` to create jails in a
+    ``swarm`` from templates.
 
   * Use the role `vbotka.freebsd.haproxy`_ to configure and run the `HAProxy`_
-    loadbalancer.
+    load balancer.
 
 * In the inventory group ``nginx``, use the role `vbotka.freebsd.nginx`_ to
   configure the `Nginx`_ cluster.
@@ -77,12 +74,21 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* ``haproxy`` user, group, and login class created in the example :ref:`example_312`.
+* ``haproxy`` user, group, and login class created in :ref:`example_312`.
 
 Notes
 ^^^^^
 
-* TBD.
+Differences compared to :ref:`example_436`:
+
+* **Jail creation**: Jails are created in a ``swarm`` using the playbook
+  :ref:`ug_pb-iocage-ansible-clients` (with ``-t swarm -e swarm=true
+  -e iocage_jails_source=inventory``) and ``group_vars/all/swarms.yml``,
+  instead of :ref:`ug_pb-iocage-project-create-from-templates` and
+  ``group_vars/all/project.yml``.
+* **Inventory for jail creation**: Only ``-i iocage.ini`` is passed when
+  creating the jails; the ``hosts`` inventory directory is not required for
+  this step.
 
 .. note::
 
@@ -93,7 +99,7 @@ Notes
 
 .. seealso::
 
-   * TBD.
+   * :ref:`example_436`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -133,18 +139,11 @@ group_vars
    :language: yaml+jinja
    :caption:
 
+.. literalinclude:: group_vars/iocage/haproxy.yml
+   :language: yaml+jinja
+   :caption:
+
 .. literalinclude:: group_vars/nginx/nginx.yml
-   :language: yaml+jinja
-   :caption:
-
-host_vars
-^^^^^^^^^
-
-.. literalinclude:: host_vars/iocage_05/haproxy.yml
-   :language: yaml+jinja
-   :caption:
-
-.. literalinclude:: host_vars/iocage_06/haproxy.yml
    :language: yaml+jinja
    :caption:
 

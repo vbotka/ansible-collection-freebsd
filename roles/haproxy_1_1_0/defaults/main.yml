@@ -1,0 +1,78 @@
+---
+# (c) 2026 Vladimir Botka <vbotka@gmail.com>
+# SPDX-License-Identifier: BSD-2-Clause
+
+# defaults for vbotka.freebsd_haproxy
+haproxy_role_version: 1.1.0
+
+haproxy_install: false
+haproxy_start: false
+haproxy_enable: false
+haproxy_debug: false
+haproxy_backup_conf: false
+
+freebsd_install_method: packages
+# freebsd_install_method: ports
+freebsd_use_packages: true
+freebsd_install_retries: 10
+freebsd_install_delay: 5
+freebsd_use_globs: false
+
+haproxy_packages:
+  - net/haproxy
+
+haproxy_service: haproxy
+
+haproxy_conf_dir: /usr/local/etc
+haproxy_conf_file: haproxy.conf
+haproxy_conf_owner: root
+haproxy_conf_group: wheel
+haproxy_conf_mode: '0644'
+haproxy_conf_template: default.j2
+
+# Example:
+# haproxy_rcconf:
+#   haproxy_login_class: haproxy
+haproxy_rcconf: {}
+
+haproxy_global:
+  log: /var/run/log local0 info
+  chroot: /var/empty
+  user: haproxy
+  group: haproxy
+  daemon: true
+  # nbthread: 4
+  # cpu_map: auto:1/1-4 0-3
+  maxconn: 4096
+  stats_socket: /var/run/haproxy.sock mode 600 level admin expose-fd listeners
+  stats_timeout: 30s
+  ssl_default_bind_options: ssl-min-ver TLSv1.2 no-tls-tickets
+  ssl_default_bind_ciphers: "ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384"
+  ssl_default_bind_ciphersuites: "TLS_AES_128_GCM_SHA256:TLS_AES_256_GCM_SHA384:TLS_CHACHA20_POLY1305_SHA256"
+  tune:
+    ssl.cachesize: 100000
+    ssl.lifetime: 600
+
+haproxy_defaults:
+  log: global
+  mode: http
+  options:
+    - httplog
+    - dontlognull
+    - http-keep-alive
+  timeouts:
+    connect: 5000ms
+    client: 50000ms
+    server: 50000ms
+    http-request: 10000ms
+
+haproxy_stats:
+  enabled: false
+
+haproxy_frontends: {}
+haproxy_backends: {}
+haproxy_listens: {}
+haproxy_extra_config: ''
+
+# EOF
+...

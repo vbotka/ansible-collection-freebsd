@@ -1,0 +1,63 @@
+# Role control variables
+haproxy_install: true
+haproxy_enable: true
+haproxy_start: true
+haproxy_port: 8404
+
+# Dynamic backend server list (list of dicts for the template's `servers` loop)
+nginx_cluster_port: 80
+nginx_cluster_hosts: "{{ groups['nginx'] | sort }}"
+nginx_cluster_vals_query: "{name: iocage_tags.alias, address: iocage_ip4, port: '{{ nginx_cluster_port }}'}"
+nginx_cluster_servers: "{{ nginx_cluster_hosts
+                           | map('extract', hostvars)
+                           | map('json_query', nginx_cluster_vals_query)
+                           | list }}"
+
+# Template configuration variables
+haproxy_global:
+  chroot: /var/empty
+  user: haproxy
+  group: haproxy
+  log: "/var/run/log local0 info"
+  maxconn: 2048
+  daemon: true
+
+haproxy_defaults:
+  log: global
+  mode: http
+  options:
+    - httplog
+    - dontlognull
+  timeouts:
+    connect: 5s
+    client: 50s
+    server: 50s
+
+# Keep disabled here since stats is configured under haproxy_listens below
+haproxy_stats:
+  enabled: false
+
+haproxy_frontends:
+  http_front:
+    binds:
+      - "{{ project_hosts[inventory_hostname]['defaultrouter'] }}:80"
+    default_backend: nginx_cluster
+
+haproxy_backends:
+  nginx_cluster:
+    balance: roundrobin
+    options:
+      - "httpchk GET /"
+    http_checks:
+      - "expect status 200"
+    servers: "{{ nginx_cluster_servers }}"
+
+haproxy_listens:
+  stats:
+    mode: http
+    binds:
+      - "{{ project_hosts[inventory_hostname]['defaultrouter'] }}:80"
+    raw_options:
+      - "stats enable"
+      - "stats uri /"
+      - "stats refresh 5s"
