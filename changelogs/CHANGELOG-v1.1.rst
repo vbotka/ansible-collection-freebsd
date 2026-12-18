@@ -26,6 +26,7 @@ Major Changes
 
 Minor Changes
 --------------
+* Docs. UG add concept 'Runner'.
 * Docs. UG update 'Filter vbotka.freebsd.ast_to_nginx'.
 * Docs. UG update 'Filter vbotka.freebsd.clean_unsafe'.
 * Docs. UG update 'Filter vbotka.freebsd.combine_properties'.
@@ -37,7 +38,7 @@ Minor Changes
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
 * Docs. UG update BP use case 'Dynamic inventory methods'.
 * Docs. UG update BP References.
-* Docs. UG update examples 010-019,040-043,045,436,437,527.
+* Docs. UG update examples 010-019,040-043,045,330,436,437,527.
 * Docs. Remove duplicate examples from sandbox.
 * Update content in GitHub README.md
 

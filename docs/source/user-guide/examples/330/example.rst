@@ -12,8 +12,14 @@
    single: runner; Example 330
    single: tasks runner.yml; Example 330
    single: role vbotka.freebsd.iocage; Example 330
-   single: variable freebsd_iocage_runner_cmd; Example 330
-   single: variable freebsd_iocage_runner_exec; Example 330
+.. single: variable freebsd_iocage_runner_cmd; Example 330
+.. single: freebsd_iocage_runner_cmd; Example 330
+.. single: variable freebsd_iocage_runner_exec; Example 330
+.. single: freebsd_iocage_runner_exec; Example 330
+.. single: variable freebsd_iocage_runner_env; Example 330
+.. single: freebsd_iocage_runner_env; Example 330
+.. single: variable freebsd_iocage_runner_fatal; Example 330
+.. single: freebsd_iocage_runner_fatal; Example 330
    single: pb-iocage-fetch-base-clone.yml; Example 330
    single: pb-iocage-list.yml; Example 330
    single: module ansible.builtin.add_host; Example 330

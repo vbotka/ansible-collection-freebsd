@@ -1,3 +1,7 @@
+.. _from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
+.. _ansible.builtin.from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
+.. _Jinja: https://jinja.palletsprojects.com/en/stable/
+.. _Jinja2: https://jinja.palletsprojects.com/en/stable/
 .. _--flush-cache: https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html#cmdoption-ansible-playbook-flush-cache
 .. _ANSIBLE_DISPLAY_OK_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_ok_hosts
 .. _ANSIBLE_DISPLAY_SKIPPED_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_skipped_hosts
@@ -360,32 +364,50 @@
 .. _vault: https://docs.ansible.com/ansible/latest/vault_guide/vault_encrypting_content.html#encrypting-files-with-ansible-vault
 .. _vbotka.ansible_lib: https://github.com/vbotka/ansible-lib/
 .. _vbotka.freebsd galaxy: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/
+.. _vbotka.freebsd.apache role: https://ansible-apache.readthedocs.io/en/latest/
 .. _vbotka.freebsd.apache: https://ansible-apache.readthedocs.io/en/latest/
 .. _vbotka.freebsd.ast_to_nginx: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/ast_to_nginx/
+.. _vbotka.freebsd.certificate role: https://github.com/vbotka/ansible-certificate/
 .. _vbotka.freebsd.certificate: https://github.com/vbotka/ansible-certificate/
+.. _vbotka.freebsd.config_light role: https://ansible-config-light.readthedocs.io/en/latest/
 .. _vbotka.freebsd.config_light: https://ansible-config-light.readthedocs.io/en/latest/
+.. _vbotka.freebsd.custom_image role: https://ansible-freebsd-custom-image.readthedocs.io/en/latest/
 .. _vbotka.freebsd.custom_image: https://ansible-freebsd-custom-image.readthedocs.io/en/latest/
+.. _vbotka.freebsd.dhcp role: https://github.com/vbotka/ansible-freebsd-dhcp/
 .. _vbotka.freebsd.dhcp: https://github.com/vbotka/ansible-freebsd-dhcp/
 .. _vbotka.freebsd.from_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/from_ucl/
+.. _vbotka.freebsd.haproxy role: https://github.com/vbotka/ansible-freebsd-haproxy/
 .. _vbotka.freebsd.haproxy: https://github.com/vbotka/ansible-freebsd-haproxy/
+.. _vbotka.freebsd.iocage role: https://github.com/vbotka/ansible-freebsd-iocage/
 .. _vbotka.freebsd.iocage2: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage2/
 .. _vbotka.freebsd.iocage: https://github.com/vbotka/ansible-iocage/
+.. _vbotka.freebsd.iocage_template role: https://github.com/vbotka/ansible-freebsd-iocage-template/
 .. _vbotka.freebsd.iocage_template: https://github.com/vbotka/ansible-freebsd-iocage-template/
+.. _vbotka.freebsd.lib role: https://github.com/vbotka/ansible-lib/
 .. _vbotka.freebsd.lib: https://github.com/vbotka/ansible-lib/
+.. _vbotka.freebsd.network role: https://github.com/vbotka/ansible-freebsd-network/
 .. _vbotka.freebsd.network: https://github.com/vbotka/ansible-freebsd-network/
+.. _vbotka.freebsd.nginx role: https://github.com/vbotka/ansible-freebsd-nginx/
 .. _vbotka.freebsd.nginx: https://github.com/vbotka/ansible-freebsd-nginx/
+.. _vbotka.freebsd.packages role: https://github.com/vbotka/ansible-freebsd-packages/
 .. _vbotka.freebsd.packages: https://github.com/vbotka/ansible-freebsd-packages/
 .. _vbotka.freebsd.pb_iocage_ansible_clients.yml: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/playbook/pb_iocage_ansible_clients.yml
 .. _vbotka.freebsd.pb_iocage_plugins.yml: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/playbook/pb_iocage_plugins.yml/
 .. _vbotka.freebsd.pb_iocage_project_create_from_templates.yml: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/playbook/pb_iocage_project_create_from_templates.yml
 .. _vbotka.freebsd.pb_iocage_template.yml: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/playbook/pb_iocage_template.yml
 .. _vbotka.freebsd.pb_iocage_update_repos.yml: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/playbook/pb_iocage_update_repos.yml
+.. _vbotka.freebsd.pf role: https://github.com/vbotka/ansible-freebsd-pf
 .. _vbotka.freebsd.pf: https://github.com/vbotka/ansible-freebsd-pf/
+.. _vbotka.freebsd.postinstall role defaults: https://github.com/vbotka/ansible-freebsd-postinstall/tree/master/defaults/main/
+.. _vbotka.freebsd.postinstall role: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/
 .. _vbotka.freebsd.postinstall: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/
+.. _vbotka.freebsd.poudriere role: https://ansible-freebsd-poudriere.readthedocs.io/en/latest/
 .. _vbotka.freebsd.poudriere: https://ansible-freebsd-poudriere.readthedocs.io/en/latest/
+.. _vbotka.freebsd.rsnapshot role: https://github.com/vbotka/ansible-rsnapshot/
 .. _vbotka.freebsd.rsnapshot: https://github.com/vbotka/ansible-rsnapshot/
 .. _vbotka.freebsd.to_ast: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ast/
 .. _vbotka.freebsd.to_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ucl/
+.. _vbotka.freebsd.zfs role: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _vbotka.freebsd.zfs: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _vbotka.freebsd: https://github.com/vbotka/ansible-collection-freebsd/
 .. _vbotka.freebsd_apache: https://github.com/vbotka/ansible-apache/
