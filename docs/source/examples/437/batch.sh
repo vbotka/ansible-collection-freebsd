@@ -4,10 +4,10 @@
 . ../defaults/batch
 
 # Stop Nginx.
-ssh admin@iocage_05 sudo service nginx stop
-ssh admin@iocage_05 sudo service nginx status
-ssh admin@iocage_06 sudo service nginx stop
-ssh admin@iocage_06 sudo service nginx status
+# ssh admin@iocage_05 sudo service nginx stop
+# ssh admin@iocage_05 sudo service nginx status
+# ssh admin@iocage_06 sudo service nginx stop
+# ssh admin@iocage_06 sudo service nginx status
 
 # Destroy jails.
 cleanup_iocage_test_jails -i "5 6" -n "11 12 13" -p www
@@ -61,9 +61,9 @@ ssh admin@iocage_05 sudo sysrc haproxy_enable=NO
 ssh admin@iocage_06 sudo sysrc haproxy_enable=NO
 
 # Start Nginx.
-ssh admin@iocage_05 sudo service nginx start
-ssh admin@iocage_06 sudo service nginx start
-ssh admin@iocage_05 sudo service nginx status
-ssh admin@iocage_06 sudo service nginx status
+# ssh admin@iocage_05 sudo service nginx start
+# ssh admin@iocage_06 sudo service nginx start
+# ssh admin@iocage_05 sudo service nginx status
+# ssh admin@iocage_06 sudo service nginx status
 
 touch .done
