@@ -6,6 +6,6 @@ Administrator's Guide
 .. toctree::
    :maxdepth: 2
 
-   ag_create_collection_docsite
-   ag_configuration
-   ag_setup
+   admin-guide/ag_create_collection_docsite
+   admin-guide/ag_configuration
+   admin-guide/ag_setup

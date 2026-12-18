@@ -6,9 +6,9 @@ Developer's Guide
 .. toctree::
    :maxdepth: 1
 
-   dg_clone_git
-   dg_update_examples
-   dg_update_iocage_module
+   devel-guide/dg_clone_git
+   devel-guide/dg_update_examples
+   devel-guide/dg_update_iocage_module
 
 .. seealso::
 

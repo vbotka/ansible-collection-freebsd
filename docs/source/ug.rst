@@ -6,12 +6,12 @@ User's Guide
 .. toctree::
    :maxdepth: 1
 
-   ug_introduction
-   ug_installation
-   ug_plugins
-   ug_roles
-   ug_playbooks
-   ug_concepts
-   ug_bp
-   ug_examples
-   Q&A <ug_qa.rst>
+   user-guide/ug_introduction
+   user-guide/ug_installation
+   user-guide/ug_plugins
+   user-guide/ug_roles
+   user-guide/ug_playbooks
+   user-guide/ug_concepts
+   user-guide/ug_bp
+   user-guide/ug_examples
+   Q&A <user-guide/ug_qa.rst>

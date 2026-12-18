@@ -10,22 +10,22 @@ version |release|
 Preamble
 ########
 
-.. include:: index_preamble.rst
+.. include:: index/index_preamble.rst
 
 Included content
 ################
 
-.. include:: included_content.rst
+.. include:: index/included_content.rst
 
 Documentation
 #############
 
-.. include:: index_documentation.rst
+.. include:: index/index_documentation.rst
 
 License
 #######
 
-.. include:: index_license.rst
+.. include:: index/index_license.rst
 
 .. toctree::
    :maxdepth: 1
