@@ -15,7 +15,7 @@ Preamble
 Included content
 ################
 
-.. include:: index/included_content.rst
+.. include:: included_content.rst
 
 Documentation
 #############

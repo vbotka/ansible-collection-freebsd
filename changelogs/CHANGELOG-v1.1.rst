@@ -36,8 +36,8 @@ Minor Changes
 * Docs. UG update 'Filter vbotka.freebsd.to_ucl'.
 * Docs. UG update 'Inventory vbotka.freebsd.iocage'.
 * Docs. UG update 'Lookup vbotka.freebsd.galaxy_info'.
+* Docs. UG update 'Introduction'.
 * Docs. UG update BP use case 'Dynamic inventory methods'.
-* Docs. UG update BP References.
 * Docs. UG update examples 010-019,040-043,045,330,436,437,527.
 * Docs. Remove duplicate examples from sandbox.
 * Update content in GitHub README.md
