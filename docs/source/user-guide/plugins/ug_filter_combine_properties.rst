@@ -94,24 +94,24 @@ Examples
 Playbook with Jails and Swarms
 """"""""""""""""""""""""""""""
 
-.. literalinclude:: examples/045/pb.yml
+.. literalinclude:: ../examples/045/pb.yml
    :language: yaml+jinja
 
 .. rubric:: Output
 
-.. literalinclude:: examples/045/out/out-01.txt
+.. literalinclude:: ../examples/045/out/out-01.txt
    :language: yaml
    :force:
 
 Multi-Host Mapping with Project Filter
 """"""""""""""""""""""""""""""""""""""
 
-.. literalinclude:: examples/045/pb-project.yml
+.. literalinclude:: ../examples/045/pb-project.yml
    :language: yaml+jinja
 
 .. rubric:: Output
 
-.. literalinclude:: examples/045/out/out-02.txt
+.. literalinclude:: ../examples/045/out/out-02.txt
    :language: yaml
    :force:
 

@@ -4,22 +4,22 @@ Plugins
 .. toctree::
    :maxdepth: 1
 
-   module cgetent <ug_module_cgetent>
-   module iocage <ug_module_iocage>
-   module service <ug_module_service>
-   module ucl <ug_module_ucl>
-   inventory iocage <ug_inventory_iocage>
-   inventory iocage2 <ug_inventory_iocage2>
-   filter ast_to_nginx <ug_filter_ast_to_nginx>
-   filter clean_unsafe <ug_filter_clean_unsafe>
-   filter combine_properties <ug_filter_combine_properties>
-   filter from_ucl <ug_filter_from_ucl>
-   filter iocage <ug_filter_iocage>
-   filter project <ug_filter_project>
-   filter to_ast <ug_filter_to_ast>
-   filter to_ucl <ug_filter_to_ucl>
-   connection jailexec <ug_connection_jailexec>
-   lookup galaxy_info <ug_lookup_galaxy_info>
+   module cgetent <plugins/ug_module_cgetent>
+   module iocage <plugins/ug_module_iocage>
+   module service <plugins/ug_module_service>
+   module ucl <plugins/ug_module_ucl>
+   inventory iocage <plugins/ug_inventory_iocage>
+   inventory iocage2 <plugins/ug_inventory_iocage2>
+   filter ast_to_nginx <plugins/ug_filter_ast_to_nginx>
+   filter clean_unsafe <plugins/ug_filter_clean_unsafe>
+   filter combine_properties <plugins/ug_filter_combine_properties>
+   filter from_ucl <plugins/ug_filter_from_ucl>
+   filter iocage <plugins/ug_filter_iocage>
+   filter project <plugins/ug_filter_project>
+   filter to_ast <plugins/ug_filter_to_ast>
+   filter to_ucl <plugins/ug_filter_to_ucl>
+   connection jailexec <plugins/ug_connection_jailexec>
+   lookup galaxy_info <plugins/ug_lookup_galaxy_info>
 
 .. seealso::
 
