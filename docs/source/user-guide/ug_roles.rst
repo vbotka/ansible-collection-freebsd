@@ -6,14 +6,14 @@ Roles
 Included roles
 --------------
 
-.. include:: roles_included.rst
+.. include:: roles/roles_included.rst
 
 Documented roles
 ----------------
 
 Some roles in the namespace `vbotka`_ are documented on `Read the Docs`_.
 
-.. include:: roles_documented.rst
+.. include:: roles/roles_documented.rst
 
 Configuration samples
 ---------------------
