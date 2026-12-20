@@ -10,6 +10,7 @@ vbotka.freebsd 1.1 Release Notes
 
 Release Summary
 ---------------
+Maintenance and documentation update.
 
 Major Changes
 -------------
