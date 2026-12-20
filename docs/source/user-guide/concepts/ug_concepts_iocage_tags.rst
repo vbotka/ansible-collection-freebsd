@@ -100,7 +100,7 @@ it populates the ``notes`` property:
 
 .. hint::
 
-   Search for ``swarms`` in the `Index <genindex.html#S>`__ to find related
+   Search for ``swarms`` in the `Index <../../genindex.html#S>`__ to find related
    examples.
 
 Dictionary iocage_tags

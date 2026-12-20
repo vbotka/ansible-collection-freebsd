@@ -27,4 +27,4 @@ their ``vars`` directories.
 
 .. seealso::
 
-   `Role Index <genindex.html#R>`__
+   `Role Index <../genindex.html#R>`__

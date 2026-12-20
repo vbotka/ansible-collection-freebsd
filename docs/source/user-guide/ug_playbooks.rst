@@ -49,4 +49,4 @@ Other playbooks
 
 .. seealso::
 
-   `Playbook Index <genindex.html#P>`__
+   `Playbook Index <../genindex.html#P>`__
