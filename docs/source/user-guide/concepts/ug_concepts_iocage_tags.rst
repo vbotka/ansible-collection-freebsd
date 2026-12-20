@@ -16,9 +16,8 @@ An iocage tag is a key-value pair applied to a jail to store jail metadata.
 Each tag is a label consisting of a key and an optional value. When processed by
 the inventory plugin, these tags are stored in the ``iocage_tags`` dictionary.
 
-The format for iocage tags used in this guide is ``tag1=val1 tag2=val2 ...``.
-  See the regular expression pattern in the `Dictionary iocage_tags`_ section
-  below.
+| The format for iocage tags used in this guide is ``tag1=val1 tag2=val2 ...``.
+| See the regular expression pattern in the `Dictionary iocage_tags`_ section below.
 
 .. note::
 
@@ -151,5 +150,5 @@ Then, for example, it is used to construct inventory groups:
 
 .. hint::
 
-   Search for ``iocage_tags`` in the `Index <genindex.html#I>`__ to find
+   Search for ``iocage_tags`` in the `Index <../../genindex.html#I>`__ to find
    related examples.

@@ -5,15 +5,14 @@ Aliases
 
 Quoting `Inventory aliases`_:
 
-  The `inventory_hostname`_ is the unique identifier for a host in
-  Ansible. This can be an IP address or a hostname, or simply an
-  ``alias`` or short name for the host.
+  The `inventory_hostname`_ is the unique identifier for a host in Ansible. This
+  can be an IP address or a hostname, or simply an ``alias`` or short name for
+  the host.
 
 .. note::
 
-   Assuming the host ``foo.example.com`` (IP address ``10.1.0.11``)
-   resolves via DNS or ``/etc/hosts``, all of the following inventory
-   entries are valid:
+   Assuming the host ``foo.example.com`` (IP address ``10.1.0.11``) resolves via
+   DNS or ``/etc/hosts``, all of the following inventory entries are valid:
 
    .. code-block:: ini
 
@@ -26,13 +25,13 @@ Quoting `Inventory aliases`_:
 
    * Ansible special variable `inventory_hostname`_
 
-   * Ansible test `ansible.utils.resolvable`_ – Test if an IP or name
-     can be resolved.
+   * Ansible test `ansible.utils.resolvable`_ – Test if an IP or name can be
+     resolved.
 
    * `Connection methods and details`_
 
-Optionally, as root on the iocage host, stop and destroy all existing
-test jails:
+Optionally, as root on the iocage host, stop and destroy all existing test
+jails:
 
 .. code-block:: console
    :emphasize-lines: 1
@@ -80,8 +79,8 @@ Create three `VNET`_ jails with a DHCP interface from the template
    9d94cc9e successfully created!
    052b9557 successfully created!
 
-Because ``--short`` assigns random UUID prefixes as names, start the
-jails using ``ALL``:
+Because ``--short`` assigns random UUID prefixes as names, start the jails using
+``ALL``:
 
 .. code-block:: console
    :emphasize-lines: 1
@@ -154,8 +153,7 @@ assign `inventory aliases`_:
 
 Update the inventory configuration file ``hosts/02_iocage.yml``. Set
 ``inventory_hostname_tag: alias`` so that each host is named by its
-alias. Enable ``get_properties: true`` so the plugin retrieves jail
-properties:
+alias. Enable ``get_properties: true`` so the plugin retrieves jail properties:
 
 .. code-block:: yaml+jinja
    :emphasize-lines: 4,5

@@ -28,8 +28,9 @@ The playbook calculates the delta between declared :ref:`project
 <ug_concepts_project>` jail aliases and currently existing inventory hosts to
 ensure idempotency. It supports optional pre-flight sanity checks, batches jail
 creation using ``iocage create --count``, configures custom jail properties and
-iocage tags (alias, class memberships, and host assignment) via
-``properties.yml``, and starts newly provisioned jails configured to boot.
+:ref:`iocage tags<ug_concepts_iocage_tags>` (alias, class memberships, and host
+assignment) via ``properties.yml``, and starts newly provisioned jails
+configured to boot.
 
 .. hint::
 

@@ -14,7 +14,7 @@ pb_iocage_project_destroy
 Synopsis
 ^^^^^^^^
 
-This playbook destroys a project.
+This playbook destroys a :ref:`project <ug_concepts_project>`.
 
 .. hint::
 

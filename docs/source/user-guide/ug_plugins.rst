@@ -23,11 +23,11 @@ Plugins
 
 .. seealso::
 
-   * `Module Index <genindex.html#M>`__
-   * `Inventory Index <genindex.html#I>`__
-   * `Filter Index <genindex.html#F>`__
-   * `Connection Index <genindex.html#C>`__
-   * `Lookup Index <genindex.html#L>`__
+   * `Module Index <../genindex.html#M>`__
+   * `Inventory Index <../genindex.html#I>`__
+   * `Filter Index <../genindex.html#F>`__
+   * `Connection Index <../genindex.html#C>`__
+   * `Lookup Index <../genindex.html#L>`__
 
 .. note::
 

@@ -14,17 +14,19 @@ pb_iocage_project_create_from_templates
 Synopsis
 ^^^^^^^^
 
-This playbook creates jails in a project from templates.
+This playbook creates jails in a :ref:`project<ug_concepts_project>` from
+templates.
 
 .. hint::
 
-   Search ``pb_iocage_project_create_from_templates.yml`` in :ref:`genindex` for available examples.
+   Search ``pb_iocage_project_create_from_templates.yml`` in :ref:`genindex` for
+   available examples.
 
 Example
 ^^^^^^^
 
-Define the project hosts and their assigned templates in the ``project``
-dictionary:
+Define the :ref:`project<ug_concepts_project>` hosts and their assigned
+templates in the ``project`` dictionary:
 
 .. code-block:: yaml+jinja
 
