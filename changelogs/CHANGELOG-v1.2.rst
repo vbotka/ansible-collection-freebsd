@@ -15,6 +15,8 @@ FreeBSD 15.2 upgrade.
 Major Changes
 -------------
 
+* Role pf upgraded to 2.10.0
+
 Minor Changes
 --------------
 
