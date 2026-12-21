@@ -1,3 +1,6 @@
+Roles
+*****
+
 * `apache <https://github.com/vbotka/ansible-apache>`__ - Install, configure, and run the `Apache HTTP server`_.
 * `certificate <https://github.com/vbotka/ansible-certificate>`__ - Generate and verify `OpenSSL`_ certificates.
 * `config_light <https://github.com/vbotka/ansible-config-light>`__ - Install packages and configure files, services, and handlers.

@@ -1,12 +1,6 @@
 .. _ug_roles:
 
-Roles
-*****
-
-Included roles
---------------
-
-.. include:: roles/roles_included.rst
+.. include:: ../included_roles.rst
 
 Documented roles
 ----------------

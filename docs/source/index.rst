@@ -15,7 +15,12 @@ Preamble
 Included content
 ################
 
-.. include:: included_content.rst
+.. toctree::
+   :maxdepth: 1
+
+   included_plugins
+   included_roles
+   included_playbooks
 
 Documentation
 #############
