@@ -183,3 +183,8 @@ from pathlib import Path
 links_path = Path(__file__).parent / "links.rst"
 if links_path.exists():
     rst_epilog = links_path.read_text(encoding="utf-8")
+
+# Warnings - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+suppress_warnings = [
+    "toc.not_included",
+]

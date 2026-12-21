@@ -25,11 +25,13 @@ commands within target jails.
 
 .. hint::
 
-   View the documentation from the command line:
+   * View the documentation from the command line:
 
-   .. code:: console
+     .. code:: console
 
-      (env) > ansible-doc -t connection vbotka.freebsd.jailexec
+        (env) > ansible-doc -t connection vbotka.freebsd.jailexec
+
+   * :ref:`Find out how to install plugins <ag_setup_plugins>`.
 
 Execution Architecture
 ~~~~~~~~~~~~~~~~~~~~~~
@@ -315,10 +317,6 @@ Depending on host management policies, configure sudo permissions in
   .. code-block:: text
 
      admin ALL=(ALL) NOPASSWD: /usr/sbin/jexec
-
-.. hint::
-
-   :ref:`Find out how to install plugins <ag_setup_plugins>`.
 
 .. seealso::
 
