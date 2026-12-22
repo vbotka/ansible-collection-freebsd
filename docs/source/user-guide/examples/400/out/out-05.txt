@@ -6,42 +6,18 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Facts: Run zpool_facts] *****************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Facts: Run zfs_facts] *******************************
-ok: [iocage_05] => (item=iocage)
 ok: [iocage_06] => (item=zroot)
+ok: [iocage_05] => (item=iocage)
 
-TASK [vbotka.freebsd.zfs : Facts: Get dictionary of datasets] ******************
+TASK [vbotka.freebsd.zfs : Facts: Get dictionary of datasets.] *****************
 ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.zfs : Facts: Debug list of datasets fzfs_debug=true] ******
-ok: [iocage_05] => 
-    fzfs_datasets | to_nice_yaml: |-
-        iocage:
-            iocage: /iocage
-            iocage/export: /export
-            iocage/iocage: /iocage/iocage
-            iocage/iocage/download: /iocage/iocage/download
-            iocage/iocage/download/14.5-RELEASE: /iocage/iocage/download/14.5-RELEASE
-            iocage/iocage/images: /iocage/iocage/images
-            iocage/iocage/jails: /iocage/iocage/jails
-            iocage/iocage/log: /iocage/iocage/log
-            iocage/iocage/releases: /iocage/iocage/releases
-            iocage/iocage/releases/14.5-RELEASE: /iocage/iocage/releases/14.5-RELEASE
-            iocage/iocage/releases/14.5-RELEASE/root: /iocage/iocage/releases/14.5-RELEASE/root
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-apache: null
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-client: null
-            iocage/iocage/templates: /iocage/iocage/templates
-            iocage/iocage/templates/ansible-apache: /iocage/iocage/templates/ansible-apache
-            iocage/iocage/templates/ansible-apache/root: /iocage/iocage/templates/ansible-apache/root
-            iocage/iocage/templates/ansible-client: /iocage/iocage/templates/ansible-client
-            iocage/iocage/templates/ansible-client/root: /iocage/iocage/templates/ansible-client/root
-            iocage/obj: /usr/obj
-            iocage/ports: /usr/ports
-            iocage/src: /usr/src
 ok: [iocage_06] => 
     fzfs_datasets | to_nice_yaml: |-
         zroot:
@@ -53,8 +29,6 @@ ok: [iocage_06] =>
             zroot/iocage/download/15.1-RELEASE: /zroot/iocage/download/15.1-RELEASE
             zroot/iocage/images: /zroot/iocage/images
             zroot/iocage/jails: /zroot/iocage/jails
-            zroot/iocage/jails/log-server-01: /zroot/iocage/jails/log-server-01
-            zroot/iocage/jails/log-server-01/root: /zroot/iocage/jails/log-server-01/root
             zroot/iocage/jails/pkg-repo: /zroot/iocage/jails/pkg-repo
             zroot/iocage/jails/pkg-repo/root: /zroot/iocage/jails/pkg-repo/root
             zroot/iocage/jails/repos: /zroot/iocage/jails/repos
@@ -82,8 +56,6 @@ ok: [iocage_06] =>
             zroot/iocage/templates/ansible-client/root: /zroot/iocage/templates/ansible-client/root
             zroot/iocage/templates/ansible-init: /zroot/iocage/templates/ansible-init
             zroot/iocage/templates/ansible-init/root: /zroot/iocage/templates/ansible-init/root
-            zroot/iocage/templates/ansible-init/root@log-server-01: null
-            zroot/iocage/templates/ansible-init@log-server-01: null
             zroot/iocage/templates/ansible-nginx: /zroot/iocage/templates/ansible-nginx
             zroot/iocage/templates/ansible-nginx/root: /zroot/iocage/templates/ansible-nginx/root
             zroot/iocage/templates/ansible-pkg-repo: /zroot/iocage/templates/ansible-pkg-repo
@@ -105,6 +77,54 @@ ok: [iocage_06] =>
             zroot/poudriere: /usr/local/poudriere
             zroot/repo: /usr/local/repo
             zroot/src: /usr/src
+ok: [iocage_05] => 
+    fzfs_datasets | to_nice_yaml: |-
+        iocage:
+            iocage: /iocage
+            iocage/export: /export
+            iocage/iocage: /iocage/iocage
+            iocage/iocage/download: /iocage/iocage/download
+            iocage/iocage/download/14.5-RELEASE: /iocage/iocage/download/14.5-RELEASE
+            iocage/iocage/images: /iocage/iocage/images
+            iocage/iocage/jails: /iocage/iocage/jails
+            iocage/iocage/jails/pkg-repo: /iocage/iocage/jails/pkg-repo
+            iocage/iocage/jails/pkg-repo/root: /iocage/iocage/jails/pkg-repo/root
+            iocage/iocage/jails/repos: /iocage/iocage/jails/repos
+            iocage/iocage/jails/repos-devel: /iocage/iocage/jails/repos-devel
+            iocage/iocage/jails/repos-devel/root: /iocage/iocage/jails/repos-devel/root
+            iocage/iocage/jails/repos/root: /iocage/iocage/jails/repos/root
+            iocage/iocage/log: /iocage/iocage/log
+            iocage/iocage/releases: /iocage/iocage/releases
+            iocage/iocage/releases/14.5-RELEASE: /iocage/iocage/releases/14.5-RELEASE
+            iocage/iocage/releases/14.5-RELEASE/root: /iocage/iocage/releases/14.5-RELEASE/root
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-apache: null
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-client: null
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-init: null
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-nginx: null
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-pkg-repo: null
+            iocage/iocage/releases/14.5-RELEASE/root@ansible-repos: null
+            iocage/iocage/templates: /iocage/iocage/templates
+            iocage/iocage/templates/ansible-apache: /iocage/iocage/templates/ansible-apache
+            iocage/iocage/templates/ansible-apache/root: /iocage/iocage/templates/ansible-apache/root
+            iocage/iocage/templates/ansible-client: /iocage/iocage/templates/ansible-client
+            iocage/iocage/templates/ansible-client/root: /iocage/iocage/templates/ansible-client/root
+            iocage/iocage/templates/ansible-init: /iocage/iocage/templates/ansible-init
+            iocage/iocage/templates/ansible-init/root: /iocage/iocage/templates/ansible-init/root
+            iocage/iocage/templates/ansible-nginx: /iocage/iocage/templates/ansible-nginx
+            iocage/iocage/templates/ansible-nginx/root: /iocage/iocage/templates/ansible-nginx/root
+            iocage/iocage/templates/ansible-pkg-repo: /iocage/iocage/templates/ansible-pkg-repo
+            iocage/iocage/templates/ansible-pkg-repo/root: /iocage/iocage/templates/ansible-pkg-repo/root
+            iocage/iocage/templates/ansible-pkg-repo/root@pkg-repo: null
+            iocage/iocage/templates/ansible-pkg-repo@pkg-repo: null
+            iocage/iocage/templates/ansible-repos: /iocage/iocage/templates/ansible-repos
+            iocage/iocage/templates/ansible-repos/root: /iocage/iocage/templates/ansible-repos/root
+            iocage/iocage/templates/ansible-repos/root@repos: null
+            iocage/iocage/templates/ansible-repos/root@repos-devel: null
+            iocage/iocage/templates/ansible-repos@repos: null
+            iocage/iocage/templates/ansible-repos@repos-devel: null
+            iocage/obj: /usr/obj
+            iocage/ports: /usr/ports
+            iocage/src: /usr/src
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=5    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   

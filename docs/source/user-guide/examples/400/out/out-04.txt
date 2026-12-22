@@ -15,13 +15,13 @@ ok: [iocage_05] =>
         fzfs_pools_required: ['iocage']
         fzfs_pools_missing: []
         fzfs_pools_present: ['iocage']
-        name: iocage size: 310G free: 290G
+        name: iocage size: 310G free: 286G
 ok: [iocage_06] => 
     msg: |-
         fzfs_pools_required: ['zroot']
         fzfs_pools_missing: []
         fzfs_pools_present: ['zroot']
-        name: zroot size: 368G free: 354G
+        name: zroot size: 368G free: 355G
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=3    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   

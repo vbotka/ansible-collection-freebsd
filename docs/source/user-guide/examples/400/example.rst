@@ -9,6 +9,8 @@
 
 .. index::
    single: ZFS; Example 400
+   single: role vbotka.freebsd.postinstall; Example 400
+   single: vbotka.freebsd.postinstall; Example 400
    single: role vbotka.freebsd.zfs; Example 400
    single: vbotka.freebsd.zfs; Example 400
    single: community.general.zfs; Example 400
@@ -37,10 +39,10 @@ Tree
   ├── ansible.cfg
   ├── host_vars
   │   ├── iocage_05
-  │   │   ├── sysctl.conf
+  │   │   ├── sysctl.yml
   │   │   └── zfs.yml
   │   └── iocage_06
-  │       ├── sysctl.conf
+  │       ├── sysctl.yml
   │       └── zfs.yml
   ├── iocage.ini
   ├── pb-sysctl.yml
@@ -70,7 +72,7 @@ Notes
 ^^^^^
 
 * The role `vbotka.freebsd.postinstall`_ is used to configure
-  ``/boot/loader.conf``.
+  ``/etc/sysctl.conf``.
 
 .. note::
 
@@ -83,67 +85,6 @@ Notes
    * `The Z File System (ZFS)`_
    * `FreeBSD Wiki ZFS`_
    * `FreeBSD Wiki Category ZFS`_
-
-.. _example_400_known_issues:
-
-Known issues
-^^^^^^^^^^^^
-
-* `zpool state=present is not idempotent #10771`_
-
-The module `community.general.zpool`_ cannot create a correct diff. For example:
-
-.. code-block:: yaml+jinja
-   :force:
-
-   (Pdb) p vdev_layout_diff
-   {'before': {'vdevs': [{'type': 'stripe', 'disks': ['/dev/ada2']}, {'type': 'stripe', 'disks': ['/dev/ada3']}]},
-    'after': {'vdevs': [{'type': 'stripe', 'disks': ['/dev/ada2', '/dev/ada3']}]}}
-
-This makes the module non-idempotent. It crashes when run repeatedly. For
-example:
-
-.. code-block:: yaml+jinja
-   :force:
-
-   failed: [srv.example.org] (item=iocage) =>
-       ansible_loop_var: item
-       changed: false
-       cmd: /sbin/zpool add iocage /dev/ada2 /dev/ada3
-       item:
-           key: iocage
-           value:
-               vdevs:
-               -   disks:
-                   - /dev/ada2
-                   - /dev/ada3
-       msg: |-
-           invalid vdev specification
-           use '-f' to override the following errors:
-           /dev/ada2 is part of active pool 'iocage'
-           /dev/ada3 is part of active pool 'iocage'
-       rc: 1
-       ...
-
-Setting ``force: true`` doesn't help. At the moment, the only workaround is to
-skip the module if the pool already exists. You will see a warning. For example:
-
-.. code-block:: yaml+jinja
-   :force:
-
-   TASK [vbotka.freebsd_zfs : Pools: WARNING | community.general.zpool skipped.] ****
-   ok: [srv.example.org] =>
-       msg: |-
-           # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-           # WARNING:
-           #
-           # The module community.general.zpool is not idempotent. It crashes
-           # when running repeatedly. Because of the poor quality, the module
-           # community.general.zpool will be skipped for pools:
-           # ['iocage']
-           #
-           # Configure the skipped pools manually, if necessary.
-           # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 ansible.cfg
 ^^^^^^^^^^^

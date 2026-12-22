@@ -19,6 +19,8 @@ Major Changes
 
 Minor Changes
 --------------
+* Docs. UG update examples 400,
+
 
 Bugfixes
 --------

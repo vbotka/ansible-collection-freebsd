@@ -2,13 +2,13 @@
 PLAY [Configure ZFS.] **********************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Debug fzfs_debug=true] ******************************
 ok: [iocage_05] => 
     msg: |-
-        fzfs_role_version: 2.9.1
+        fzfs_role_version: 2.10.1
         ansible_role_name: vbotka.freebsd.zfs
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
@@ -56,15 +56,15 @@ ok: [iocage_05] =>
           []
 ok: [iocage_06] => 
     msg: |-
-        fzfs_role_version: 2.9.1
+        fzfs_role_version: 2.10.1
         ansible_role_name: vbotka.freebsd.zfs
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.13
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         fzfs_enable: True
         fzfs_debug2: False

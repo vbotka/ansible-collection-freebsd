@@ -6,18 +6,18 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [vbotka.freebsd.postinstall : Sysctl: Configure /etc/sysctl.conf] *********
-ok: [iocage_06] => (item={'name': 'vfs.zfs.prefetch.disable', 'value': '1'})
 ok: [iocage_05] => (item={'name': 'vfs.zfs.prefetch.disable', 'value': '1'})
+ok: [iocage_06] => (item={'name': 'vfs.zfs.prefetch.disable', 'value': '1'})
 
 TASK [vbotka.freebsd.postinstall : Sysctl: Get sysctls settable via loader.] ***
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.postinstall : Sysctl: Warn when fp_sysctl_conf keeps boot-time tuneables settable via loader.] ***
-ok: [iocage_05] => 
+ok: [iocage_06] => 
     msg: |-
         [WARNING] Loader boot-time tuneables in fp_sysctl_conf: [vfs.zfs.prefetch.disable]
-ok: [iocage_06] => 
+ok: [iocage_05] => 
     msg: |-
         [WARNING] Loader boot-time tuneables in fp_sysctl_conf: [vfs.zfs.prefetch.disable]
 
