@@ -304,10 +304,6 @@ Configure ZFS
    :language: yaml+jinja
    :force:
 
-.. seealso::
-
-   Module community.general.zpool :ref:`example_400_known_issues`
-
 Activate iocage
 """""""""""""""
 

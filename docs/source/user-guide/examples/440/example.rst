@@ -82,7 +82,7 @@ Synopsis
     * `blacklistd`_, `fail2ban`_, and `sshguard`_
     * `NAT`_
     * Log all blocked packets
-    * Allow SSH, HTTP, and HTTPS from the external network
+    * Allow SSH, HTTP, HTTPS, and 8404 (HAProxy) from the external network
     * Pass traffic from ``localnet`` and jails' `VNET`_ to any destination
     * `Redirect SSH ports`_ to jails
 

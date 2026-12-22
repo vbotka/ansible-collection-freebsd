@@ -1,22 +1,22 @@
-Status: Enabled for 0 days 02:23:16           Debug: Urgent
+Status: Enabled for 0 days 07:09:51           Debug: Urgent
 
 Interface Stats for wlan0             IPv4             IPv6
-  Bytes In                        43081503                0
-  Bytes Out                        1899161                0
+  Bytes In                       179375074                0
+  Bytes Out                        6562151                0
   Packets In
-    Passed                           36812                0
-    Blocked                           9809                0
+    Passed                          153627                0
+    Blocked                            285                0
   Packets Out
-    Passed                           23481                0
-    Blocked                             34                0
+    Passed                           93173                0
+    Blocked                              0                0
 
 State Table                          Total             Rate
-  current entries                       27               
-  searches                           72081            8.4/s
-  inserts                             1056            0.1/s
-  removals                            1029            0.1/s
+  current entries                       22               
+  searches                          249914            9.7/s
+  inserts                             2935            0.1/s
+  removals                            2913            0.1/s
 Counters
-  match                              10911            1.3/s
+  match                               3220            0.1/s
   bad-offset                             0            0.0/s
   fragment                               0            0.0/s
   short                                  0            0.0/s
@@ -25,7 +25,7 @@ Counters
   bad-timestamp                          0            0.0/s
   congestion                             0            0.0/s
   ip-option                              0            0.0/s
-  proto-cksum                           31            0.0/s
+  proto-cksum                            0            0.0/s
   state-mismatch                         0            0.0/s
   state-insert                           0            0.0/s
   state-limit                            0            0.0/s

@@ -22,11 +22,11 @@ pf_log_enable: true
 pf_int_if: bridge0
 pf_ext_if: wlan0
 pf_jailnet: 172.16.95.0/24
-pf_localnet: 172.16.0.0/22
+pf_localnet: 192.168.0.0/24
 pf_log_all_blocked: log
 pf_pass_icmp_types: [echoreq, unreach]
 pf_pass_icmp6_types: [echoreq, unreach]
-pf_tcp_services: [http, https, ssh]
+pf_tcp_services: [http, https, ssh, 8404]
 
 # macros
 pf_macros:

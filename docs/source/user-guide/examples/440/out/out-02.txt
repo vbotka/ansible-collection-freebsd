@@ -16,7 +16,7 @@ ok: [iocage_05]
 TASK [vbotka.freebsd.dhcp : Rcconf: Configure dhcpd.] **************************
 ok: [iocage_05] => (item={'name': 'dhcpd_ifaces', 'value': 'bridge0'})
 
-TASK [vbotka.freebsd.dhcp : Rcconf: Enable and start dhcpd] ********************
+TASK [vbotka.freebsd.dhcp : Rcconf: Enable and start dhcpd.] *******************
 ok: [iocage_05]
 
 PLAY RECAP *********************************************************************
