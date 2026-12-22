@@ -13,7 +13,7 @@
         state: "{{ item.state | d(omit) }}"
       loop: "{{ bsd_dhcpd_rcconf }}"
 
-    - name: "Rcconf: Enable and start dhcpd"
+    - name: "Rcconf: Enable and start dhcpd."
       when: bsd_dhcpd_enable | bool
       notify: start dhcpd
       community.general.sysrc:
@@ -21,7 +21,7 @@
         name: dhcpd_enable
         value: "YES"
 
-    - name: "Rcconf: Disable and stop dhcpd"
+    - name: "Rcconf: Disable and stop dhcpd."
       when: not bsd_dhcpd_enable | bool
       notify: disable and stop dhcpd
       community.general.sysrc:

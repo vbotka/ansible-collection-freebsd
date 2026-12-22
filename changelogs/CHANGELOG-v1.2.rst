@@ -16,6 +16,7 @@ Major Changes
 -------------
 * Role pf upgraded to 2.10.0
 * Role zfs upgraded to 2.10.1
+* Role dhcp upgraded to 2.10.0
 
 Minor Changes
 --------------
