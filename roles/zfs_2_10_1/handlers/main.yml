@@ -9,6 +9,7 @@
 
 - name: Start zfs
   listen: start zfs
+  register: fzfs_started
   vbotka.freebsd.service:
     script: zfs
     command: start
@@ -27,7 +28,9 @@
 
 - name: Restart zfs
   listen: restart zfs
-  when: fzfs_enable | bool
+  when:
+    - fzfs_enable | bool
+    - not (fzfs_started.changed | d(false))
   vbotka.freebsd.service:
     script: zfs
     command: restart
