@@ -1,0 +1,92 @@
+---
+# (c) 2026 Vladimir Botka <vbotka@gmail.com>
+# SPDX-License-Identifier: BSD-2-Clause
+
+- name: "Conf: Configure and validate Nginx."
+  block:
+
+    # Deploy all config/snippet files first without `validate:` because:
+    # 1. `sh -c "/usr/local/sbin/nginx -t" _ %s` discards `%s` and only tests
+    #    the old on-disk config, not the staged temporary file.
+    # 2. Snippets cannot be tested directly with `nginx -t -c %s` because
+    #    they lack the root `events {}` and `http {}` context blocks.
+    # Force `backup: true` so rollback always has backups available even if
+    # `nginx_backup_conf` is false; the `always` section cleans them up if not wanted.
+    - name: "Conf: Configure Nginx."
+      register: nginx_conf_result
+      notify: reload nginx
+      ansible.builtin.template:
+        src: "{{ item.template | d(nginx_conf_template_default) }}"
+        dest: "{{ item.path }}"
+        owner: "{{ nginx_conf_owner }}"
+        group: "{{ nginx_conf_group }}"
+        mode: "{{ nginx_conf_mode }}"
+        backup: true
+      loop: "{{ nginx_conf }}"
+      loop_control:
+        label: "{{ item.path }}"
+
+    # Validate the complete on-disk Nginx configuration only if at least one
+    # file changed. A non-zero exit code triggers the `rescue` block.
+    - name: "Conf: Validate Nginx configuration."  # noqa: no-handler
+      when: nginx_conf_result.changed | d(false)
+      changed_when: false
+      ansible.builtin.command: /usr/local/sbin/nginx -t
+
+  rescue:
+
+    # Restore every modified file that existed previously from its backup.
+    # Using `copy` preserves the backup file so `always` can keep or delete
+    # it according to `nginx_backup_conf`.
+    - name: "Conf: Restore Nginx config files from backup."
+      when:
+        - item.changed | d(false)
+        - item.backup_file is defined
+      ansible.builtin.copy:
+        src: "{{ item.backup_file }}"
+        dest: "{{ item.dest | d(item.item.path) }}"
+        owner: "{{ nginx_conf_owner }}"
+        group: "{{ nginx_conf_group }}"
+        mode: "{{ nginx_conf_mode }}"
+        remote_src: true
+      loop: "{{ nginx_conf_result.results | d([]) }}"
+      loop_control:
+        label: "{{ item.item.path }}"
+
+    # If a file was newly created by this run, it has no `backup_file`.
+    # Remove it so the broken snippet/config is not left behind.
+    - name: "Conf: Remove newly created Nginx config files."
+      when:
+        - item.changed | d(false)
+        - item.backup_file is not defined
+      ansible.builtin.file:
+        path: "{{ item.dest | d(item.item.path) }}"
+        state: absent
+      loop: "{{ nginx_conf_result.results | d([]) }}"
+      loop_control:
+        label: "{{ item.item.path }}"
+
+    # Explicitly fail the block; otherwise Ansible treats `rescue` as
+    # recovered and continues the play (which would also run `reload nginx`).
+    - name: "Conf: Fail after rolling back invalid Nginx configuration."
+      ansible.builtin.fail:
+        msg: "Nginx configuration validation failed; rolled back changes."
+
+  always:
+
+    # Remove temporary backup files created for rollback if `nginx_backup_conf`
+    # is false (runs on both success and failure). This also prevents stray
+    # backup files from matching broad `include` globs in nginx.conf.
+    - name: "Conf: Remove temporary Nginx backup files."
+      when:
+        - not (nginx_backup_conf | d(false) | bool)
+        - item.backup_file is defined
+      ansible.builtin.file:
+        path: "{{ item.backup_file }}"
+        state: absent
+      loop: "{{ nginx_conf_result.results | d([]) }}"
+      loop_control:
+        label: "{{ item.item.path }}"
+
+# EOF
+...
