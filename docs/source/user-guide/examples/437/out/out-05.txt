@@ -2,60 +2,60 @@
 PLAY [Configure Nginx servers.] ************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [734485ce]
-ok: [9afb50a4]
-ok: [396cbc02]
-ok: [559f1ae2]
-ok: [c3ead645]
-ok: [70263760]
+ok: [865c32b5]
+ok: [6c605595]
+ok: [f41925d7]
+ok: [b9cb5105]
+ok: [25581bc1]
+ok: [cd84db8b]
 
 TASK [vbotka.freebsd.nginx : Conf: Configure Nginx.] ***************************
-changed: [c3ead645] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [9afb50a4] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [396cbc02] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [734485ce] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [559f1ae2] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [70263760] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [f41925d7] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [b9cb5105] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [865c32b5] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [25581bc1] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [cd84db8b] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [6c605595] => (item=/usr/local/etc/nginx/nginx.conf)
+
+TASK [vbotka.freebsd.nginx : Conf: Validate Nginx configuration.] **************
+ok: [f41925d7]
+ok: [b9cb5105]
+ok: [cd84db8b]
+ok: [25581bc1]
+ok: [6c605595]
+ok: [865c32b5]
 
 TASK [vbotka.freebsd.nginx : Service: Enable and Start Nginx.] *****************
-changed: [70263760]
-changed: [734485ce]
-changed: [c3ead645]
-changed: [9afb50a4]
-changed: [396cbc02]
-changed: [559f1ae2]
+changed: [f41925d7]
+changed: [6c605595]
+changed: [25581bc1]
+changed: [865c32b5]
+changed: [cd84db8b]
+changed: [b9cb5105]
 
 RUNNING HANDLER [vbotka.freebsd.nginx : Enable and start nginx] ****************
-changed: [c3ead645]
-changed: [396cbc02]
-changed: [734485ce]
-changed: [70263760]
-changed: [9afb50a4]
-changed: [559f1ae2]
-
-RUNNING HANDLER [vbotka.freebsd.nginx : Reload nginx] **************************
-ok: [c3ead645]
-ok: [734485ce]
-ok: [396cbc02]
-ok: [70263760]
-ok: [9afb50a4]
-ok: [559f1ae2]
+changed: [b9cb5105]
+changed: [f41925d7]
+changed: [6c605595]
+changed: [865c32b5]
+changed: [25581bc1]
+changed: [cd84db8b]
 
 PLAY [Create index.html] *******************************************************
 
 TASK [template] ****************************************************************
-changed: [734485ce]
-changed: [396cbc02]
-changed: [9afb50a4]
-changed: [c3ead645]
-changed: [70263760]
-changed: [559f1ae2]
+changed: [f41925d7]
+changed: [865c32b5]
+changed: [b9cb5105]
+changed: [6c605595]
+changed: [25581bc1]
+changed: [cd84db8b]
 
 PLAY RECAP *********************************************************************
-396cbc02                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-559f1ae2                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-70263760                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-734485ce                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-9afb50a4                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
-c3ead645                   : ok=6    changed=4    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+25581bc1                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+6c605595                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+865c32b5                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+b9cb5105                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+cd84db8b                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+f41925d7                   : ok=6    changed=4    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
 

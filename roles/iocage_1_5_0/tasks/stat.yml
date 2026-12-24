@@ -1,5 +1,4 @@
 ---
-
 - name: Get iocage lists and set dictionary iocage_list
   vars:
     dataset_types: [jails, bases, basejails, templates]

@@ -1,23 +1,13 @@
 @all:
   |--@ungrouped:
-  |--@state_up:
-  |  |--repos
-  |  |--pkg_repo
+  |--@nginx:
   |  |--www_513
-  |  |--repos_devel
   |  |--www_511
   |  |--www_512
   |  |--www_611
   |  |--www_612
   |  |--www_613
-  |--@vmm_iocage_06:
-  |  |--repos
-  |  |--pkg_repo
-  |  |--repos_devel
-  |  |--www_611
-  |  |--www_612
-  |  |--www_613
-  |--@nginx:
+  |--@state_up:
   |  |--www_513
   |  |--www_511
   |  |--www_512
@@ -28,3 +18,7 @@
   |  |--www_513
   |  |--www_511
   |  |--www_512
+  |--@vmm_iocage_06:
+  |  |--www_611
+  |  |--www_612
+  |  |--www_613

@@ -4,6 +4,7 @@
   |  |--repos
   |  |--pkg_repo
   |  |--repos_devel
+  |  |--ansible_nginx
   |--@vmm_iocage_06:
   |  |--repos
   |  |--pkg_repo

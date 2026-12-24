@@ -1,6 +1,5 @@
 ---
-
-- name: Activate iocage
+- name: Activate iocage.
   block:
 
     - name: "Activate: Activate iocage pool {{ freebsd_iocage_pool }}"

@@ -1,5 +1,4 @@
 ---
-
 - name: "Rcconf: Configure iocage in /etc/rc.conf"
   ansible.builtin.lineinfile:
     dest: /etc/rc.conf
@@ -26,7 +25,7 @@
       ansible.builtin.debug:
         var: freebsd_iocage_rcvar
 
-- name: Fail if service is disabled and service start, restart, or stop is active
+- name: Fail if service is disabled and service start, restart, or stop is active.
   when: actions_active | length > 0
   vars:
     actions:
@@ -40,7 +39,7 @@
     fail_msg: "[ERR] Service start, restart, or stop is active and service is disabled."
     success_msg: "[OK]  Service start, restart, or stop is active and service is enabled."
 
-- name: Enable iocage
+- name: Enable iocage.
   when:
     - freebsd_iocage_enable | bool
     - freebsd_iocage_rcvar.iocage_enable | upper != 'YES'
@@ -56,7 +55,7 @@
       ansible.builtin.debug:
         var: result
 
-- name: Start, Restart, or Stop iocage
+- name: Start, Restart, or Stop iocage.
   when:
     - freebsd_iocage_enable | bool or freebsd_iocage_rcvar.iocage_enable | upper == 'YES'
     - actions_active | length > 0
@@ -78,7 +77,7 @@
       ansible.builtin.debug:
         var: result
 
-- name: Disable iocage
+- name: Disable iocage.
   when:
     - not freebsd_iocage_enable | bool
     - freebsd_iocage_rcvar.iocage_enable | upper != 'NO'

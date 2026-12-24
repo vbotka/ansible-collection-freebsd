@@ -1,6 +1,5 @@
 ---
-
-- name: Install iocage packages
+- name: Install iocage packages.
   when: freebsd_install_method == 'packages'
   block:
 
@@ -29,7 +28,7 @@
     - name: "Pkg: Rescue: End host."
       ansible.builtin.meta: end_host
 
-- name: Install iocage ports
+- name: Install iocage ports.
   when: freebsd_install_method == 'ports'
   block:
 

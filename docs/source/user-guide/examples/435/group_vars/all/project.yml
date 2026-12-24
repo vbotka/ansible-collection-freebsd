@@ -1,21 +1,21 @@
 project:
-  www-51:
-    notes: alias=www_51
+  www-511:
+    notes: alias=www_511
     vmm: iocage_05
     template: ansible-nginx
     class: [nginx]
-  www-52:
-    notes: alias=www_52
+  www-512:
+    notes: alias=www_512
     vmm: iocage_05
     template: ansible-nginx
     class: [nginx]
-  www-61:
-    notes: alias=www_61
+  www-611:
+    notes: alias=www_611
     vmm: iocage_06
     template: ansible-nginx
     class: [nginx]
-  www-62:
-    notes: alias=www_62
+  www-612:
+    notes: alias=www_612
     vmm: iocage_06
     template: ansible-nginx
     class: [nginx]

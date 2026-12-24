@@ -1,5 +1,4 @@
 ---
-
 - name: "Facts: create directory /etc/ansible/facts.d"
   ansible.builtin.file:
     state: directory

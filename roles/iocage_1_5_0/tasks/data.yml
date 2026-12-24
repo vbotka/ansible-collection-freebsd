@@ -1,5 +1,4 @@
 ---
-
 - name: "Data: Debug freebsd_iocage_debug={{ freebsd_iocage_debug }}"
   tags: freebsd_iocage_data_debug
   ansible.builtin.debug:

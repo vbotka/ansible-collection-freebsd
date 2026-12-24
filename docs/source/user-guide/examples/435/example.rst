@@ -262,21 +262,21 @@ Results
 
   .. literalinclude:: out/out-09.txt
      :language: console
-     :caption: [iocage_05]# iocage exec www-51 service nginx configtest 2>&1
+     :caption: [iocage_05]# iocage exec www-511 service nginx configtest 2>&1
 
   .. literalinclude:: out/out-10.txt
      :language: console
-     :caption: [iocage_06]# iocage exec www-61 service nginx configtest 2>&1
+     :caption: [iocage_06]# iocage exec www-611 service nginx configtest 2>&1
 
 * Test that the server is running:
 
   .. literalinclude:: out/out-11.txt
      :language: console
-     :caption: [iocage_05]# iocage exec www-51 service nginx status 2>&1
+     :caption: [iocage_05]# iocage exec www-511 service nginx status 2>&1
 
   .. literalinclude:: out/out-12.txt
      :language: console
-     :caption: [iocage_06]# iocage exec www-61 service nginx status 2>&1
+     :caption: [iocage_06]# iocage exec www-611 service nginx status 2>&1
 
 * Test that the server is working (see the IP in the list of jails):
 

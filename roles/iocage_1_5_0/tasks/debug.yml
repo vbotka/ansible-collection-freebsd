@@ -1,5 +1,4 @@
 ---
-
 - name: "Debug iocage freebsd_iocage_debug={{ freebsd_iocage_debug }}"
   vars:
     msg: |-

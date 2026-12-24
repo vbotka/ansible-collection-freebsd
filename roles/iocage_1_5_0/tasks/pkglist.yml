@@ -1,5 +1,4 @@
 ---
-
 - name: Create pkglist file.
   when: freebsd_iocage_pkglist_pkgs | length > 0
   delegate_to: localhost

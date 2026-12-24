@@ -1,26 +1,18 @@
 @all:
   |--@ungrouped:
   |--@nginx:
-  |  |--www_51
-  |  |--www_52
-  |  |--www_61
-  |  |--www_62
+  |  |--www_511
+  |  |--www_512
+  |  |--www_611
+  |  |--www_612
   |--@state_up:
-  |  |--www_51
-  |  |--www_52
-  |  |--repos
-  |  |--repos_devel
-  |  |--pkg_repo
-  |  |--log_server_01
-  |  |--www_61
-  |  |--www_62
+  |  |--www_511
+  |  |--www_512
+  |  |--www_611
+  |  |--www_612
   |--@vmm_iocage_05:
-  |  |--www_51
-  |  |--www_52
+  |  |--www_511
+  |  |--www_512
   |--@vmm_iocage_06:
-  |  |--repos
-  |  |--repos_devel
-  |  |--pkg_repo
-  |  |--log_server_01
-  |  |--www_61
-  |  |--www_62
+  |  |--www_611
+  |  |--www_612

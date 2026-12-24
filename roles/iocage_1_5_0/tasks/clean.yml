@@ -1,5 +1,4 @@
 ---
-
 - name: "Clean: Debug freebsd_iocage_debug={{ freebsd_iocage_debug }}"
   when: freebsd_iocage_debug | bool
   tags: freebsd_iocage_clean_debug

@@ -14,6 +14,8 @@
    single: HAProxy; Example 436
    single: role vbotka.freebsd.haproxy; Example 436
    single: vbotka.freebsd.haproxy; Example 436
+   single: role vbotka.freebsd.nginx; Example 436
+   single: vbotka.freebsd.nginx; Example 436
 
 Use case
 ^^^^^^^^

@@ -33,14 +33,14 @@ ssh admin@iocage_06 sudo iocage list -l | tee out/out-07.txt
 ansible-playbook -i hosts pb-nginx.yml | tee out/out-08.txt
 
 # Test configuration.
-ssh admin@iocage_05 sudo iocage exec www-51 service nginx configtest 2>&1 | tee out/out-09.txt
-ssh admin@iocage_06 sudo iocage exec www-61 service nginx configtest 2>&1 | tee out/out-10.txt
+ssh admin@iocage_05 sudo iocage exec www-511 service nginx configtest 2>&1 | tee out/out-09.txt
+ssh admin@iocage_06 sudo iocage exec www-611 service nginx configtest 2>&1 | tee out/out-10.txt
 
 # Test status.
-ssh admin@iocage_05 sudo iocage exec www-51 service nginx status 2>&1 | tee out/out-11.txt
-ssh admin@iocage_06 sudo iocage exec www-61 service nginx status 2>&1 | tee out/out-12.txt
+ssh admin@iocage_05 sudo iocage exec www-511 service nginx status 2>&1 | tee out/out-11.txt
+ssh admin@iocage_06 sudo iocage exec www-611 service nginx status 2>&1 | tee out/out-12.txt
 
-# Destroy the jails in batch.
+# Destroy jails in batch.
 if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
     cleanup_iocage_test_jails -i "5 6" -n "11 12" -p www
 fi

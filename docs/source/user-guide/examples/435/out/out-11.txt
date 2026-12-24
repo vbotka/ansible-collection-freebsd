@@ -1,1 +1,1 @@
-nginx is running as pid 13937.
+nginx is running as pid 42145.

@@ -1,6 +1,5 @@
 ---
-
-- name: Service start, restart, and stop are mutually exclusive
+- name: Service start, restart, and stop are mutually exclusive.
   when: freebsd_iocage_sanity_service | bool
   block:
 

@@ -18,6 +18,7 @@ Major Changes
 * Role zfs upgraded to 2.10.1
 * Role dhcp upgraded to 2.10.0
 * Role nginx upgraded to 1.1.0
+* Role iocage upgraded to 1.5.0
 
 Minor Changes
 --------------

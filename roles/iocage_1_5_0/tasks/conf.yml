@@ -1,5 +1,4 @@
 ---
-
 - name: "Conf: Configure /etc/sysctl.conf"
   ansible.posix.sysctl:
     name: "{{ item.key }}"

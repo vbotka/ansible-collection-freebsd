@@ -2,20 +2,20 @@
 PLAY [Create and start project jails from iocage templates.] *******************
 
 TASK [Setup: Get activated pool.] **********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_05] => (item=pkg-repo)
 ok: [iocage_06] => (item=pkg-repo)
+ok: [iocage_05] => (item=pkg-repo)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
 changed: [iocage_06] => (item=pkg-repo)
 changed: [iocage_05] => (item=pkg-repo)
 
 TASK [Properties: Set properties.] *********************************************
-ok: [iocage_05] => (item=pkg-repo)
 ok: [iocage_06] => (item=pkg-repo)
+ok: [iocage_05] => (item=pkg-repo)
 
 TASK [Start: Start jails.] *****************************************************
 ok: [iocage_05]
