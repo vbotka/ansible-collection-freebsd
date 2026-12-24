@@ -2,12 +2,12 @@
 PLAY [Configure ZFS.] **********************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.zfs : Facts: Run zpool_facts] *****************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.zfs : Facts: Debug list pools fzfs_debug=true] ************
 ok: [iocage_05] => 
@@ -21,7 +21,7 @@ ok: [iocage_06] =>
         fzfs_pools_required: ['zroot']
         fzfs_pools_missing: []
         fzfs_pools_present: ['zroot']
-        name: zroot size: 368G free: 355G
+        name: zroot size: 368G free: 353G
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=3    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   

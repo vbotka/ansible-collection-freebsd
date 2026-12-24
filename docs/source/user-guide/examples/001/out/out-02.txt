@@ -4,12 +4,13 @@ PLAY [iocage] ******************************************************************
 TASK [Gathering Facts] *********************************************************
 ok: [iocage_06]
 
-TASK [vbotka.freebsd.iocage : Pkg: Install iocage packages.] *******************
+TASK [vbotka.freebsd_iocage : Pkg: Install iocage packages.] *******************
 ok: [iocage_06]
 
-TASK [vbotka.freebsd.iocage : Pkg: Debug Install iocage packages freebsd_iocage_debug=true] ***
+TASK [vbotka.freebsd_iocage : Pkg: Debug Install iocage packages freebsd_iocage_debug=true] ***
 ok: [iocage_06] => 
     result:
+        ansible_parsed: true
         attempts: 1
         changed: false
         failed: false
@@ -20,11 +21,7 @@ ok: [iocage_06] =>
             Updating FreeBSD-ports repository catalogue...
             FreeBSD-ports repository is up to date.
             Updating FreeBSD-ports-kmods repository catalogue...
-            Fetching data: ...... done
-            Processing entries: .......... done
-            FreeBSD-ports-kmods repository update completed. 295 packages processed.
-            Updating FreeBSD-base repository catalogue...
-            FreeBSD-base repository is up to date.
+            FreeBSD-ports-kmods repository is up to date.
             Updating local repository catalogue...
             local repository is up to date.
             All repositories are up to date.
@@ -32,11 +29,7 @@ ok: [iocage_06] =>
         - Updating FreeBSD-ports repository catalogue...
         - FreeBSD-ports repository is up to date.
         - Updating FreeBSD-ports-kmods repository catalogue...
-        - 'Fetching data: ...... done'
-        - 'Processing entries: .......... done'
-        - FreeBSD-ports-kmods repository update completed. 295 packages processed.
-        - Updating FreeBSD-base repository catalogue...
-        - FreeBSD-base repository is up to date.
+        - FreeBSD-ports-kmods repository is up to date.
         - Updating local repository catalogue...
         - local repository is up to date.
         - All repositories are up to date.

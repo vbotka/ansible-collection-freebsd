@@ -14,6 +14,7 @@
    single: aarch64; Example 380
    single: arm64-aarch64-RPI; Example 380
    single: RTL8188EU; Example 380
+   single: /boot/loader.conf; Example 380
 
 Use case
 ^^^^^^^^

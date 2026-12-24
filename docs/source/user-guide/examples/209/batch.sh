@@ -10,13 +10,13 @@ if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
     cp files/pk_admins.txt.orig files/pk_admins.txt
 fi
 
-# Create pkglist file
+# Create pkglist file.
 ansible-playbook -i iocage.ini pb-pkglist.yml | tee out/out-01.txt
 
-# Create template ansible-apache
+# Create template ansible-apache.
 ansible-playbook -i iocage.ini vbotka.freebsd.pb_iocage_template.yml | tee out/out-02.txt
 
-# Templates
+# Templates.
 ssh admin@iocage_05 iocage list -lt | tee out/out-03.txt
 ssh admin@iocage_06 iocage list -lt | tee out/out-04.txt
 

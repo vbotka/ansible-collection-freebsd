@@ -12,6 +12,7 @@
    single: bridge; Example 360
    single: role vbotka.freebsd.network; Example 360
    single: vbotka.freebsd.network; Example 360
+   single: /boot/loader.conf; Example 360
 
 Use case
 ^^^^^^^^

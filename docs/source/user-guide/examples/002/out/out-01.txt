@@ -2,16 +2,17 @@
 PLAY [iocage] ******************************************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [iocage_05]
 ok: [iocage_06]
-
-TASK [vbotka.freebsd.iocage : Activate: Activate iocage pool iocage] ***********
 ok: [iocage_05]
-ok: [iocage_06]
 
-TASK [vbotka.freebsd.iocage : Activate: Debug result freebsd_iocage_debug=true] ***
+TASK [vbotka.freebsd_iocage : Activate: Activate iocage pool iocage] ***********
+ok: [iocage_06]
+ok: [iocage_05]
+
+TASK [vbotka.freebsd_iocage : Activate: Debug result freebsd_iocage_debug=true] ***
 ok: [iocage_05] => 
     result:
+        ansible_parsed: true
         changed: false
         cmd:
         - iocage
@@ -30,6 +31,7 @@ ok: [iocage_05] =>
         - skipped, since /iocage/iocage exists
 ok: [iocage_06] => 
     result:
+        ansible_parsed: true
         changed: false
         cmd:
         - iocage

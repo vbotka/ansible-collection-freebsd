@@ -35,6 +35,6 @@ pass inet6 proto icmp6 icmp6-type $icmp6_types
 pass in on $ext_if proto tcp from $localnet to { self, $jailnet } port $tcp_services flags S/SA keep state
 pass in on $int_if from $jailnet to any keep state
 pass out on $int_if keep state
-pass out on $ext_if from { self, $jailnet } keep state
+pass out on $ext_if proto { udp, tcp } from { self, $jailnet } to any keep state
 
 # EOF

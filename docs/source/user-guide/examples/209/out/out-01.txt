@@ -2,7 +2,7 @@
 PLAY [Create pkglist file.] ****************************************************
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [iocage_06] => 
+ok: [iocage_05] => 
     pkgs:
     - archivers/gtar
     - devel/git@default
@@ -15,7 +15,7 @@ ok: [iocage_06] =>
     - shells/bash
     - www/apache24
     - www/mod_php84
-ok: [iocage_05] => 
+ok: [iocage_06] => 
     pkgs:
     - archivers/gtar
     - devel/git@default

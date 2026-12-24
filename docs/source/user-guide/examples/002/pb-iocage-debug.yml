@@ -5,5 +5,5 @@
 
     - name: Debug iocage
       ansible.builtin.include_role:
-        name: vbotka.freebsd.iocage
+        name: vbotka.freebsd_iocage
         tasks_from: debug.yml

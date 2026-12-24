@@ -6,19 +6,19 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [Sysctl: Include vbotka.freebsd.postinstall sysctl.] **********************
-included: vbotka.freebsd.postinstall for iocage_05, iocage_06
+included: vbotka.freebsd.postinstall for iocage_06, iocage_05
 
 TASK [vbotka.freebsd.postinstall : Sysctl: Get sysctls settable via loader.] ***
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.zfs : Rcconf: Enable and Start zfs.] **********************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Pools: Get zpool status.] ***************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Pools: Sanity: No fzfs_pools disks already in other pools.] ***
 ok: [iocage_05]
@@ -33,8 +33,8 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.zfs : Pools: Manage ZFS pools.] ***************************
-ok: [iocage_05] => (item=iocage)
 ok: [iocage_06] => (item=zroot)
+ok: [iocage_05] => (item=iocage)
 
 TASK [vbotka.freebsd.zfs : Facts: Run zpool_facts] *****************************
 ok: [iocage_06]
@@ -47,12 +47,12 @@ ok: [iocage_06]
 TASK [vbotka.freebsd.zfs : Manage: Manage zfs.] ********************************
 ok: [iocage_06] => (item=zroot/export)
 ok: [iocage_05] => (item=iocage/export)
-ok: [iocage_06] => (item=zroot/ports)
-ok: [iocage_06] => (item=zroot/src)
 ok: [iocage_05] => (item=iocage/ports)
 ok: [iocage_05] => (item=iocage/src)
-ok: [iocage_06] => (item=zroot/obj)
+ok: [iocage_06] => (item=zroot/ports)
 ok: [iocage_05] => (item=iocage/obj)
+ok: [iocage_06] => (item=zroot/src)
+ok: [iocage_06] => (item=zroot/obj)
 ok: [iocage_06] => (item=zroot/poudriere)
 
 PLAY RECAP *********************************************************************

@@ -1,22 +1,22 @@
-Status: Enabled for 0 days 07:09:51           Debug: Urgent
+Status: Enabled for 0 days 06:55:42           Debug: Urgent
 
 Interface Stats for wlan0             IPv4             IPv6
-  Bytes In                       179375074                0
-  Bytes Out                        6562151                0
+  Bytes In                       136926224                0
+  Bytes Out                        4681114                0
   Packets In
-    Passed                          153627                0
-    Blocked                            285                0
+    Passed                          114880                0
+    Blocked                            669                0
   Packets Out
-    Passed                           93173                0
+    Passed                           69813                0
     Blocked                              0                0
 
 State Table                          Total             Rate
-  current entries                       22               
-  searches                          249914            9.7/s
-  inserts                             2935            0.1/s
-  removals                            2913            0.1/s
+  current entries                       25               
+  searches                          193093            7.7/s
+  inserts                             3087            0.1/s
+  removals                            3062            0.1/s
 Counters
-  match                               3220            0.1/s
+  match                               3756            0.2/s
   bad-offset                             0            0.0/s
   fragment                               0            0.0/s
   short                                  0            0.0/s

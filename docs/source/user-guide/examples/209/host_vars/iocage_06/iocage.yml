@@ -4,7 +4,7 @@ freebsd_iocage_mount: /zroot/iocage
 
 templates:
   ansible-apache:
-    release: '15.1-RELEASE'
+    release: '15.2-RELEASE'
     properties:
       bpf: 1
       dhcp: 1
