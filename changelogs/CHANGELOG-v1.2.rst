@@ -20,6 +20,7 @@ Major Changes
 * Role nginx upgraded to 1.1.0
 * Role pf upgraded to 2.10.0
 * Role zfs upgraded to 2.10.1
+* Role poudriere upgraded to 2.10.0
 
 Minor Changes
 --------------
