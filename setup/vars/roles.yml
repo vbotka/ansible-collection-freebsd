@@ -115,7 +115,7 @@ bsd_roles:
     name: network
     scm: git
     src: https://github.com/vbotka/ansible-freebsd-network
-    version: 2.9.1
+    version: 2.10.0
   - galaxy: vbotka.freebsd_packages
     name: packages
     scm: git

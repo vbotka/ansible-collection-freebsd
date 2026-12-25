@@ -22,6 +22,7 @@ Major Changes
 * Role zfs upgraded to 2.10.1
 * Role poudriere upgraded to 2.10.0
 * Role packages upgraded to 2.10.0
+* Role network upgraded to 2.10.0
 
 Minor Changes
 --------------

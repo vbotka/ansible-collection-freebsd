@@ -3,6 +3,7 @@
 
 - name: Restart netif and routing # noqa: command-instead-of-module no-changed-when
   listen: restart netif and routing
+  register: fn_netif_and_routing_restarted
   ansible.builtin.shell: >
     service netif restart &&
     sleep {{ fn_netif_sleep }} &&
@@ -10,18 +11,24 @@
 
 - name: Restart netif
   listen: restart netif
+  register: fn_netif_restarted
+  when: not (fn_netif_and_routing_restarted.changed | d(false))
   vbotka.freebsd.service:
     script: netif
     command: restart
 
 - name: Cloneup netif
   listen: cloneup netif
+  when:
+    - not (fn_netif_and_routing_restarted.changed | d(false))
+    - fn_netif_restarted is not defined or fn_netif_restarted is skipped
   vbotka.freebsd.service:
     script: netif
     command: cloneup
 
 - name: Restart routing
   listen: restart routing
+  when: not (fn_netif_and_routing_restarted.changed | d(false))
   vbotka.freebsd.service:
     script: routing
     command: restart
