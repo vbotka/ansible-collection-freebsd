@@ -40,7 +40,7 @@ bsd_roles:
     name: config_light
     scm: git
     src: https://github.com/vbotka/ansible-config-light
-    version: 2.9.0
+    version: 2.10.1
   - galaxy: vbotka.freebsd_bash
     name: bash
     scm: git
