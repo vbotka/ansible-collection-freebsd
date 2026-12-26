@@ -15,6 +15,7 @@ FreeBSD 15.2 upgrade.
 Major Changes
 -------------
 * Role apache upgraded to 2.10.1
+* Role certificate upgraded to 2.10.0
 * Role dhcp upgraded to 2.10.0
 * Role iocage upgraded to 1.5.0
 * Role iocage_template upgraded to 1.5.0
