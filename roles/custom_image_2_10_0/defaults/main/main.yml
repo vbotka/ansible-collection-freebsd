@@ -1,6 +1,6 @@
 ---
 # default vars for freebsd_custom_image
-cimage_role_version: 2.9.0
+cimage_role_version: 2.10.0
 
 # Display debug output.
 cimage_debug: false
