@@ -4,5 +4,5 @@
   name: jtyr.config_encoder_filters
 
 - src: https://github.com/vbotka/ansible-lib
-  version: 2.9.0
+  version: 2.10.0
   name: vbotka.ansible_lib

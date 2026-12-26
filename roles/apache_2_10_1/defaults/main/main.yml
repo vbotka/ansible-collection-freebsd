@@ -1,6 +1,6 @@
 ---
 # defaults for vbotka.apache
-apache_role_version: 2.9.0
+apache_role_version: 2.10.1
 
 apache_install: true
 apache_enable: true

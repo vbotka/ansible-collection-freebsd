@@ -14,15 +14,17 @@ FreeBSD 15.2 upgrade.
 
 Major Changes
 -------------
+* Role apache upgraded to 2.10.1
 * Role dhcp upgraded to 2.10.0
 * Role iocage upgraded to 1.5.0
 * Role iocage_template upgraded to 1.5.0
-* Role nginx upgraded to 1.1.0
-* Role pf upgraded to 2.10.0
-* Role zfs upgraded to 2.10.1
-* Role poudriere upgraded to 2.10.0
-* Role packages upgraded to 2.10.0
+* Role lib upgraded to 2.10.0
 * Role network upgraded to 2.10.0
+* Role nginx upgraded to 1.1.0
+* Role packages upgraded to 2.10.0
+* Role pf upgraded to 2.10.0
+* Role poudriere upgraded to 2.10.0
+* Role zfs upgraded to 2.10.1
 
 Minor Changes
 --------------
