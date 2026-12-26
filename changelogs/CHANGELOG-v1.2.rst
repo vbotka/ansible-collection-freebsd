@@ -27,6 +27,7 @@ Major Changes
 * Role packages upgraded to 2.10.0
 * Role pf upgraded to 2.10.0
 * Role poudriere upgraded to 2.10.0
+* Role rsnapshot upgraded to 2.10.0
 * Role zfs upgraded to 2.10.1
 
 Minor Changes
@@ -72,4 +73,4 @@ Porting Guide
 
   Run the role:
   shell> ansible-playbook freebsd-postinstall.yml -t fp_loader
-  Either reboot the system, or load the module manualy: kldload pf
+  Either reboot the system, or load the module manually: kldload pf
