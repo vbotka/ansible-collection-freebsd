@@ -71,7 +71,7 @@ RETURN = r"""
 
 from collections.abc import Mapping, Sequence
 
-from ansible.errors import AnsibleFilterTypeError
+from ansible.errors import AnsibleTypeError
 
 
 def _extract_spec(spec):
@@ -101,7 +101,7 @@ def _extract_spec(spec):
     if isinstance(spec, int) and not isinstance(spec, bool):
         return str(spec), {}
 
-    raise AnsibleFilterTypeError(
+    raise AnsibleTypeError(
         f"spec must be a mapping, string, or None, got {type(spec).__name__}"
     )
 
@@ -115,7 +115,7 @@ def _normalize_notes_keys(notes):
     elif isinstance(notes, str):
         raw_keys = [notes]
     else:
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"notes must be a list or string, got {type(notes).__name__}"
         )
 
@@ -125,7 +125,7 @@ def _normalize_notes_keys(notes):
         if item is None:
             continue
         if not isinstance(item, str):
-            raise AnsibleFilterTypeError(
+            raise AnsibleTypeError(
                 f"notes elements must be strings, got {type(item).__name__}"
             )
         key = item.strip()
@@ -201,7 +201,7 @@ def combine_properties(properties, host, spec, notes=None):
     elif isinstance(properties, Mapping):
         base_props = dict(properties)
     else:
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"properties must be a mapping or None, got {type(properties).__name__}"
         )
 
@@ -210,7 +210,7 @@ def combine_properties(properties, host, spec, notes=None):
     elif isinstance(host, str):
         host_str = host.strip()
     else:
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"host must be a string, got {type(host).__name__}"
         )
 
@@ -222,7 +222,7 @@ def combine_properties(properties, host, spec, notes=None):
     elif isinstance(raw_spec_props, Mapping):
         spec_props = dict(raw_spec_props)
     else:
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"spec.properties must be a mapping or None, got {type(raw_spec_props).__name__}"
         )
 

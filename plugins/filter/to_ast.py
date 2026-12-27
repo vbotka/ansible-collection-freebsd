@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from ansible.errors import AnsibleFilterError, AnsibleFilterTypeError
+from ansible.errors import AnsibleFilterError, AnsibleTypeError
 from ansible.module_utils.common.text.converters import to_text
 
 DOCUMENTATION = r"""
@@ -95,9 +95,9 @@ def _format_scalar(value: Any, *, on_off: bool = True) -> str:
             return "on" if value else "off"
         return "true" if value else "false"
     if value is None:
-        raise AnsibleFilterTypeError("Argument list cannot contain null/None values.")
+        raise AnsibleTypeError("Argument list cannot contain null/None values.")
     if isinstance(value, Mapping) or _is_sequence(value):
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"Expected scalar directive argument, got {type(value).__name__}."
         )
     if isinstance(value, bytes):
@@ -110,7 +110,7 @@ def _split_key(key: Any, *, on_off: bool = True) -> list[str]:
     if isinstance(key, bool):
         return [_format_scalar(key, on_off=on_off)]
     if key is None or isinstance(key, Mapping) or _is_sequence(key):
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"Directive key must be a scalar, got {type(key).__name__}."
         )
 
@@ -187,7 +187,7 @@ def _process_comment(key_str: str, value: Any, *, on_off: bool = True) -> list[d
     if value is None:
         return _format_comment(inline)
     if isinstance(value, Mapping):
-        raise AnsibleFilterTypeError("Comment directive '#' cannot have a mapping value.")
+        raise AnsibleTypeError("Comment directive '#' cannot have a mapping value.")
     if _is_sequence(value):
         nodes: list[dict[str, Any]] = []
         if inline:
@@ -268,13 +268,13 @@ def to_ast(
     if _is_sequence(data):
         for item in data:
             if not isinstance(item, Mapping):
-                raise AnsibleFilterTypeError(
+                raise AnsibleTypeError(
                     f"List items in configuration root must be mappings, got {type(item).__name__}."
                 )
             ast.extend(to_ast(item, on_off=on_off))
         return ast
 
-    raise AnsibleFilterTypeError(
+    raise AnsibleTypeError(
         f"to_ast requires a mapping or sequence of mappings, got {type(data).__name__}."
     )
 

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from ansible.errors import AnsibleFilterError, AnsibleFilterTypeError
+from ansible.errors import AnsibleFilterError, AnsibleTypeError
 from ansible.module_utils.basic import missing_required_lib
 
 try:
@@ -95,7 +95,7 @@ def _is_sequence(value: Any) -> bool:
 def _normalize_node(node: Any, index: int) -> dict[str, Any]:
     """Validate and normalize an AST node into plain Python structures for crossplane."""
     if not isinstance(node, Mapping):
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"AST item at index {index} must be a mapping, got {type(node).__name__}."
         )
 
@@ -113,14 +113,14 @@ def _normalize_node(node: Any, index: int) -> dict[str, Any]:
     elif _is_sequence(normalized["args"]):
         normalized["args"] = [str(arg) for arg in normalized["args"]]
     else:
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"AST 'args' for directive {directive!r} must be a sequence, "
             f"got {type(normalized['args']).__name__}."
         )
 
     if "comment" in normalized and normalized["comment"] is not None:
         if not isinstance(normalized["comment"], str):
-            raise AnsibleFilterTypeError(
+            raise AnsibleTypeError(
                 f"AST 'comment' for directive {directive!r} must be a string, "
                 f"got {type(normalized['comment']).__name__}."
             )
@@ -129,7 +129,7 @@ def _normalize_node(node: Any, index: int) -> dict[str, Any]:
     if "block" in normalized and normalized["block"] is not None:
         block = normalized["block"]
         if not _is_sequence(block):
-            raise AnsibleFilterTypeError(
+            raise AnsibleTypeError(
                 f"AST 'block' for directive {directive!r} must be a sequence, "
                 f"got {type(block).__name__}."
             )
@@ -158,16 +158,16 @@ def ast_to_nginx(
     if isinstance(indent, bool) or not isinstance(indent, int) or indent < 0:
         raise AnsibleFilterError(f"'indent' must be a non-negative integer, got {indent!r}.")
     if not isinstance(tabs, bool):
-        raise AnsibleFilterTypeError(f"'tabs' must be a boolean, got {type(tabs).__name__}.")
+        raise AnsibleTypeError(f"'tabs' must be a boolean, got {type(tabs).__name__}.")
     if not isinstance(header, bool):
-        raise AnsibleFilterTypeError(f"'header' must be a boolean, got {type(header).__name__}.")
+        raise AnsibleTypeError(f"'header' must be a boolean, got {type(header).__name__}.")
     if not isinstance(trailing_newline, bool):
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"'trailing_newline' must be a boolean, got {type(trailing_newline).__name__}."
         )
 
     if not _is_sequence(data):
-        raise AnsibleFilterTypeError(
+        raise AnsibleTypeError(
             f"ast_to_nginx requires a sequence of AST directive mappings, got {type(data).__name__}."
         )
 

@@ -32,7 +32,9 @@ Major Changes
 
 Minor Changes
 --------------
-* Docs. UG update examples 400,
+* Docs. UG update examples.
+* In filters, import AnsibleTypeError instead of deprecated
+  AnsibleFilterTypeError.
 
 Bugfixes
 --------
