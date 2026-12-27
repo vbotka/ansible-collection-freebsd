@@ -38,6 +38,7 @@ Minor Changes
 
 Bugfixes
 --------
+* Fix playbook pb_iocage_ansible_clients.
 * Docs. UG fix links.
 
 Breaking Changes
