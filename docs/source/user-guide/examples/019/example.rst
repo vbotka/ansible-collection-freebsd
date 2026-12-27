@@ -60,39 +60,35 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+  * Retrieve jails from ``iocage_05`` and ``iocage_06``.
+  * Create the inventory groups ``test_CA`` (``test_511``, ``test_512``,
+    ``test_513``) and ``test_NL`` (``test_611``, ``test_612``, ``test_613``).
 
-    * Retrieve the jails ``test_511:513`` from the host ``iocage_05``.
-    * Retrieve the jails ``test_611:613`` from the host ``iocage_06``.
-    * Create inventory groups ``test_CA`` and ``test_NL``.
+* Use the inventory plugin `ansible.builtin.constructed`_ to:
 
-  * Use the inventory plugin `ansible.builtin.constructed`_ to create the
-    inventory groups:
+  * Read inventory ``group_vars`` using ``use_vars_plugins: true``.
+  * Create the inventory groups ``region_EU`` (where ``region`` is
+    ``'EU'``), ``region_US`` (where ``region`` is ``'US'``), and
+    ``example_018`` (where ``iocage_classes`` contains ``'example_018'``).
 
-    * ``region_EU`` comprising hosts where the variable ``region`` is ``'EU'``.
-    * ``region_US`` comprising hosts where the variable ``region`` is ``'US'``.
-    * ``example_018`` comprising hosts where the variable ``iocage_classes``
-      contains ``'example_018'``.
+* Targeting the jails in the group ``example_018``, in the playbook
+  ``pb-test.yml``:
 
-* On the jails in the group ``example_018``:
+  * Display the jails, groups, and selected variables.
 
-  * In the playbook ``pb-test.yml``:
+* Targeting the jails in the groups ``region_EU`` and ``region_US``, in the
+  playbook ``pb-test-region.yml``:
 
-    * Display the jails, groups, and selected variables.
-
-* On the jails in the groups ``region_EU`` and ``region_US``:
-
-  * In the playbook ``pb-test-region.yml``:
-
-    * Display the jails and selected variables.
+  * Display the jails and selected variables.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in the example :ref:`example_018`.
+* Jails created in :ref:`example_018`
 
 Notes
 ^^^^^
@@ -149,7 +145,7 @@ group_vars
    * The **playbook** ``group_vars`` and ``host_vars`` are
      silently ignored.
 
-   See: `Variable precedence. Where should I put a variable?`_
+   See `Variable precedence. Where should I put a variable?`_
 
 Graph
 ^^^^^
@@ -176,7 +172,7 @@ Jails
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml
-^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: pb-test.yml
    :language: yaml+jinja
@@ -186,7 +182,7 @@ Playbook output - Display variables and groups
 
 .. code-block:: console
 
-   (env) > ansible-playbook -i hosts pb-test-all.yml
+   (env) > ansible-playbook -i hosts pb-test.yml
 
 .. literalinclude:: out/out-04.txt
    :language: yaml+jinja

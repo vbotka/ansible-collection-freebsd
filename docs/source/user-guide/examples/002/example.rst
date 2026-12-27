@@ -8,9 +8,15 @@
    :depth: 1
 
 .. index::
-   single: role vbotka.freebsd.iocage; Example 002
+   single: iocage; Example 002
    single: iocage activate; Example 002
    single: activate iocage; Example 002
+   single: role vbotka.freebsd.iocage; Example 002
+   single: vbotka.freebsd.iocage; Example 002
+   single: freebsd_iocage_activate; Example 002
+   single: freebsd_iocage_pool; Example 002
+   single: freebsd_iocage_pool_mount; Example 002
+   single: freebsd_iocage_mount; Example 002
 
 Use case
 ^^^^^^^^
@@ -36,18 +42,15 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
-
-  * Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
-
-    * Activate `iocage(8)`_.
+* Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to
+  activate `iocage(8)`_ on the managed nodes.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* The `iocage(8)`_ binary.
-* Root privileges on the managed nodes.
+* The `iocage(8)`_ binary
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -84,7 +87,8 @@ host_vars
 
 .. note::
 
-   * Activation is skipped if the directory ``freebsd_iocage_mount`` exists.
+   * Activation is skipped if the directory specified by ``freebsd_iocage_mount``
+     exists.
 
    * The variable ``freebsd_iocage_mount`` is declared in
      ``defaults/main/main.yml``::
@@ -114,4 +118,4 @@ Playbook output - Activate iocage
 
 .. note::
 
-   This debug output shows the result of an already activated `iocage(8)`_.
+   This debug output shows the result of an already-activated `iocage(8)`_.

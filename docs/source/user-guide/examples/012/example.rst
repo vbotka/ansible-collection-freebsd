@@ -10,12 +10,15 @@ This example extends :ref:`example_010`.
    :depth: 1
 
 .. index::
+   single: inventory vbotka.freebsd.iocage; Example 012
    single: variable iocage_properties; Example 012
    single: iocage_properties; Example 012
    single: option get_properties; Example 012
    single: get_properties; Example 012
    single: option compose; Example 012
    single: compose; Example 012
+   single: option groups; Example 012
+   single: groups; Example 012
    single: option keyed_groups; Example 012
    single: keyed_groups; Example 012
 
@@ -38,16 +41,16 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* In a selected jail:
+* Use the playbook ``pb-vars-properties.yml`` to:
 
-  * Display ``iocage_properties`` by enabling ``get_properties`` in
-    the inventory plugin.
+  * Display ``iocage_properties`` for a selected jail by enabling
+    ``get_properties`` in the inventory plugin.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in the example :ref:`example_010`.
+* Jails created in :ref:`example_010`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -64,11 +67,11 @@ Inventory iocage.yml
 
 .. note::
 
-   Enable ``get_properties``.
+   Enable ``get_properties`` to retrieve ``iocage_properties``.
 
 .. seealso::
 
-   See :ref:`inventory vbotka.freebsd.iocage <ug_inventory_iocage>`.
+   * :ref:`inventory vbotka.freebsd.iocage <ug_inventory_iocage>`
 
 Playbook pb-vars-properties.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

@@ -1,7 +1,7 @@
 .. _example_010:
 
-010 Clone basejails and create inventory
-----------------------------------------
+010 Clone base jails and create inventory
+-----------------------------------------
 
 .. contents::
    :local:
@@ -9,10 +9,13 @@
 
 .. index::
    single: clones; Example 010
+   single: base jails; Example 010
    single: module vbotka.freebsd.iocage; Example 010
    single: inventory vbotka.freebsd.iocage; Example 010
    single: option compose; Example 010
    single: compose; Example 010
+   single: option groups; Example 010
+   single: groups; Example 010
    single: option keyed_groups; Example 010
    single: keyed_groups; Example 010
    single: iocage_jails; Example 010
@@ -23,8 +26,8 @@
 Use case
 ^^^^^^^^
 
-Fetch releases, create basejails, clone jails from the basejails, and start the
-jails. Use the inventory plugin :ref:`vbotka.freebsd.iocage
+Fetch releases, create base jails, clone jails from the base jails, and start
+the jails. Use the inventory plugin :ref:`vbotka.freebsd.iocage
 <ug_inventory_iocage>` to generate the dynamic inventory. Display the created
 jails and inventory groups.
 
@@ -49,27 +52,24 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the playbook ``pb-iocage-fetch-base-clone-list.yml``
+  and the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
 
-  * Use the playbook ``pb-iocage-fetch-base-clone-list.yml``
-    and the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
+  * Fetch releases on the managed nodes.
+  * Create a base jail on each managed node.
+  * Clone 3 jails from each base jail.
+  * Start 1 jail on each managed node.
+  * Display lists of releases, plugins, templates, and jails.
 
-    * Fetch the releases.
-    * Create a basejail.
-    * Clone 3 jails from the basejail.
-    * Start 1 jail.
-    * Display lists of bases, plugins, templates, and jails.
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+  * Compose variables and create inventory groups.
 
-    * Compose variables and create inventory groups.
+* Targeting the cloned jails in the group ``test``, use the playbook
+  ``pb-test.yml`` to:
 
-* Targeting the cloned jails in the group ``test``:
-
-  * Use the playbook ``pb-test.yml`` to:
-
-    * Display jails and composed variables.
-    * Display groups.
+  * Display jails and composed variables.
+  * Display groups.
 
 Requirements
 ^^^^^^^^^^^^
@@ -87,7 +87,7 @@ manually before running the playbook. For example:
 
 .. code-block:: console
 
-   [iocage_02]# iocage fetch
+   [iocage_05]# iocage fetch
    [0] 13.4-RELEASE
    [1] 13.5-RELEASE
    [2] 14.1-RELEASE (EOL)
@@ -124,7 +124,7 @@ manually before running the playbook. For example:
 
 .. hint::
 
-   If `iocage list is slow`_, use the cache. See the example :ref:`example_014`.
+   If `iocage list is slow`_, use the cache. See :ref:`example_014`.
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -180,7 +180,7 @@ Jails
 Inventory iocage.yml
 ^^^^^^^^^^^^^^^^^^^^
 
-The inventory file ``iocage.yml`` targeting jails on ``iocage_05``:
+The inventory file ``iocage.yml`` targets jails on ``iocage_05``:
 
 .. literalinclude:: iocage.yml
    :language: yaml+jinja

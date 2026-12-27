@@ -22,21 +22,31 @@ This example extends :ref:`example_020`.
    single: alias; Example 021
    single: option hooks_results; Example 021
    single: hooks_results; Example 021
+   single: option compose; Example 021
+   single: compose; Example 021
+   single: option keyed_groups; Example 021
+   single: keyed_groups; Example 021
+   single: variable iocage_tags; Example 021
+   single: iocage_tags; Example 021
    single: option ansible_connection; Example 021
    single: ansible_connection; Example 021
+   single: option ansible_ssh_user; Example 021
+   single: ansible_ssh_user; Example 021
    single: option ansible_jail_host; Example 021
    single: ansible_jail_host; Example 021
    single: option ansible_jail_name; Example 021
    single: ansible_jail_name; Example 021
    single: option ansible_jail_privilege_escalation; Example 021
    single: ansible_jail_privilege_escalation; Example 021
+   single: option ansible_python_interpreter; Example 021
+   single: ansible_python_interpreter; Example 021
 
 Use case
 ^^^^^^^^
 
 Use the inventory plugin :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>` to
 retrieve the inventory. Use the connection plugin :ref:`vbotka.freebsd.jailexec
-<ug_connection_jailexec>` to connect to the jails created in the example
+<ug_connection_jailexec>` to connect to the jails created in
 :ref:`example_020`.
 
 Tree
@@ -59,50 +69,41 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* In the inventory plugin :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>`:
 
-  * In the inventory plugin :ref:`vbotka.freebsd.iocage2
-    <ug_inventory_iocage2>`, retrieve the inventory.
+  * Retrieve the inventory.
 
-  * In the inventory plugin `ansible.builtin.constructed`_:
+* In the inventory plugin `ansible.builtin.constructed`_:
 
-    * Compose:
+  * Compose the dictionary ``iocage_tags``.
+  * Compose the connection variables for the connection plugin
+    :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`.
+  * Create inventory groups.
 
-      * The dictionary ``iocage_tags``.
+* Targeting the jails in the group ``project_example_020``:
 
-      * The connection variables for the connection plugin
-        :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`.
-
-    * Create inventory groups.
-
-* On the jails in the group ``project_example_020``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display the jails, groups, :ref:`ug_concepts_iocage_tags` , and selected
-      variables.
-
-  * In the playbook ``pb-test-connection-vars.yml``:
-
-    * Display the connection variables.
-
-  * In the playbook ``pb-test-connection.yml``:
-
-    * Test the :ref:`connection plugin vbotka.freebsd.jailexec
-      <ug_connection_jailexec>`.
+  * In the playbook ``pb-test.yml``, display the jails, groups,
+    :ref:`ug_concepts_iocage_tags`, and selected variables.
+  * In the playbook ``pb-test-connection-vars.yml``, display the connection
+    variables.
+  * In the playbook ``pb-test-connection.yml``, test the connection
+    plugin :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Jails created in :ref:`example_020`.
-* Root privileges on the managed nodes.
+* Jails created in :ref:`example_020`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* The connection plugin :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`
+  connects to the jails through ``ansible_jail_host`` using ``jexec(8)``,
+  so SSH access to the jails themselves is not required.
 
 .. seealso::
 
@@ -161,11 +162,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml

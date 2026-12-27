@@ -2,33 +2,14 @@
 PLAY [iocage] ******************************************************************
 
 TASK [Gathering Facts] *********************************************************
+ok: [iocage_05]
+ok: [iocage_06]
+
+TASK [vbotka.freebsd.iocage : Activate: Activate iocage pool iocage] ***********
 ok: [iocage_06]
 ok: [iocage_05]
 
-TASK [vbotka.freebsd_iocage : Activate: Activate iocage pool iocage] ***********
-ok: [iocage_06]
-ok: [iocage_05]
-
-TASK [vbotka.freebsd_iocage : Activate: Debug result freebsd_iocage_debug=true] ***
-ok: [iocage_06] => 
-    result:
-        ansible_parsed: true
-        changed: false
-        cmd:
-        - iocage
-        - activate
-        - zroot
-        delta: null
-        end: null
-        failed: false
-        msg: Did not run command since '/zroot/iocage' exists
-        rc: 0
-        start: null
-        stderr: ''
-        stderr_lines: []
-        stdout: skipped, since /zroot/iocage exists
-        stdout_lines:
-        - skipped, since /zroot/iocage exists
+TASK [vbotka.freebsd.iocage : Activate: Debug result freebsd_iocage_debug=true] ***
 ok: [iocage_05] => 
     result:
         ansible_parsed: true
@@ -48,6 +29,25 @@ ok: [iocage_05] =>
         stdout: skipped, since /iocage/iocage exists
         stdout_lines:
         - skipped, since /iocage/iocage exists
+ok: [iocage_06] => 
+    result:
+        ansible_parsed: true
+        changed: false
+        cmd:
+        - iocage
+        - activate
+        - zroot
+        delta: null
+        end: null
+        failed: false
+        msg: Did not run command since '/zroot/iocage' exists
+        rc: 0
+        start: null
+        stderr: ''
+        stderr_lines: []
+        stdout: skipped, since /zroot/iocage exists
+        stdout_lines:
+        - skipped, since /zroot/iocage exists
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

@@ -2,8 +2,8 @@
 PLAY [Test module vbotka.freebsd.ucl] ******************************************
 
 TASK [Get distribution version.] ***********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Debug.] ******************************************************************
 ok: [iocage_05] => 
@@ -12,12 +12,12 @@ ok: [iocage_05] =>
         repo: FreeBSD
 ok: [iocage_06] => 
     msg: |-
-        version: 15.1
+        version: 15.2
         repo: FreeBSD-ports
 
 TASK [Get /etc/pkg/FreeBSD.conf] ***********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [ansible.builtin.debug] ***************************************************
 ok: [iocage_06] => 
@@ -41,7 +41,7 @@ ok: [iocage_06] =>
             mirror_type = "srv";
             signature_type = "fingerprints";
             fingerprints = "/usr/share/keys/pkgbase-${VERSION_MAJOR}";
-            enabled = true;
+            enabled = false;
         }
 ok: [iocage_05] => 
     out.stdout: |-

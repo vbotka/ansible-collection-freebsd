@@ -15,8 +15,12 @@ This example extends :ref:`example_015`.
    single: inventory vbotka.freebsd.iocage; Example 016
    single: option compose; Example 016
    single: compose; Example 016
+   single: option get_properties; Example 016
+   single: get_properties; Example 016
    single: option groups; Example 016
    single: groups; Example 016
+   single: option keyed_groups; Example 016
+   single: keyed_groups; Example 016
 
 Use case
 ^^^^^^^^
@@ -42,32 +46,30 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+  * Retrieve jails from ``iocage_05`` and ``iocage_06``.
+  * Create the inventory groups ``test_05`` (``test-511``, ``test-512``,
+    ``test-513``) and ``test_06`` (``test-611``, ``test-612``, ``test-613``).
 
-    * Retrieve the jails ``test_511:513`` from the host ``iocage_05``.
-    * Retrieve the jails ``test_611:613`` from the host ``iocage_06``.
-    * Create inventory groups ``test_05`` and ``test_06``.
+* Use the inventory plugin `ansible.builtin.constructed`_ to:
 
-  * Use the inventory plugin `ansible.builtin.constructed`_ to create the
-    inventory groups:
+  * Compose variables (``ansible_host``, ``iocage_tags``, ``release*``).
+  * Create the inventory groups ``test`` (names starting with ``'test'``)
+    and ``test_up`` (running hosts whose names start with ``'test'``).
+  * Create keyed groups ``distro_*``, ``state_*``, and ``vmm_*``.
 
-    * ``test`` comprising hosts whose names start with ``'test'``.
-    * ``test_up`` comprising running hosts whose names start with ``'test'``.
+* Targeting cloned jails in the group ``test``, in the playbook
+  ``pb-test.yml``:
 
-* On cloned jails in the group ``test``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails and inventory groups.
-
+  * Display ``iocage_ip4`` and inventory groups.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in :ref:`example_013`.
+* Jails created in :ref:`example_013`
 
 Notes
 ^^^^^

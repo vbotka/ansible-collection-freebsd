@@ -2,23 +2,10 @@
 PLAY [Test module vbotka.freebsd.ucl] ******************************************
 
 TASK [Get distribution version.] ***********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Disable FreeBSD repository.] *********************************************
---- before: /etc/pkg/FreeBSD.conf (content)
-+++ after: /etc/pkg/FreeBSD.conf (content)
-@@ -3,7 +3,7 @@
-     mirror_type = "srv";
-     signature_type = "fingerprints";
-     fingerprints = "/usr/share/keys/pkg";
--    enabled = true;
-+    enabled = false;
- }
- FreeBSD-kmods {
-     url = "pkg+https://pkg.FreeBSD.org/${ABI}/kmods_quarterly_${VERSION_MINOR}";
-
-changed: [iocage_05]
 --- before: /etc/pkg/FreeBSD.conf (content)
 +++ after: /etc/pkg/FreeBSD.conf (content)
 @@ -3,7 +3,7 @@
@@ -32,6 +19,19 @@ changed: [iocage_05]
      url = "pkg+https://pkg.FreeBSD.org/${ABI}/kmods_quarterly_${VERSION_MINOR}";
 
 changed: [iocage_06]
+--- before: /etc/pkg/FreeBSD.conf (content)
++++ after: /etc/pkg/FreeBSD.conf (content)
+@@ -3,7 +3,7 @@
+     mirror_type = "srv";
+     signature_type = "fingerprints";
+     fingerprints = "/usr/share/keys/pkg";
+-    enabled = true;
++    enabled = false;
+ }
+ FreeBSD-kmods {
+     url = "pkg+https://pkg.FreeBSD.org/${ABI}/kmods_quarterly_${VERSION_MINOR}";
+
+changed: [iocage_05]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

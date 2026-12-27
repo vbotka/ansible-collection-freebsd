@@ -12,17 +12,23 @@ This example extends :ref:`example_013`.
 .. index::
    single: cache; Example 014
    single: inventory cache; Example 014
+   single: cache_connection; Example 014
    single: cache_plugin; Example 014
    single: cache_prefix; Example 014
+   single: cache_timeout; Example 014
    single: compose; Example 014
    single: community.general.timestamp; Example 014
+   single: groups; Example 014
    single: inventory vbotka.freebsd.iocage; Example 014
    single: iocage_ip4_dict; Example 014
    single: keyed_groups; Example 014
    single: option cache; Example 014
+   single: option cache_connection; Example 014
    single: option cache_plugin; Example 014
    single: option cache_prefix; Example 014
+   single: option cache_timeout; Example 014
    single: option compose; Example 014
+   single: option groups; Example 014
    single: option keyed_groups; Example 014
    single: variable iocage_ip4_dict; Example 014
 
@@ -46,30 +52,25 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+  * Compose variables and create inventory groups.
+  * Configure the `inventory cache`_.
 
-    * Compose variables and create inventory groups.
-    * Configure `inventory cache`_.
+* Targeting all jails in the playbook ``pb-vars-ip4.yml``:
 
-* On all jails:
+  * Test the `inventory cache`_.
 
-  * In the playbook ``pb-vars-ip4.yml``:
+* On the controller (``localhost``), in the playbook ``pb-cache-dump.yml``:
 
-    * Test the `inventory cache`_.
-
-* On the controller (localhost):
-
-  * In the playbook ``pb-cache-dump.yml``:
-
-    * Display the content of a cache file.
+  * Display the contents of a cache file.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in the example :ref:`example_013`.
+* Jails created in :ref:`example_013`
 
 .. seealso::
 
@@ -95,7 +96,7 @@ Inventory iocage.yml
    caching inventory with the configured `fact cache plugin`_. For
    example:
 
-   .. code-block:: ini
+   .. code-block:: console
 
       shell> grep fact_caching ansible.cfg
       fact_caching = ansible.builtin.jsonfile
@@ -124,19 +125,23 @@ Playbook output - Cache timing
            ansible-playbook -i iocage.yml pb-vars-ip4.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
+   :caption: First run
+   :force:
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
+   :caption: Second run
+   :force:
 
 .. important::
 
-   See: :ref:`ug_qa_cache_fact_vs_inventory`
+   See :ref:`ug_qa_cache_fact_vs_inventory`
 
 Cache
 ^^^^^
 
-Use the below playbook to inspect the cache:
+Use the following playbook to inspect the cache:
 
 .. literalinclude:: pb-cache-dump.yml
    :language: yaml+jinja
@@ -151,4 +156,5 @@ For example:
            pb-cache-dump.yml
 
 .. literalinclude:: out/out-03.txt
-   :language: yaml
+   :language: yaml+jinja
+   :force:

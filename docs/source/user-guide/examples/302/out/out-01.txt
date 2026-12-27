@@ -2,8 +2,8 @@
 PLAY [Test module vbotka.freebsd.cgetent] **************************************
 
 TASK [Fetch default login class attributes from /etc/login.conf] ***************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Display result.] *********************************************************
 ok: [iocage_05] => 
@@ -60,11 +60,11 @@ ok: [iocage_06] =>
         welcome: /etc/motd
 
 TASK [Fetch daemon login class attributes from /etc/login.conf] ****************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Display result.] *********************************************************
-ok: [iocage_06] => 
+ok: [iocage_05] => 
     ansible_facts.cgetent.daemon:
         copyright: /etc/COPYRIGHT
         coredumpsize: unlimited
@@ -90,7 +90,7 @@ ok: [iocage_06] =>
         umtxp: unlimited
         vmemoryuse: unlimited
         welcome: /etc/motd
-ok: [iocage_05] => 
+ok: [iocage_06] => 
     ansible_facts.cgetent.daemon:
         copyright: /etc/COPYRIGHT
         coredumpsize: unlimited
@@ -128,8 +128,8 @@ ok: [iocage_06] =>
     ansible_facts.cgetent.lp: null
 
 TASK [Fetch all records from /etc/login.conf] **********************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Display result.] *********************************************************
 ok: [iocage_05] => 

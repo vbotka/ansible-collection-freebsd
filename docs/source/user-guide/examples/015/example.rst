@@ -12,15 +12,21 @@ This example extends :ref:`example_014`.
 .. index::
    single: cache; Example 015
    single: inventory cache; Example 015
+   single: cache_connection; Example 015
    single: cache_plugin; Example 015
    single: cache_prefix; Example 015
+   single: cache_timeout; Example 015
    single: compose; Example 015
+   single: groups; Example 015
    single: inventory vbotka.freebsd.iocage; Example 015
    single: iocage_ip4_dict; Example 015
    single: option cache; Example 015
+   single: option cache_connection; Example 015
    single: option cache_plugin; Example 015
    single: option cache_prefix; Example 015
+   single: option cache_timeout; Example 015
    single: option compose; Example 015
+   single: option groups; Example 015
    single: variable iocage_ip4_dict; Example 015
 
 Use case
@@ -45,30 +51,25 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+  * Compose variables and create inventory groups.
+  * Configure the `inventory cache`_.
 
-    * Compose variables and create inventory groups.
-    * Configure `inventory cache`_.
+* Targeting all jails in the playbook ``pb-vars-ip4.yml``:
 
-* On all jails:
+  * Test the `inventory cache`_.
 
-  * In the playbook ``pb-vars-ip4.yml``:
+* On the controller (``localhost``), in the playbook ``pb-cache-dump.yml``:
 
-    * Test the `inventory cache`_.
-
-* On the controller (localhost):
-
-  * In the playbook ``pb-cache-dump.yml``:
-
-    * Display the content of cache files.
+  * Display the contents of the cache files.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in the example :ref:`example_013`.
+* Jails created in :ref:`example_013`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -111,6 +112,7 @@ Playbook output - Display iocage_ip4
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:
 
 .. note::
 
@@ -138,7 +140,8 @@ For example:
            pb-cache-dump.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
+   :force:
 
 .. code-block:: console
 
@@ -147,4 +150,5 @@ For example:
            pb-cache-dump.yml
 
 .. literalinclude:: out/out-03.txt
-   :language: yaml
+   :language: yaml+jinja
+   :force:

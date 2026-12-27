@@ -9,6 +9,7 @@
 
 .. index::
    single: clones; Example 018
+   single: base jails; Example 018
    single: module vbotka.freebsd.iocage; Example 018
    single: inventory vbotka.freebsd.iocage; Example 018
    single: DHCP; Example 018
@@ -21,8 +22,8 @@
 Use case
 ^^^^^^^^
 
-Clone basejails. Use `DHCP`_ to configure the interfaces. Automatically generate
-jails ``UUID`` and configure `inventory aliases`_.
+Clone base jails. Use `DHCP`_ to configure the interfaces. Automatically
+generate jail UUIDs and configure `inventory aliases`_.
 
 Tree
 ^^^^
@@ -56,42 +57,51 @@ Synopsis
   * In the playbook ``pb-iocage-base.yml``, use the module
     :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
 
-    * Create the basejail ``ansible-test``.
+    * Create the base jail ``ansible-test``.
 
   * In the playbook ``pb-iocage-clone.yml``, use the module
     :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
 
-    * Clone 3 jails from ``ansible-test``:
+    * Clone 3 jails on each host from ``ansible-test``:
 
-      * Automatically generate jails ``UUID``.
+      * Automatically generate jail UUIDs.
       * Configure `inventory aliases`_.
 
-    * Display `iocage datasets`_.
+    * Display lists of releases, plugins, templates, and jails.
 
   * In the playbook ``pb-iocage-start.yml``, use `iocage(8)`_ to:
 
-    * Start cloned jails.
+    * Start the cloned jails.
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to:
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-    * Compose variables and create inventory groups.
+  * Compose variables and create inventory groups.
 
-* On the jails in the group ``example_018``:
+* Targeting the jails in the group ``example_018``, in the playbook
+  ``pb-test.yml``:
 
-  * In the playbook ``pb-test.yml``:
-
-    * Display the jails, groups, :ref:`ug_concepts_iocage_tags`, and selected
-      variables.
+  * Display the jails, groups, :ref:`ug_concepts_iocage_tags`, and selected
+    variables.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage`
+* Activated `iocage(8)`_
+* Fetched releases
+* Root privileges on the managed nodes
 
 .. seealso::
 
-   * Example :ref:`example_440`
+   * :ref:`example_440`
+
+Notes
+^^^^^
+
+* The playbook ``pb-iocage-destroy.yml`` is used to destroy the jails
+  created in this example.
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -120,7 +130,7 @@ hosts
 
 .. note::
 
-   * The value of iocage tag ``alias`` is used as `inventory alias`_.
+   * The value of the iocage tag ``alias`` is used as an `inventory alias`_.
 
 .. literalinclude:: hosts/99_constructed.yml
    :language: yaml+jinja
@@ -139,7 +149,7 @@ host_vars
 
 .. note::
 
-   * The keys of the ``clones`` dictionaries are used as `inventory alias`_.
+   * The keys of the ``clones`` dictionaries are used as `inventory aliases`_.
 
 Playbook pb-iocage-base.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -147,15 +157,15 @@ Playbook pb-iocage-base.yml
 .. literalinclude:: pb-iocage-base.yml
    :language: yaml+jinja
 
-Playbook output - Create basejails
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Create base jails
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
    (env) > ansible-playbook -i iocage.ini pb-iocage-base.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
 
 Playbook pb-iocage-clone.yml
@@ -163,16 +173,14 @@ Playbook pb-iocage-clone.yml
 
 .. literalinclude:: pb-iocage-clone.yml
    :language: yaml+jinja
-   :emphasize-lines: 13
+   :emphasize-lines: 12-13
 
 .. important::
 
-   Quoting option ``name`` from :ref:`inventory iocage <ug_inventory_iocage>`: ::
+   Quoting option ``name`` from module :ref:`vbotka.freebsd.iocage <ug_module_iocage>`: ::
 
      States `present, cloned, template, basejail, thickjail' will return `uuid'
      and `uuid_short' if `name' is `None' or empty.
-
-   :ref:`ug_inventory_iocage`
 
 .. note::
 
@@ -187,25 +195,25 @@ Playbook output - Create clones
    (env) > ansible-playbook -i iocage.ini pb-iocage-clone.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
 
 Graph
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-iocage-start.yml

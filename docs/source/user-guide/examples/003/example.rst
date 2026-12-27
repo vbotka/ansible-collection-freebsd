@@ -8,9 +8,15 @@
    :depth: 1
 
 .. index::
-   single: role vbotka.freebsd.iocage; Example 003
+   single: iocage; Example 003
    single: iocage audit; Example 003
    single: audit iocage; Example 003
+   single: role vbotka.freebsd.iocage; Example 003
+   single: vbotka.freebsd.iocage; Example 003
+   single: freebsd_iocage_sanity; Example 003
+   single: freebsd_iocage_sanity_zfs_pool_active; Example 003
+   single: ANSIBLE_DISPLAY_OK_HOSTS; Example 003
+   single: ANSIBLE_DISPLAY_SKIPPED_HOSTS; Example 003
 
 Use case
 ^^^^^^^^
@@ -39,18 +45,15 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
-
-  * Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
-
-    * Audit the configuration of the `iocage(8)`_ hosts.
+* Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to
+  audit the configuration of the `iocage(8)`_ hosts.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* The `iocage(8)`_ binary.
-* Root privileges on the managed nodes.
+* The `iocage(8)`_ binary
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -59,7 +62,7 @@ Notes
 
 .. important::
 
-   See the example :ref:`example_501` for how to configure an iocage host.
+   See :ref:`example_501` for how to configure an ``iocage`` host.
 
 .. seealso::
 

@@ -12,9 +12,11 @@ This example extends :ref:`example_010`.
 .. index::
    single: inventory vbotka.freebsd.iocage; Example 011
    single: compose; Example 011
+   single: groups; Example 011
    single: iocage_ip4_dict; Example 011
    single: keyed_groups; Example 011
    single: option compose; Example 011
+   single: option groups; Example 011
    single: option keyed_groups; Example 011
    single: variable iocage_ip4_dict; Example 011
    single: variables iocage_*; Example 011
@@ -39,15 +41,16 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* In a selected jail:
+* Use the playbook ``pb-vars-all.yml`` to:
 
-  * Display all variables ``iocage_*`` created by the inventory plugin.
+  * Display all variables ``iocage_*`` created by the inventory plugin for
+    a selected jail.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage`
-* Jails created in the example :ref:`example_010`.
+* Jails created in :ref:`example_010`
 
 ansible.cfg
 ^^^^^^^^^^^

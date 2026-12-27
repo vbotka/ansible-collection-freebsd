@@ -2,29 +2,29 @@
 PLAY [Display inventory.] ******************************************************
 
 TASK [debug] *******************************************************************
-ok: [e668d19d] => 
+ok: [b7120250] => 
     msg: |-
         inv       name     uuid     ansible_host
         ----------------------------------------
-        e668d19d  e668d19d e668d19d 172.16.95.131
-        d1725355  d1725355 d1725355 172.16.95.132
-        12d9aa88  12d9aa88 12d9aa88 172.16.95.130
-        a8553559  a8553559 a8553559 172.16.99.162
-        20e3f95e  20e3f95e 20e3f95e 172.16.99.161
-        62a3a620  62a3a620 62a3a620 172.16.99.150
+        b7120250  b7120250 b7120250 172.16.95.160
+        f3a03a37  f3a03a37 f3a03a37 172.16.95.162
+        3b3e0bbd  3b3e0bbd 3b3e0bbd 172.16.95.161
+        69367317  69367317 69367317 172.16.99.136
+        3674b01c  3674b01c 3674b01c 172.16.99.135
+        cb57e433  cb57e433 cb57e433 172.16.99.137
 
 TASK [debug] *******************************************************************
-ok: [e668d19d] => 
+ok: [b7120250] => 
     msg: |-
         inv       name     uuid     iocage_tags
         ----------------------------------------------------------------------
-        e668d19d  e668d19d e668d19d {class: test, swarm: sw_01, vmm: iocage_05}
-        d1725355  d1725355 d1725355 {class: test, swarm: sw_01, vmm: iocage_05}
-        12d9aa88  12d9aa88 12d9aa88 {class: test, swarm: sw_01, vmm: iocage_05}
-        a8553559  a8553559 a8553559 {class: test, swarm: sw_01, vmm: iocage_06}
-        20e3f95e  20e3f95e 20e3f95e {class: test, swarm: sw_01, vmm: iocage_06}
-        62a3a620  62a3a620 62a3a620 {class: test, swarm: sw_01, vmm: iocage_06}
+        b7120250  b7120250 b7120250 {class: test, swarm: sw_01, vmm: iocage_05}
+        f3a03a37  f3a03a37 f3a03a37 {class: test, swarm: sw_01, vmm: iocage_05}
+        3b3e0bbd  3b3e0bbd 3b3e0bbd {class: test, swarm: sw_01, vmm: iocage_05}
+        69367317  69367317 69367317 {class: test, swarm: sw_01, vmm: iocage_06}
+        3674b01c  3674b01c 3674b01c {class: test, swarm: sw_01, vmm: iocage_06}
+        cb57e433  cb57e433 cb57e433 {class: test, swarm: sw_01, vmm: iocage_06}
 
 PLAY RECAP *********************************************************************
-e668d19d                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+b7120250                   : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

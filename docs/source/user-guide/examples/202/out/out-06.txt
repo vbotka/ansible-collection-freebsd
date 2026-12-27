@@ -1,9 +1,5 @@
 @all:
   |--@ungrouped:
-  |  |--repos-devel
-  |  |--pkg-repo
-  |  |--log-server-01
-  |  |--repos
   |--@test_05:
   |  |--test-513
   |  |--test-511

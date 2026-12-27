@@ -2,22 +2,22 @@
 PLAY [Create and start jails. Optionally stop and destroy jails.] **************
 
 TASK [Create jail from template.] **********************************************
-changed: [iocage_05] => (item=test-511 ansible-client)
-changed: [iocage_05] => (item=test-512 ansible-client)
 changed: [iocage_06] => (item=test-611 ansible-client)
-changed: [iocage_05] => (item=test-513 ansible-client)
+changed: [iocage_05] => (item=test-511 ansible-client)
 changed: [iocage_06] => (item=test-612 ansible-client)
+changed: [iocage_05] => (item=test-512 ansible-client)
 changed: [iocage_06] => (item=test-613 ansible-client)
+changed: [iocage_05] => (item=test-513 ansible-client)
 
-TASK [Set iocage_jails.] *******************************************************
+TASK [Create dictionary iocage_jails] ******************************************
 ok: [iocage_05]
 ok: [iocage_06]
 
-TASK [Start clones.] ***********************************************************
-ok: [iocage_05]
+TASK [Start created jails.] ****************************************************
 ok: [iocage_06]
+ok: [iocage_05]
 
 PLAY RECAP *********************************************************************
-iocage_05                  : ok=3    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
-iocage_06                  : ok=3    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+iocage_05                  : ok=3    changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
+iocage_06                  : ok=3    changed=1    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   
 

@@ -4,12 +4,12 @@
 
 - name: Stop and destroy swarms.
   vars:
-    _vmm_group: "vmm_{{ inventory_hostname }}"
-    _query: '[?value.swarm==`{{ item.key }}`].key'
+    _query: >-
+      [?value.swarm=='{{ item.key }}' &&
+        value.vmm=='{{ inventory_hostname }}'].key
     _swarm_exist: "{{ iocage_jails_tags
                       | dict2items
-                      | community.general.json_query(_query)
-                      | intersect(groups[_vmm_group] | d([])) }}"
+                      | community.general.json_query(_query) }}"
     _jails_started: "{{ _swarm_exist | intersect(iocage_jails_started) }}"
     cmd_stop: "iocage stop {{ _jails_started | join(' ') }}"
     cmd_destroy: "iocage destroy --force {{ _swarm_exist | join(' ') }}"
@@ -28,6 +28,17 @@
           iocage_jails_started: {{ iocage_jails_started }}
           iocage_jails_tags:
             {{ iocage_jails_tags | to_nice_yaml(indent=2) | indent(2) }}
+
+    - name: "Debug cmd_stop debug2={{ debug2 }}"
+      when: debug2 | bool
+      ansible.builtin.debug:
+        msg: |
+          _swarm_exist: {{ _swarm_exist }}
+          _jails_started: {{ _jails_started }}
+          {{ cmd_stop }}
+      loop: "{{ swarms | dict2items }}"
+      loop_control:
+        label: "{{ item.key }}"
 
     - name: "Debug cmd_stop debug={{ debug }}"
       when: debug | bool

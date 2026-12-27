@@ -11,6 +11,7 @@ This example extends :ref:`example_010`.
 
 .. index::
    single: clones; Example 013
+   single: base jails; Example 013
    single: inventory groups; Example 013
    single: module vbotka.freebsd.iocage; Example 013
    single: inventory vbotka.freebsd.iocage; Example 013
@@ -20,6 +21,8 @@ This example extends :ref:`example_010`.
    single: iocage_tags; Example 013
    single: option compose; Example 013
    single: compose; Example 013
+   single: option groups; Example 013
+   single: groups; Example 013
    single: option keyed_groups; Example 013
    single: keyed_groups; Example 013
    single: option get_properties; Example 013
@@ -34,8 +37,8 @@ This example extends :ref:`example_010`.
 Use case
 ^^^^^^^^
 
-* Use the `iocage jail property`_ ``notes`` to create ``iocage
-  tags``. Add the property ``notes: "vmm={{ inventory_hostname }}"``.
+* Use the `iocage jail property`_ ``notes`` to create iocage tags. Add the
+  property ``notes: "vmm={{ inventory_hostname }}"``.
 
 * In the inventory plugin:
 
@@ -71,52 +74,45 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` on the
+  managed nodes to:
 
-  * Use the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to:
+  * Create the base jail ``ansible-test`` in the playbook
+    ``pb-iocage-base.yml``.
+  * Clone jails from the base jail ``ansible-test`` in the playbook
+    ``pb-iocage-clone.yml``.
 
-    * Create the basejail ``ansible-test`` in the playbook ``pb-iocage-base.yml``.
+* Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  to:
 
-    * Clone 3 jails from the basejail ``ansible-test`` in the playbook
-      ``pb-iocage-clone.yml``.
+  * Compose the dictionary ``iocage_tags`` from ``iocage_properties.notes``.
+  * Compose variables and create inventory groups.
 
-  * Use the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
-    to:
+* Use the playbook ``pb-all.yml`` on all jails to:
 
-    * Compose the dictionary ``iocage_tags`` from ``iocage_properties.notes``.
+  * Display jails, ``iocage_tags``, and inventory groups.
 
-    * Compose variables and create inventory groups.
+* Use the following playbooks on cloned jails in the group ``test``:
 
-* On all jails:
+  * ``pb-test.yml``: Display jails, composed variables, ``iocage_tags``,
+    and inventory groups.
+  * ``pb-test-vmm.yml``: Display jails running on iocage hosts.
 
-  * In the playbook ``pb-all.yml``:
-
-    * Display jails, iocage tags, and inventory groups.
-
-* On cloned jails in the group ``test``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails, composed variables, iocage tags, and inventory groups.
-
-  * In the playbook ``pb-test-vmm.yml``:
-
-    * Display jails running on iocage hosts.
-
-* Comment on hosts potentially silently overriding each other in the inventory.
+* Demonstrate how identically named hosts silently override each other in a
+  flat inventory.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage`
-* Activated `iocage(8)`_.
-* Fetched releases.
-* Root privileges on the managed nodes.
+* Activated `iocage(8)`_
+* Fetched releases
+* Root privileges on the managed nodes
 
 .. seealso::
 
-   * Example :ref:`example_016`
+   * :ref:`example_016`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -146,7 +142,7 @@ hosts
 .. literalinclude:: hosts/99_constructed.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 5,11-12
+   :emphasize-lines: 4-5,11-13
 
 .. note::
 
@@ -179,8 +175,8 @@ Playbook pb-iocage-base.yml
 .. literalinclude:: pb-iocage-base.yml
    :language: yaml+jinja
 
-Playbook output - Create basejails
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Create base jails
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -220,8 +216,8 @@ Playbook pb-all.yml
 .. literalinclude:: pb-all.yml
    :language: yaml+jinja
 
-Playbook output - Display variables and groups
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Display all jails, tags, and groups
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -235,12 +231,11 @@ Playbook output - Display variables and groups
 
    * The jail ``ansible-test`` from ``06_iocage.yml`` overrides the one from
      ``05_iocage.yml``.
-   * The structure of the inventory hosts and groups is **flat**. In Ansible,
-     host names within an inventory must be **globally unique**. The jail
-     ``ansible-test``, present in multiple iocage hosts, is included in the
+   * The structure of the inventory hosts and groups is **flat**, so the jail
+     ``ansible-test`` (present on multiple iocage hosts) is included in the
      inventory only once.
-   * See: :ref:`ug_qa_inventory_flat`
-   * See the special variable `group_names`_.
+   * See :ref:`ug_qa_inventory_flat`
+   * See the special variable `group_names`_
 
 .. warning::
 
@@ -249,13 +244,13 @@ Playbook output - Display variables and groups
    inventory consistency is up to the user.
 
 Playbook pb-test.yml
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: pb-test.yml
    :language: yaml+jinja
 
-Playbook output - Display variables and groups
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Display test jails, variables, and groups
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 

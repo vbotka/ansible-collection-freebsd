@@ -2,39 +2,39 @@
 PLAY [Display inventory.] ******************************************************
 
 TASK [debug] *******************************************************************
-ok: [6bafd85a] => 
+ok: [403b4916] => 
     msg: |-
         inv       name     uuid     ansible_host  jail_host jail_name
         ----------------------------------------------------------------------
-        6bafd85a  6bafd85a 6bafd85a 172.16.99.138 iocage_06 30
-        01ed855e  01ed855e 01ed855e 172.16.99.163 iocage_06 31
-        test_611  test-611 test-611 172.16.99.211 iocage_06 29
+        403b4916  403b4916 403b4916 172.16.99.144 iocage_06 26
+        8153b1c0  8153b1c0 8153b1c0 172.16.99.115 iocage_06 25
+        test_611  test-611 test-611 172.16.99.211 iocage_06 24
 
 TASK [debug] *******************************************************************
-ok: [6bafd85a] => 
+ok: [403b4916] => 
     msg: |-
         inv       name     uuid     iocage_tags
         ----------------------------------------------------------------------
-        6bafd85a  6bafd85a 6bafd85a {class: test, swarm: sw_01, vmm: iocage_06}
-        01ed855e  01ed855e 01ed855e {class: test, swarm: sw_01, vmm: iocage_06}
+        403b4916  403b4916 403b4916 {class: test, swarm: sw_01, vmm: iocage_06}
+        8153b1c0  8153b1c0 8153b1c0 {class: test, swarm: sw_01, vmm: iocage_06}
         test_611  test-611 test-611 {alias: test_611, class: test, swarm: sw_01, vmm: iocage_06}
 
 TASK [shell] *******************************************************************
+changed: [403b4916]
 changed: [test_611]
-changed: [01ed855e]
-changed: [6bafd85a]
+changed: [8153b1c0]
 
 TASK [debug] *******************************************************************
-ok: [6bafd85a] => 
+ok: [403b4916] => 
     msg: |-
         inv       who  uname
         -----------------------------------------
-        6bafd85a  root FreeBSD 15.1-RELEASE amd64
-        01ed855e  root FreeBSD 15.1-RELEASE amd64
-        test_611  root FreeBSD 15.1-RELEASE amd64
+        403b4916  root FreeBSD 15.2-RELEASE amd64
+        8153b1c0  root FreeBSD 15.2-RELEASE amd64
+        test_611  root FreeBSD 15.2-RELEASE amd64
 
 PLAY RECAP *********************************************************************
-01ed855e                   : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-6bafd85a                   : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+403b4916                   : ok=4    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+8153b1c0                   : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 test_611                   : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

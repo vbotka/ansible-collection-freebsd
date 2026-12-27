@@ -35,7 +35,7 @@ Use case
 In the inventory plugin :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>`,
 use the option :ref:`hooks_results <ug_inventory_iocage_hooks>` to get the IP
 address set by DHCP. Use the option :ref:`inventory_hostname_tag
-<ug_inventory_iocage_aliases>` to specify which ``iocage tag`` to create
+<ug_inventory_iocage_aliases>` to specify which iocage tag to create
 `inventory aliases`_ from. Get the `inventory aliases`_ from the `jail property`_
 ``notes``.
 
@@ -67,71 +67,64 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb-iocage-swarms-create.yml``:
 
-  * In the playbook ``pb-iocage-swarms-create.yml``:
+  * Create jails using the template ``ansible-client`` and the ``--count``
+    option.
+  * For each jail, set the property ``notes`` in the format
+    ``tag1=val1 tag2=val2 ...``.
+  * In ``notes``, set the inventory alias ``alias=<alias>``.
 
-    * Create jails using the template ``ansible-client`` and the ``--count``
-      option.
+* In the inventory plugin :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>`:
 
-    * For each jail, set the property ``notes`` in the format
-      ``tag1=val1 tag2=val2 ...``.
+  * Retrieve the inventory.
+  * Retrieve the inventory aliases from the iocage tag ``alias``.
+  * Retrieve ``iocage_hooks`` from ``hooks_results``.
 
-    * In the ``notes``, set the inventory alias ``alias=<alias>``.
+* In the inventory plugin `ansible.builtin.constructed`_:
 
-    * In the inventory plugin :ref:`vbotka.freebsd.iocage2
-      <ug_inventory_iocage2>`:
+  * Compose:
 
-      * Retrieve the inventory.
+    * The dictionary ``iocage_tags``.
+    * The variable ``ansible_host`` from the first item of the list
+      ``iocage_hooks``.
 
-      * Retrieve the inventory aliases from the iocage tag ``alias``.
+  * Create inventory groups.
 
-      * Retrieve the ``iocage_hoohs`` from ``hooks_results``.
+* Targeting the jails in the group ``project_example_020``, in the playbook
+  ``pb-test.yml``:
 
-    * In the inventory plugin `ansible.builtin.constructed`_:
-
-      * Compose:
-
-        * The dictionary ``iocage_tags``.
-
-        * The variable ``ansible_host`` from the first item of the list
-          ``iocage_hooks``.
-
-      * Create inventory groups.
-
-* On the jails in the group ``project_example_020``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display the jails, groups, iocage tags, and selected variables.
+  * Display the jails, groups, iocage tags, and selected variables.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_inventory_iocage2`
 * Templates created in :ref:`example_202`
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD
+* The playbook ``pb-iocage-swarms-destroy.yml`` is used to destroy the jails
+  created in this example.
 
 .. seealso::
 
    * `Inventory aliases`_
    * `Set Jail Property`_
-   * Example :ref:`example_016`
+   * :ref:`example_016`
 
 Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 ansible.cfg
@@ -224,18 +217,18 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 .. hint::
 
    Run the command below to see the complete inventory::
 
-     shell> ansible-inventory -i hosts --list --yaml
+     (env) > ansible-inventory -i hosts --list --yaml
 
 Playbook pb-test.yml
 ^^^^^^^^^^^^^^^^^^^^

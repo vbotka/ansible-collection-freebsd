@@ -2,16 +2,16 @@
 PLAY [Create and start project jails.] *****************************************
 
 TASK [Setup: Get activated pool.] **********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Setup: Set iocage_mount and iocage_jails_absent] *************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [Create: Set iocage_jails_created] ****************************************
 ok: [iocage_05]
@@ -22,16 +22,16 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [Properties: Set notes.] **************************************************
-ok: [iocage_05] => (item=abe7ca4b db_1 alias=db_1 class=db,log-client vmm=iocage_05)
-ok: [iocage_06] => (item=aa1bc18b http_2 alias=http_2 class=http,log-client vmm=iocage_06)
-ok: [iocage_05] => (item=e0eb6483 logserv_1 alias=logserv_1 class=log-server vmm=iocage_05)
-ok: [iocage_06] => (item=0ddb732b db_2 alias=db_2 class=db,log-client vmm=iocage_06)
-ok: [iocage_05] => (item=2e0c2925 http_1 alias=http_1 class=http,log-client vmm=iocage_05)
-ok: [iocage_06] => (item=d94ac731 logserv_2 alias=logserv_2 class=log-server vmm=iocage_06)
+ok: [iocage_05] => (item=8fa53e64 http_1 alias=http_1 class=http,log-client vmm=iocage_05)
+ok: [iocage_06] => (item=e6d628b1 logserv_2 alias=logserv_2 class=log-server vmm=iocage_06)
+ok: [iocage_06] => (item=295b3961 http_2 alias=http_2 class=http,log-client vmm=iocage_06)
+ok: [iocage_05] => (item=f7688179 logserv_1 alias=logserv_1 class=log-server vmm=iocage_05)
+ok: [iocage_05] => (item=f9259b82 db_1 alias=db_1 class=db,log-client vmm=iocage_05)
+ok: [iocage_06] => (item=47639294 db_2 alias=db_2 class=db,log-client vmm=iocage_06)
 
 TASK [Start: Start created jails.] *********************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=7    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   

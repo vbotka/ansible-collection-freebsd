@@ -8,8 +8,12 @@
    :depth: 1
 
 .. index::
-   single: role vbotka.freebsd.iocage; Example 001
+   single: iocage; Example 001
    single: iocage install; Example 001
+   single: role vbotka.freebsd.iocage; Example 001
+   single: vbotka.freebsd.iocage; Example 001
+   single: freebsd_iocage_install; Example 001
+   single: freebsd_iocage_debug; Example 001
 
 Use case
 ^^^^^^^^
@@ -30,18 +34,16 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
 
-  * Use the playbook ``pb-iocage.yml`` and the `role vbotka.freebsd.iocage`_ to:
-
-    * Display variables.
-    * Install the `iocage package`_.
+  * Display variables.
+  * Install the `iocage package`_ on the managed nodes.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -49,7 +51,7 @@ Notes
 * Pass ``-l iocage_0X`` on the command line to limit the play to the managed node
   ``iocage_0X``.
 
-* Remove the limit ``-l iocage_0*`` to run the play on all managed nodes.
+* Remove the ``-l iocage_0X`` limit to run the play on all managed nodes.
 
 * By default, ``iocage`` installation is enabled:
   ``freebsd_iocage_install: true``.
@@ -124,4 +126,4 @@ Playbook output - Install iocage
 
 .. note::
 
-   This debug output shows the result of an already installed package.
+   This debug output shows the result of an already-installed package.

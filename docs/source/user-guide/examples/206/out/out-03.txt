@@ -13,8 +13,8 @@ ok: [iocage_06]
 TASK [Debug iocage_jails and iocage_jails_tags debug=true] *********************
 ok: [iocage_06] => 
     msg: |-
-        iocage_jails:      ['log_server_01', 'pkg_repo', 'repos', 'repos_devel', 'test_611']
-        iocage_jails_tags: ['log_server_01', 'pkg_repo', 'repos', 'repos_devel', 'test_611']
+        iocage_jails:      ['test_611']
+        iocage_jails_tags: ['test_611']
 
 TASK [Debug cmd_create debug=true] *********************************************
 ok: [iocage_06] => (item=sw_01) => 
@@ -34,6 +34,7 @@ ok: [iocage_06] =>
         -   ansible_facts:
                 discovered_interpreter_python: /usr/local/bin/python3.12
             ansible_loop_var: item
+            ansible_parsed: true
             changed: false
             changed_when_result: false
             cmd:
@@ -48,8 +49,8 @@ ok: [iocage_06] =>
             - dhcp=1
             - vnet=1
             - notes=vmm=iocage_06 class=test swarm=sw_01
-            delta: '0:00:00.958336'
-            end: '2026-10-20 10:20:08.721285'
+            delta: '0:00:00.551210'
+            end: '2026-12-27 12:10:08.327903'
             failed: false
             item:
                 key: sw_01
@@ -65,15 +66,15 @@ ok: [iocage_06] =>
                     vmm: iocage_06
             msg: ''
             rc: 0
-            start: '2026-10-20 10:20:07.762949'
+            start: '2026-12-27 12:10:07.776693'
             stderr: ''
             stderr_lines: []
             stdout: |-
-                01ed855e successfully created!
-                6bafd85a successfully created!
+                8153b1c0 successfully created!
+                403b4916 successfully created!
             stdout_lines:
-            - 01ed855e successfully created!
-            - 6bafd85a successfully created!
+            - 8153b1c0 successfully created!
+            - 403b4916 successfully created!
 
 TASK [Query inventory plugin.] *************************************************
 ok: [iocage_06 -> localhost]
@@ -87,14 +88,14 @@ ok: [iocage_06]
 TASK [Debug iocage_jails and iocage_jails_tags debug=true] *********************
 ok: [iocage_06] => 
     msg: |-
-        iocage_jails:         ['01ed855e', '6bafd85a', 'log_server_01', 'pkg_repo', 'repos', 'repos_devel', 'test_611']
-        iocage_jails_tags:    ['01ed855e', '6bafd85a', 'log_server_01', 'pkg_repo', 'repos', 'repos_devel', 'test_611']
-        iocage_jails_started: ['log_server_01', 'pkg_repo', 'repos', 'repos_devel', 'test_611']
+        iocage_jails:         ['403b4916', '8153b1c0', 'test_611']
+        iocage_jails_tags:    ['403b4916', '8153b1c0', 'test_611']
+        iocage_jails_started: ['test_611']
 
 TASK [Debug cmd_start debug=true] **********************************************
 ok: [iocage_06] => (item=sw_01) => 
     msg: |-
-        iocage start 6bafd85a 01ed855e
+        iocage start 8153b1c0 403b4916
 
 TASK [Start swarms.] ***********************************************************
 ok: [iocage_06] => (item=sw_01)
@@ -107,15 +108,16 @@ ok: [iocage_06] =>
         msg: All items completed
         results:
         -   ansible_loop_var: item
+            ansible_parsed: true
             changed: false
             changed_when_result: false
             cmd:
             - iocage
             - start
-            - 6bafd85a
-            - 01ed855e
-            delta: '0:00:06.205068'
-            end: '2026-10-20 10:20:19.523218'
+            - 8153b1c0
+            - 403b4916
+            delta: '0:00:07.409750'
+            end: '2026-12-27 12:10:17.443789'
             failed: false
             item:
                 key: sw_01
@@ -131,7 +133,7 @@ ok: [iocage_06] =>
                     vmm: iocage_06
             msg: ''
             rc: 0
-            start: '2026-10-20 10:20:13.318150'
+            start: '2026-12-27 12:10:10.034039'
             stderr: |-
                 No default gateway found for ipv6.
                 No default gateway found for ipv6.
@@ -139,39 +141,39 @@ ok: [iocage_06] =>
             - No default gateway found for ipv6.
             - No default gateway found for ipv6.
             stdout: |-
-                * Starting 6bafd85a
+                * Starting 8153b1c0
                   + Started OK
-                  + Using devfs_ruleset: 1005 (iocage generated default)
+                  + Using devfs_ruleset: 1001 (iocage generated default)
                   + Configuring VNET OK
                   + Using IP options: vnet
                   + Starting services OK
                   + Executing poststart OK
-                  + DHCP Address: 172.16.99.138/24
-                * Starting 01ed855e
+                  + DHCP Address: 172.16.99.115/24
+                * Starting 403b4916
                   + Started OK
-                  + Using devfs_ruleset: 1006 (iocage generated default)
+                  + Using devfs_ruleset: 1002 (iocage generated default)
                   + Configuring VNET OK
                   + Using IP options: vnet
                   + Starting services OK
                   + Executing poststart OK
-                  + DHCP Address: 172.16.99.163/24
+                  + DHCP Address: 172.16.99.144/24
             stdout_lines:
-            - '* Starting 6bafd85a'
+            - '* Starting 8153b1c0'
             - '  + Started OK'
-            - '  + Using devfs_ruleset: 1005 (iocage generated default)'
+            - '  + Using devfs_ruleset: 1001 (iocage generated default)'
             - '  + Configuring VNET OK'
             - '  + Using IP options: vnet'
             - '  + Starting services OK'
             - '  + Executing poststart OK'
-            - '  + DHCP Address: 172.16.99.138/24'
-            - '* Starting 01ed855e'
+            - '  + DHCP Address: 172.16.99.115/24'
+            - '* Starting 403b4916'
             - '  + Started OK'
-            - '  + Using devfs_ruleset: 1006 (iocage generated default)'
+            - '  + Using devfs_ruleset: 1002 (iocage generated default)'
             - '  + Configuring VNET OK'
             - '  + Using IP options: vnet'
             - '  + Starting services OK'
             - '  + Executing poststart OK'
-            - '  + DHCP Address: 172.16.99.163/24'
+            - '  + DHCP Address: 172.16.99.144/24'
 
 PLAY RECAP *********************************************************************
 iocage_06                  : ok=14   changed=0    unreachable=0    failed=0    skipped=8    rescued=0    ignored=0   

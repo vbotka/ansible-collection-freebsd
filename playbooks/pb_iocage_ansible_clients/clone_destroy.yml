@@ -40,6 +40,7 @@
     - name: Stop clones.
       register: out
       changed_when: false
+      failed_when: out.rc > 1
       ansible.builtin.command: >-
         iocage stop
         --force
@@ -51,8 +52,9 @@
         var: out
 
     - name: Destroy clones.
-      changed_when: false
       register: out
+      changed_when: false
+      failed_when: out.rc > 1
       ansible.builtin.command: >-
         iocage destroy
         --force
