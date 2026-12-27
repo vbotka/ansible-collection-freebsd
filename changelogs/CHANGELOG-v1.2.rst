@@ -15,7 +15,7 @@ FreeBSD 15.2 upgrade.
 Major Changes
 -------------
 * Role apache upgraded to 2.10.1
-* Role certificate upgraded to 2.10.0
+* Role certificate upgraded to 2.10.1
 * Role config_light upgraded to 2.10.1
 * Role custom_image upgraded to 2.10.0
 * Role dhcp upgraded to 2.10.0

@@ -1,6 +1,6 @@
 ---
 # certificate defaults
-certificate_role_version: 2.10.0
+certificate_role_version: 2.10.1
 
 certificate_install: true
 certificate_debug: false
@@ -29,7 +29,6 @@ certificate_private_dir: "{{ certificate_dir }}/private"
 certificate_private_owner: root
 
 # certificate default parameters
-certificate_default_backend: auto
 certificate_default_size: 4096
 certificate_default_type: RSA
 certificate_default_provider: selfsigned
