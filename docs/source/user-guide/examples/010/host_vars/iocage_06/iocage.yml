@@ -1,9 +1,9 @@
 fetch:
-  - 15.1-RELEASE
+  - 15.2-RELEASE
 
 basejails:
   ansible-test:
-    release: 15.1-RELEASE
+    release: 15.2-RELEASE
     properties:
       ip4_addr: 'vnet0|172.16.99.200/24'
 

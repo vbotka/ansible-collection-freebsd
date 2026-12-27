@@ -113,7 +113,7 @@ ok: [test-613] =>
         quota: none
         readbps: 'off'
         readiops: 'off'
-        release: 15.1-RELEASE-p1
+        release: 15.2-RELEASE
         reservation: none
         resolver: /etc/resolv.conf
         rlimits: 'off'

@@ -1,6 +1,6 @@
 basejails:
   ansible-test:
-    release: 15.1-RELEASE
+    release: 15.2-RELEASE
 
 clones:
   test_611:

@@ -8,13 +8,19 @@ TASK [Debug.] ******************************************************************
 ok: [iocage_05] => 
     ansible_local.iocage:
         jails: |-
-            +-----+-------------+------+-------+------+-----------------+-----------------------+-----+---------------+----------+
-            | JID |    NAME     | BOOT | STATE | TYPE |     RELEASE     |          IP4          | IP6 |   TEMPLATE    | BASEJAIL |
-            +=====+=============+======+=======+======+=================+=======================+=====+===============+==========+
-            | 1   | repos       | on   | up    | jail | 14.5-RELEASE-p1 | vnet0|172.16.95.21/24 | -   | ansible-repos | no       |
-            +-----+-------------+------+-------+------+-----------------+-----------------------+-----+---------------+----------+
-            | 2   | repos-devel | on   | up    | jail | 14.5-RELEASE-p1 | vnet0|172.16.95.22/24 | -   | ansible-repos | no       |
-            +-----+-------------+------+-------+------+-----------------+-----------------------+-----+---------------+----------+
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            | JID |   NAME   | BOOT | STATE | TYPE |     RELEASE     |          IP4          | IP6 |    TEMPLATE    | BASEJAIL |
+            +=====+==========+======+=======+======+=================+=======================+=====+================+==========+
+            | 23  | 788dc901 | off  | up    | jail | 14.5-RELEASE-p1 | epair0b|172.16.95.152 | -   | ansible-client | no       |
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            | 22  | 921bf6d1 | off  | up    | jail | 14.5-RELEASE-p1 | epair0b|172.16.95.149 | -   | ansible-client | no       |
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            | 21  | 96d2a371 | off  | up    | jail | 14.5-RELEASE-p1 | epair0b|172.16.95.148 | -   | ansible-client | no       |
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            | 24  | bbfe6f9e | off  | up    | jail | 14.5-RELEASE-p1 | epair0b|172.16.95.153 | -   | ansible-client | no       |
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
+            | 25  | ebfc9895 | off  | up    | jail | 14.5-RELEASE-p1 | epair0b|172.16.95.154 | -   | ansible-client | no       |
+            +-----+----------+------+-------+------+-----------------+-----------------------+-----+----------------+----------+
         plugins: |-
             +-----+------+------+-------+------+---------+-----+-----+----------+--------+---------+
             | JID | NAME | BOOT | STATE | TYPE | RELEASE | IP4 | IP6 | TEMPLATE | PORTAL | DOC_URL |
@@ -23,73 +29,94 @@ ok: [iocage_05] =>
         releases: |-
             14.5-RELEASE
         templates: |-
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | JID  |       NAME       | BOOT | STATE |   TYPE   |     RELEASE     |        IP4         | IP6 | TEMPLATE | BASEJAIL |
-            +======+==================+======+=======+==========+=================+====================+=====+==========+==========+
-            | None | ansible-apache   | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | None | ansible-client   | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | None | ansible-init     | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | None | ansible-nginx    | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | None | ansible-pkg-repo | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
-            | None | ansible-repos    | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
-            +------+------------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
+            +------+----------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
+            | JID  |      NAME      | BOOT | STATE |   TYPE   |     RELEASE     |        IP4         | IP6 | TEMPLATE | BASEJAIL |
+            +======+================+======+=======+==========+=================+====================+=====+==========+==========+
+            | None | ansible-client | off  | down  | template | 14.5-RELEASE-p1 | DHCP (not running) | -   | -        | no       |
+            +------+----------------+------+-------+----------+-----------------+--------------------+-----+----------+----------+
 
 TASK [Debug.] ******************************************************************
 ok: [iocage_05] => 
     ansible_local.iocage | vbotka.freebsd.iocage | to_yaml: |-
         jails:
-          repos:
+          788dc901:
             basejail: 'no'
-            boot: 'on'
-            ip4: 172.16.95.21
+            boot: 'off'
+            ip4: 172.16.95.152
             ip4_dict:
               ip4:
-              - {ifc: vnet0, ip: 172.16.95.21, mask: '24'}
+              - {ifc: epair0b, ip: 172.16.95.152, mask: '-'}
               msg: ''
             ip6: '-'
-            jid: '1'
-            name: repos
+            jid: '23'
+            name: 788dc901
             release: 14.5-RELEASE-p1
             state: up
-            template: ansible-repos
+            template: ansible-client
             type: jail
-          repos-devel:
+          921bf6d1:
             basejail: 'no'
-            boot: 'on'
-            ip4: 172.16.95.22
+            boot: 'off'
+            ip4: 172.16.95.149
             ip4_dict:
               ip4:
-              - {ifc: vnet0, ip: 172.16.95.22, mask: '24'}
+              - {ifc: epair0b, ip: 172.16.95.149, mask: '-'}
               msg: ''
             ip6: '-'
-            jid: '2'
-            name: repos-devel
+            jid: '22'
+            name: 921bf6d1
             release: 14.5-RELEASE-p1
             state: up
-            template: ansible-repos
+            template: ansible-client
+            type: jail
+          96d2a371:
+            basejail: 'no'
+            boot: 'off'
+            ip4: 172.16.95.148
+            ip4_dict:
+              ip4:
+              - {ifc: epair0b, ip: 172.16.95.148, mask: '-'}
+              msg: ''
+            ip6: '-'
+            jid: '21'
+            name: 96d2a371
+            release: 14.5-RELEASE-p1
+            state: up
+            template: ansible-client
+            type: jail
+          bbfe6f9e:
+            basejail: 'no'
+            boot: 'off'
+            ip4: 172.16.95.153
+            ip4_dict:
+              ip4:
+              - {ifc: epair0b, ip: 172.16.95.153, mask: '-'}
+              msg: ''
+            ip6: '-'
+            jid: '24'
+            name: bbfe6f9e
+            release: 14.5-RELEASE-p1
+            state: up
+            template: ansible-client
+            type: jail
+          ebfc9895:
+            basejail: 'no'
+            boot: 'off'
+            ip4: 172.16.95.154
+            ip4_dict:
+              ip4:
+              - {ifc: epair0b, ip: 172.16.95.154, mask: '-'}
+              msg: ''
+            ip6: '-'
+            jid: '25'
+            name: ebfc9895
+            release: 14.5-RELEASE-p1
+            state: up
+            template: ansible-client
             type: jail
         plugins: {}
         releases: [14.5-RELEASE]
         templates:
-          ansible-apache:
-            basejail: 'no'
-            boot: 'off'
-            ip4: '-'
-            ip4_dict:
-              ip4: []
-              msg: DHCP (not running)
-            ip6: '-'
-            jid: None
-            name: ansible-apache
-            release: 14.5-RELEASE-p1
-            state: down
-            template: '-'
-            type: template
           ansible-client:
             basejail: 'no'
             boot: 'off'
@@ -100,62 +127,6 @@ ok: [iocage_05] =>
             ip6: '-'
             jid: None
             name: ansible-client
-            release: 14.5-RELEASE-p1
-            state: down
-            template: '-'
-            type: template
-          ansible-init:
-            basejail: 'no'
-            boot: 'off'
-            ip4: '-'
-            ip4_dict:
-              ip4: []
-              msg: DHCP (not running)
-            ip6: '-'
-            jid: None
-            name: ansible-init
-            release: 14.5-RELEASE-p1
-            state: down
-            template: '-'
-            type: template
-          ansible-nginx:
-            basejail: 'no'
-            boot: 'off'
-            ip4: '-'
-            ip4_dict:
-              ip4: []
-              msg: DHCP (not running)
-            ip6: '-'
-            jid: None
-            name: ansible-nginx
-            release: 14.5-RELEASE-p1
-            state: down
-            template: '-'
-            type: template
-          ansible-pkg-repo:
-            basejail: 'no'
-            boot: 'off'
-            ip4: '-'
-            ip4_dict:
-              ip4: []
-              msg: DHCP (not running)
-            ip6: '-'
-            jid: None
-            name: ansible-pkg-repo
-            release: 14.5-RELEASE-p1
-            state: down
-            template: '-'
-            type: template
-          ansible-repos:
-            basejail: 'no'
-            boot: 'off'
-            ip4: '-'
-            ip4_dict:
-              ip4: []
-              msg: DHCP (not running)
-            ip6: '-'
-            jid: None
-            name: ansible-repos
             release: 14.5-RELEASE-p1
             state: down
             template: '-'

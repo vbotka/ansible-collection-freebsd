@@ -1,6 +1,6 @@
 fit_templates:
   ansible-syslogng-server:
-    release: 15.1-RELEASE
+    release: 15.2-RELEASE
     # pkglist: /tmp/ansible/ansible-syslogng-server/pkgs-logserver.json
     pkg_conf: "{{ fit_pkg_conf | dict2items }}"
     pkg: [lnav, sudo, syslog-ng, python312, python, python3]
@@ -14,7 +14,7 @@ fit_templates:
       vnet: 1
       notes: '"vmm={{ inventory_hostname }} alias=ansible_syslogng_server"'
   ansible-syslogng-client:
-    release: 15.1-RELEASE
+    release: 15.2-RELEASE
     # pkglist: /tmp/ansible/ansible-syslogng-client/pkgs-logclient.json
     pkg_conf: "{{ fit_pkg_conf | dict2items }}"
     pkg: [sudo, syslog-ng, python312, python, python3]

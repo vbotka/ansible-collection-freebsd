@@ -7,6 +7,7 @@
       FreeBSD:
         '14.5': FreeBSD
         '15.1': FreeBSD-ports
+        '15.2': FreeBSD-ports
     version: "{{ ansible_facts.distribution_version }}"
     
   tasks:

@@ -2,34 +2,34 @@
 PLAY [Test jails in project_example_020] ***************************************
 
 TASK [debug] *******************************************************************
-ok: [db_p1] => 
+ok: [www_p3] => 
     msg: |-
         inv        id  hostuuid  ansible_host    iocage_tags
         ----------------------------------------------------------------------------------------------------------------
-        db_p1      14  5ef504a8  172.16.95.191   {alias: db_p1, project: example_020, swarm: db_prod, vmm: iocage_05}
-        db_p2      15  be38ce0d  172.16.95.192   {alias: db_p2, project: example_020, swarm: db_prod, vmm: iocage_05}
-        www_p2     12  293cbad4  172.16.95.189   {alias: www_p2, project: example_020, swarm: www_prod, vmm: iocage_05}
-        www_p1     11  e93af1a1  172.16.95.137   {alias: www_p1, project: example_020, swarm: www_prod, vmm: iocage_05}
-        www_p3     13  72d13ef7  172.16.95.190   {alias: www_p3, project: example_020, swarm: www_prod, vmm: iocage_05}
-        www_d1     11  cb41c21b  172.16.99.149   {alias: www_d1, project: example_020, swarm: www_devel, vmm: iocage_06}
-        db_d1      14  61a11aae  172.16.99.134   {alias: db_d1, project: example_020, swarm: db_devel, vmm: iocage_06}
-        www_d3     13  92275ac2  172.16.99.145   {alias: www_d3, project: example_020, swarm: www_devel, vmm: iocage_06}
-        db_d2      15  230935f6  172.16.99.151   {alias: db_d2, project: example_020, swarm: db_devel, vmm: iocage_06}
-        www_d2     12  ce071046  172.16.99.137   {alias: www_d2, project: example_020, swarm: www_devel, vmm: iocage_06}
+        www_p3     23  788dc901  172.16.95.152   {alias: www_p3, project: example_020, swarm: www_prod, vmm: iocage_05}
+        db_p2      25  ebfc9895  172.16.95.154   {alias: db_p2, project: example_020, swarm: db_prod, vmm: iocage_05}
+        db_p1      24  bbfe6f9e  172.16.95.153   {alias: db_p1, project: example_020, swarm: db_prod, vmm: iocage_05}
+        www_p1     21  96d2a371  172.16.95.148   {alias: www_p1, project: example_020, swarm: www_prod, vmm: iocage_05}
+        www_p2     22  921bf6d1  172.16.95.149   {alias: www_p2, project: example_020, swarm: www_prod, vmm: iocage_05}
+        www_d2     22  6d3ad23b  172.16.99.125   {alias: www_d2, project: example_020, swarm: www_devel, vmm: iocage_06}
+        www_d3     23  3336b24d  172.16.99.126   {alias: www_d3, project: example_020, swarm: www_devel, vmm: iocage_06}
+        www_d1     21  5e48cd96  172.16.99.124   {alias: www_d1, project: example_020, swarm: www_devel, vmm: iocage_06}
+        db_d1      24  ff6e75e5  172.16.99.127   {alias: db_d1, project: example_020, swarm: db_devel, vmm: iocage_06}
+        db_d2      25  8a0b5761  172.16.99.128   {alias: db_d2, project: example_020, swarm: db_devel, vmm: iocage_06}
 
 TASK [debug] *******************************************************************
-ok: [db_p1] => 
+ok: [www_p3] => 
     msg: |-
-        all: ['repos', 'db_p1', 'db_p2', 'www_p2', 'repos_devel', 'www_p1', 'www_p3', 'www_d1', 'db_d1', 'www_d3', 'db_d2', 'www_d2']
+        all: ['www_p3', 'db_p2', 'db_p1', 'www_p1', 'www_p2', 'www_d2', 'www_d3', 'www_d1', 'db_d1', 'db_d2']
         ungrouped: []
-        vmm_iocage_06: ['repos', 'repos_devel', 'www_d1', 'db_d1', 'www_d3', 'db_d2', 'www_d2']
-        vmm_iocage_05: ['db_p1', 'db_p2', 'www_p2', 'www_p1', 'www_p3']
-        project_example_020: ['db_p1', 'db_p2', 'www_p2', 'www_p1', 'www_p3', 'www_d1', 'db_d1', 'www_d3', 'db_d2', 'www_d2']
-        swarm_db_prod: ['db_p1', 'db_p2']
-        swarm_www_prod: ['www_p2', 'www_p1', 'www_p3']
-        swarm_www_devel: ['www_d1', 'www_d3', 'www_d2']
+        vmm_iocage_05: ['www_p3', 'db_p2', 'db_p1', 'www_p1', 'www_p2']
+        project_example_020: ['www_p3', 'db_p2', 'db_p1', 'www_p1', 'www_p2', 'www_d2', 'www_d3', 'www_d1', 'db_d1', 'db_d2']
+        swarm_www_prod: ['www_p3', 'www_p1', 'www_p2']
+        swarm_db_prod: ['db_p2', 'db_p1']
+        vmm_iocage_06: ['www_d2', 'www_d3', 'www_d1', 'db_d1', 'db_d2']
+        swarm_www_devel: ['www_d2', 'www_d3', 'www_d1']
         swarm_db_devel: ['db_d1', 'db_d2']
 
 PLAY RECAP *********************************************************************
-db_p1                      : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+www_p3                     : ok=2    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

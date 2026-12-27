@@ -4,11 +4,11 @@ PLAY [iocage] ******************************************************************
 TASK [Gathering Facts] *********************************************************
 ok: [iocage_06]
 
-TASK [vbotka.freebsd_iocage : Debug iocage freebsd_iocage_debug=true] **********
+TASK [vbotka.freebsd.iocage : Debug iocage freebsd_iocage_debug=true] **********
 ok: [iocage_06] => 
     msg: |-
         freebsd_iocage_role_version: 1.5.0
-        ansible_role_name: vbotka.freebsd_iocage
+        ansible_role_name: vbotka.freebsd.iocage
 
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD

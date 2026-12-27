@@ -8,6 +8,11 @@ if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
     ansible-playbook -i hosts -i iocage.ini -e debug=false -e dry_run=false pb-iocage-swarms-destroy.yml
 fi
 
+# Create templates in example 202.
+if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
+    (cd ../202 && cp files/pk_admins.txt.orig files/pk_admins.txt && ansible-playbook -i iocage.ini vbotka.freebsd.pb_iocage_template.yml && cp files/pk_admins.txt.san files/pk_admins.txt)
+fi
+
 # Templates.
 ssh admin@iocage_05 sudo iocage list -lt | tee out/out-01.txt
 ssh admin@iocage_06 sudo iocage list -lt | tee out/out-02.txt

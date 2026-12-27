@@ -8,10 +8,8 @@
   |  |--test-611
   |  |--test-612
   |  |--test-613
-  |--@distro_15_1_RELEASE_p1:
+  |--@distro_15_2_RELEASE:
   |  |--ansible-test
-  |  |--repos
-  |  |--repos-devel
   |  |--test-611
   |  |--test-612
   |  |--test-613
@@ -25,14 +23,9 @@
   |  |--test-613
   |--@vmm_iocage_06:
   |  |--ansible-test
-  |  |--repos
-  |  |--repos-devel
   |  |--test-611
   |  |--test-612
   |  |--test-613
-  |--@state_up:
-  |  |--repos
-  |  |--repos-devel
   |--@test:
   |  |--test-511
   |  |--test-512

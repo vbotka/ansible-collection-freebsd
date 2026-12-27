@@ -4,10 +4,10 @@ PLAY [iocage] ******************************************************************
 TASK [Gathering Facts] *********************************************************
 ok: [iocage_06]
 
-TASK [vbotka.freebsd_iocage : Pkg: Install iocage packages.] *******************
+TASK [vbotka.freebsd.iocage : Pkg: Install iocage packages.] *******************
 ok: [iocage_06]
 
-TASK [vbotka.freebsd_iocage : Pkg: Debug Install iocage packages freebsd_iocage_debug=true] ***
+TASK [vbotka.freebsd.iocage : Pkg: Debug Install iocage packages freebsd_iocage_debug=true] ***
 ok: [iocage_06] => 
     result:
         ansible_parsed: true

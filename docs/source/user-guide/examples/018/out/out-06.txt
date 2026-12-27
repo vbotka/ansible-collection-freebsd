@@ -3,13 +3,13 @@ PLAY [Start jails in example 018.] *********************************************
 
 TASK [debug] *******************************************************************
 ok: [iocage_05] => 
-    msg: iocage start bd017db3 3ee44082 daef6266
+    msg: iocage start 1b3e4096 299f6cdb 8ac74be7
 ok: [iocage_06] => 
-    msg: iocage start 68b89745 5e50e6b1 2e5ede60
+    msg: iocage start c3f94cb1 b48c4a4e ea3effbb
 
 TASK [command] *****************************************************************
-changed: [iocage_05]
 changed: [iocage_06]
+changed: [iocage_05]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

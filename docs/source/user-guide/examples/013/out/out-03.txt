@@ -18,14 +18,9 @@
   |  |--test-613
   |--@vmm_iocage_06:
   |  |--ansible-test
-  |  |--repos
-  |  |--repos-devel
   |  |--test-611
   |  |--test-612
   |  |--test-613
-  |--@state_up:
-  |  |--repos
-  |  |--repos-devel
   |--@test:
   |  |--test-511
   |  |--test-512

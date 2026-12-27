@@ -2,26 +2,26 @@
 PLAY [Test region EU.] *********************************************************
 
 TASK [debug] *******************************************************************
-ok: [test_613] => 
+ok: [test_611] => 
     msg: |-
         inv        id  ansible_host     release          state  region
         --------------------------------------------------------------
-        test_613   6   172.16.99.154    15.1-RELEASE-p1  up     EU
-        test_612   5   172.16.99.133    15.1-RELEASE-p1  up     EU
-        test_611   4   172.16.99.152    15.1-RELEASE-p1  up     EU
+        test_611   17  172.16.99.122    15.2-RELEASE     up     EU
+        test_613   16  172.16.99.121    15.2-RELEASE     up     EU
+        test_612   18  172.16.99.123    15.2-RELEASE     up     EU
 
 PLAY [Test region US.] *********************************************************
 
 TASK [debug] *******************************************************************
-ok: [test_511] => 
+ok: [test_512] => 
     msg: |-
         inv        id  ansible_host     release          state  region
         --------------------------------------------------------------
-        test_511   5   172.16.95.194    14.5-RELEASE-p1  up     US
-        test_512   4   172.16.95.193    14.5-RELEASE-p1  up     US
-        test_513   6   172.16.95.195    14.5-RELEASE-p1  up     US
+        test_512   16  172.16.95.147    14.5-RELEASE-p1  up     US
+        test_513   17  172.16.95.150    14.5-RELEASE-p1  up     US
+        test_511   18  172.16.95.151    14.5-RELEASE-p1  up     US
 
 PLAY RECAP *********************************************************************
-test_511                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-test_613                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+test_512                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+test_611                   : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
