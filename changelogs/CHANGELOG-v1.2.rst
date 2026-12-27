@@ -34,14 +34,13 @@ Minor Changes
 --------------
 * Docs. UG update examples 400,
 
-
 Bugfixes
 --------
 * Docs. UG fix links.
 
-
 Breaking Changes
 ----------------
+* requires_ansible: '>=2.19.0'
 
 Porting Guide
 -------------
