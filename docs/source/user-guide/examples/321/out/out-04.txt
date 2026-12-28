@@ -2,24 +2,22 @@ Updating FreeBSD-ports repository catalogue...
 Fetching meta.conf: . done
 Fetching data: .......... done
 Processing entries: .......... done
-FreeBSD-ports repository update completed. 38334 packages processed.
+FreeBSD-ports repository update completed. 38365 packages processed.
+Fetching files: .......... done
+Compressing files: .......... done
 Updating FreeBSD-ports-kmods repository catalogue...
 Fetching meta.conf: . done
 Fetching data: ...... done
 Processing entries: .......... done
-FreeBSD-ports-kmods repository update completed. 295 packages processed.
-Updating FreeBSD-base repository catalogue...
-Fetching meta.conf: . done
-Fetching data: .......... done
-Processing entries: .......... done
-FreeBSD-base repository update completed. 509 packages processed.
+FreeBSD-ports-kmods repository update completed. 287 packages processed.
 Updating build repository catalogue...
 Fetching meta.conf: . done
-Fetching data: ........ done
-build repository is up to date.
+Fetching data: ...... done
+Processing entries: .......... done
+build repository update completed. 103 packages processed.
 Updating local repository catalogue...
 Fetching meta.conf: . done
 Fetching data: .......... done
 Processing entries: .......... done
-local repository update completed. 749 packages processed.
+local repository update completed. 317 packages processed.
 All repositories are up to date.

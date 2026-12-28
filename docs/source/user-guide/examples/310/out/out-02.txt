@@ -1,35 +1,27 @@
 @all:
   |--@ungrouped:
   |--@state_up:
-  |  |--79075158
-  |  |--e94e49a9
-  |  |--27df792f
-  |  |--234c28c9
-  |  |--d9eedd0b
-  |  |--fb67d94a
-  |  |--repos
-  |  |--repos_devel
-  |  |--pkg_repo
-  |  |--log_server_01
+  |  |--bd24236f
+  |  |--c21cde56
+  |  |--c92ff053
+  |  |--910ee344
+  |  |--ed945be6
+  |  |--49d4b32c
   |--@vmm_iocage_05:
-  |  |--79075158
-  |  |--e94e49a9
-  |  |--27df792f
+  |  |--bd24236f
+  |  |--c21cde56
+  |  |--c92ff053
   |--@swarm_sw_01:
-  |  |--79075158
-  |  |--e94e49a9
-  |  |--27df792f
-  |  |--234c28c9
-  |  |--d9eedd0b
-  |  |--fb67d94a
+  |  |--bd24236f
+  |  |--c21cde56
+  |  |--c92ff053
+  |  |--910ee344
+  |  |--ed945be6
+  |  |--49d4b32c
   |--@vmm_iocage_06:
-  |  |--234c28c9
-  |  |--d9eedd0b
-  |  |--fb67d94a
-  |  |--repos
-  |  |--repos_devel
-  |  |--pkg_repo
-  |  |--log_server_01
+  |  |--910ee344
+  |  |--ed945be6
+  |  |--49d4b32c
   |--@iocage:
   |  |--iocage_05
   |  |--iocage_06

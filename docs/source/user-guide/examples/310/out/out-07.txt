@@ -2,69 +2,69 @@
 PLAY [Install packages in jails.] **********************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [d9eedd0b]
-ok: [79075158]
-ok: [e94e49a9]
-ok: [234c28c9]
-ok: [27df792f]
-ok: [fb67d94a]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [bd24236f]
+ok: [c92ff053]
+ok: [49d4b32c]
+ok: [c21cde56]
 
 TASK [vbotka.freebsd.postinstall : Packages: Set _fp_pkg_enabled and _fp_pkg_dict for amd64] ***
-ok: [79075158]
-ok: [234c28c9]
-ok: [d9eedd0b]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [fb67d94a]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [910ee344]
+ok: [bd24236f]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Assert all items in _fp_pkg_enabled are available in _fp_pkg_dict] ***
-ok: [79075158]
-ok: [e94e49a9]
-ok: [d9eedd0b]
-ok: [27df792f]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [c92ff053]
+ok: [c21cde56]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Assert freebsd_install_method in [packages, ports]] ***
-ok: [79075158]
-ok: [27df792f]
-ok: [e94e49a9]
-ok: [234c28c9]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [c21cde56]
+ok: [ed945be6]
+ok: [c92ff053]
+ok: [910ee344]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Installation by pkgng required when fp_install_delegate] ***
-ok: [e94e49a9]
-ok: [234c28c9]
-ok: [79075158]
-ok: [27df792f]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Required variable fp_pkg_jail when fp_install_delegate] ***
-ok: [27df792f]
-ok: [79075158]
-ok: [e94e49a9]
-ok: [d9eedd0b]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [c21cde56]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [c92ff053]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Install packages] *****************
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/postinstall/tasks/packages-install.yml for 79075158, e94e49a9, 27df792f, 234c28c9, d9eedd0b, fb67d94a => (item=custom)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/postinstall/tasks/packages-install.yml for bd24236f, c21cde56, c92ff053, 910ee344, ed945be6, 49d4b32c => (item=custom)
 
 TASK [vbotka.freebsd.postinstall : Packages-install: Install packages list custom] ***
-ok: [234c28c9 -> iocage_06]
-ok: [d9eedd0b -> iocage_06]
-ok: [27df792f -> iocage_05]
-ok: [e94e49a9 -> iocage_05]
-ok: [79075158 -> iocage_05]
-ok: [fb67d94a -> iocage_06]
+ok: [ed945be6 -> iocage_06]
+ok: [910ee344 -> iocage_06]
+ok: [c21cde56 -> iocage_05]
+ok: [49d4b32c -> iocage_06]
+ok: [bd24236f -> iocage_05]
+ok: [c92ff053 -> iocage_05]
 
 PLAY RECAP *********************************************************************
-234c28c9                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
-27df792f                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
-79075158                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
-d9eedd0b                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
-e94e49a9                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
-fb67d94a                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+49d4b32c                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+910ee344                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+bd24236f                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+c21cde56                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+c92ff053                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
+ed945be6                   : ok=8    changed=0    unreachable=0    failed=0    skipped=5    rescued=0    ignored=0   
 

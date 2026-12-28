@@ -11,7 +11,10 @@
    single: postinstall; Example 310
    single: vbotka.freebsd.postinstall; Example 310
    single: role vbotka.freebsd.postinstall; Example 310
+   single: inventory ansible.builtin.constructed; Example 310
+   single: connection vbotka.freebsd.jailexec; Example 310
    single: audit ansible client; Example 310
+   single: display_ok_hosts; Example 310
    single: display_skipped_hosts; Example 310
    single: act_pkg; Example 310
    single: module community.general.pkgng; Example 310
@@ -23,7 +26,7 @@ Use case
 
 Use the role `vbotka.freebsd.postinstall`_ to audit the basic configuration of
 Ansible clients. The role is idempotent. A successful result means no changes
-are reported. Use the template ``ansible-client`` created in the example
+are reported. Use the template ``ansible-client`` created in
 :ref:`example_202`.
 
 Tree
@@ -53,36 +56,31 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook :ref:`ug_pb-iocage-ansible-clients`:
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`:
+  * Create ``swarm`` from the template ``ansible-client``.
+  * Start the jails.
 
-    * Create ``swarm`` from the template ``ansible-client``.
-    * Start the jails.
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_:
 
-  * In the inventory plugin :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>`:
+  * Create variables for the connection plugin
+    :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`.
+  * Create inventory groups.
 
-    * Create variables for the connection plugin :ref:`vbotka.freebsd.jailexec
-      <ug_connection_jailexec>`.
+* Targeting the created jails in the group ``swarm_sw_01``:
 
-    * Create inventory groups.
-
-* On all created jails in the group ``swarm_sw_01``:
-
-  * In the playbook ``pb-test-01.yml``, test the role
+  * In the playbook ``pb-test-01.yml``, test that the role
     `vbotka.freebsd.postinstall`_ does nothing by default.
-
   * In the playbook ``pb-test-02.yml``, install packages using the module
     `community.general.pkgng`_.
-
-  * In the playbook ``pb-test-03.yml``, install packages by importing tasks from
-    the role `vbotka.freebsd.postinstall`_.
-
+  * In the playbook ``pb-test-03.yml``, install packages by importing tasks
+    from the role `vbotka.freebsd.postinstall`_.
   * In the playbook ``pb-test-01.yml``, use the role
     `vbotka.freebsd.postinstall`_ to:
 
     * Install packages.
-    * Create user.
+    * Create a user.
     * Configure public keys.
     * Configure sudo.
     * Configure dhclient.
@@ -95,8 +93,8 @@ Requirements
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Template ``ansible-client`` created in :ref:`example_202`.
-* Root privileges on the managed nodes.
+* Template ``ansible-client`` created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -107,8 +105,8 @@ Notes
 
     jail: "{{ iocage_jid }}"
 
-* The below plays run inside the jails. The inventory ``iocage.ini`` is needed
-  when a task is delegated to an iocage host.
+* The ``pb-test-*.yml`` plays target the jails. The inventory ``iocage.ini`` is
+  needed when a task is delegated to an iocage host.
 
 * The public key in ``files/pk_admins.txt`` has been sanitized.
 
@@ -181,18 +179,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts -i iocage.ini --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test-01.yml
@@ -223,8 +221,8 @@ Use the module `community.general.pkgng`_ to demonstrate installation in a jail.
 Playbook output - Install packages by community.general.pkgng
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The inventory ``iocage.ini`` is needed to delegate the task ``Install packages``
-tasks.
+The inventory ``iocage.ini`` is needed to delegate the ``Install packages``
+task.
 
 .. code-block:: console
 
@@ -260,7 +258,7 @@ Playbook output - Install packages by importing tasks packages.yml
 
        (env) > ansible-playbook -i hosts -i iocage.ini \
                                 -t fp_packages -e fp_install=true \
-                                pb-test-03.yml
+                                pb-test-01.yml
 
    * If the role ``vbotka.freebsd_postinstall`` is installed, try using it::
 
@@ -274,8 +272,8 @@ Playbook output - Install packages by importing tasks packages.yml
 Troubleshooting
 ^^^^^^^^^^^^^^^
 
-Test the configuration step by step. Run the below plays with the options
-``--check --diff`` first.
+Test the configuration step by step. Run the plays below with ``--check --diff``
+first.
 
 * Install packages::
 
@@ -330,10 +328,10 @@ Optionally, disable the `display_ok_hosts`_ option:
 .. code-block:: console
 
    (env) > ANSIBLE_DISPLAY_OK_HOSTS=false \
-          ansible-playbook -i hosts -i iocage.ini \
-                           -t fp_packages,fp_users,fp_authorized_key,fp_sudoers,fp_dhclient_hooks \
-                           -e @extra-vars.yml \
-                           pb-test-01.yml
+           ansible-playbook -i hosts -i iocage.ini \
+                            -t fp_packages,fp_users,fp_authorized_key,fp_sudoers,fp_dhclient_hooks \
+                            -e @extra-vars.yml \
+                            pb-test-01.yml
 
 .. literalinclude:: out/out-09.txt
    :language: yaml+jinja

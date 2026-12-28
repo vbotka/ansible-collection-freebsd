@@ -312,6 +312,7 @@
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
+.. _pkg.conf(5): https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
 .. _pkg-origin: https://man.freebsd.org/cgi/man.cgi?query=pkg-install
 .. _postinstall default variables: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/guide-variables.html
 .. _postinstall: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/

@@ -2,13 +2,13 @@
 PLAY [Test role vbotka.freebsd.packages] ***************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [log_server_01]
+ok: [test-611]
 
 TASK [vbotka.freebsd.packages : Vars: Set the lists for amd64] *****************
-ok: [log_server_01]
+ok: [test-611]
 
 TASK [vbotka.freebsd.packages : Vars: Debug pkg_debug=true] ********************
-ok: [log_server_01] => 
+ok: [test-611] => 
     msg: |-
         ansible_facts.architecture: amd64
         pkg_dict:
@@ -26,18 +26,18 @@ ok: [log_server_01] =>
           []
 
 TASK [vbotka.freebsd.packages : Debug pkg_debug=true] **************************
-ok: [log_server_01] => 
+ok: [test-611] => 
     msg: |-
-        pkg_role_version: 2.9.9
+        pkg_role_version: 2.10.0
         pkg_version_community_general: 9.3.0
 
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.14
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         freebsd_install_method: packages
         freebsd_install_retries: 3
@@ -71,7 +71,7 @@ ok: [log_server_01] =>
         pkg_cached: True
         pkg_chroot: UNDEFINED
         pkg_ignore_osver: UNDEFINED
-        pkg_jail: 1
+        pkg_jail: 8
         pkg_pkgsite: UNDEFINED
         pkg_rootdir: UNDEFINED
         pkg_state: UNDEFINED
@@ -106,5 +106,5 @@ ok: [log_server_01] =>
           []
 
 PLAY RECAP *********************************************************************
-log_server_01              : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+test-611                   : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

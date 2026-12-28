@@ -12,13 +12,20 @@
    single: bridge; Example 360
    single: role vbotka.freebsd.network; Example 360
    single: vbotka.freebsd.network; Example 360
+   single: role vbotka.freebsd.postinstall; Example 360
+   single: vbotka.freebsd.postinstall; Example 360
    single: /boot/loader.conf; Example 360
+   single: if_bridge_load; Example 360
+   single: fn_cloned_interfaces; Example 360
+   single: fn_ifconfig_bridge0; Example 360
+   single: pb-loader.yml; Example 360
+   single: pb-network.yml; Example 360
 
 Use case
 ^^^^^^^^
 
 Use the roles `vbotka.freebsd.postinstall`_ and `vbotka.freebsd.network`_ to
-configure ``bridges``.
+configure network bridges.
 
 Tree
 ^^^^
@@ -44,21 +51,34 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook ``pb-loader.yml``, configure kernel parameters.
+  * In the playbook ``pb-loader.yml``, import ``loader`` from the role
+    `vbotka.freebsd.postinstall`_ to configure ``if_bridge_load`` in
+    ``/boot/loader.conf``.
 
-  * In the playbook ``pb-network.yml``, configure network parameters.
+  * In the playbook ``pb-network.yml``, use the role
+    `vbotka.freebsd.network`_ to configure ``bridge0`` in ``/etc/rc.conf``
+    and bring up the bridge interface.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.network`_
 * Role `vbotka.freebsd.postinstall`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* Importing ``tasks_from: loader`` in ``pb-loader.yml`` runs only the
+  ``/boot/loader.conf`` tasks from `vbotka.freebsd.postinstall`_ without
+  executing the rest of the role.
+
+* Setting ``if_bridge_load="YES"`` in ``/boot/loader.conf`` ensures the
+  ``if_bridge`` kernel module is loaded at boot.
+
+* In ``host_vars/*/network.yml``, ``fn_debug: true`` enables role debug
+  output, and each host attaches its physical interface (``re0`` on
+  ``iocage_05``, ``em0`` on ``iocage_06``) to ``bridge0``.
 
 .. note::
 
@@ -138,11 +158,11 @@ Result
 ^^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# ifconfig bridge0
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# ifconfig bridge0
 
 .. note::

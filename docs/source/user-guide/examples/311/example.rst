@@ -12,16 +12,22 @@
    single: vbotka.freebsd.postinstall; Example 311
    single: role vbotka.freebsd.postinstall; Example 311
    single: git daemon; Example 311
+   single: git_daemon_directory; Example 311
+   single: git_daemon_enable; Example 311
    single: git_daemon_flags; Example 311
    single: git server; Example 311
+   single: fp_gitserver; Example 311
+   single: fp_git_daemon_enable; Example 311
+   single: fp_git_daemon_rcconf; Example 311
    single: module community.general.pkgng; Example 311
    single: community.general.pkgng; Example 311
+   single: pb.yml; Example 311
 
 Use case
 ^^^^^^^^
 
-Install ``git``. Use the role `vbotka.freebsd.postinstall`_ to
-configure and start `git_daemon`_.
+Install ``git``. Use the role `vbotka.freebsd.postinstall`_ to configure and
+start `git_daemon`_.
 
 Tree
 ^^^^
@@ -42,22 +48,28 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb.yml``:
 
-  * Install ``git``.
-
-  * Use the role `vbotka.freebsd.postinstall`_ to configure and start
-    `git_daemon`_.
+  * Install ``git`` using `community.general.pkgng`_.
+  * Import ``gitserver.yml`` from the role `vbotka.freebsd.postinstall`_ to
+    configure and start `git_daemon`_.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.postinstall`_
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* ``git_daemon`` is provided by the ``git`` package, which is installed before
+  importing ``gitserver.yml``.
+* Importing ``tasks_from: gitserver.yml`` runs only the Git server tasks from
+  `vbotka.freebsd.postinstall`_ without executing the rest of the role.
+* In ``host_vars``, ``fp_gitserver: true`` creates ``/usr/local/git``, and
+  ``fp_git_daemon_enable: true`` together with ``fp_git_daemon_rcconf``
+  configures ``git_daemon`` in ``/etc/rc.conf``.
 
 .. note::
 

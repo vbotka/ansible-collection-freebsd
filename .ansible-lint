@@ -7,8 +7,11 @@ skip_list:
   - schema[meta]
   - event-query[device-type]
 exclude_paths:
+  - .cache/
   - dest
   - docs
+  - roles/config_light/handlers/
+  - roles/config_light_2_10_1/handlers/
 
 # rulesdir:
 #   - $HOME/.ansible/ansible-lint-rules

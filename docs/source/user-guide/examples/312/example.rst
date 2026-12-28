@@ -14,6 +14,14 @@
    single: module vbotka.freebsd.cgetent; Example 312
    single: vbotka.freebsd.cgetent; Example 312
    single: cgetent; Example 312
+   single: haproxy; Example 312
+   single: /etc/login.conf; Example 312
+   single: fp_groups_conf; Example 312
+   single: fp_users_conf; Example 312
+   single: fp_login_conf; Example 312
+   single: fp_login_conf_update; Example 312
+   single: ansible_facts.cgetent; Example 312
+   single: pb.yml; Example 312
 
 Use case
 ^^^^^^^^
@@ -31,34 +39,42 @@ Tree
   .
   ├── ansible.cfg
   ├── group_vars
-  │   └── iocage
-  │       └── haproxy.yml
+  │   └── iocage
+  │       └── haproxy.yml
   ├── iocage.ini
   └── pb.yml
 
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb.yml``:
 
-  * Use the role `vbotka.freebsd.postinstall`_ and
-    module :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>` to:
-
-    * Add ``haproxy`` group.
-    * Add ``haproxy`` user.
-    * Add ``haproxy`` login class.
-
+  * Import ``groups`` and ``users`` from the role
+    `vbotka.freebsd.postinstall`_ to add the ``haproxy`` group and user.
+  * Use :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>` to read
+    ``/etc/login.conf`` into ``ansible_facts.cgetent``.
+  * Combine ``ansible_facts.cgetent`` with ``fp_login_conf_update`` to create
+    ``fp_login_conf``.
+  * Import ``login`` from the role `vbotka.freebsd.postinstall`_ to update
+    ``/etc/login.conf`` with the ``haproxy`` login class.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.postinstall`_
 * :ref:`ug_module_cgetent`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* Importing ``tasks_from: groups``, ``tasks_from: users``, and
+  ``tasks_from: login`` runs only those task groups from
+  `vbotka.freebsd.postinstall`_ without executing the rest of the role.
+* Reading ``/etc/login.conf`` into ``ansible_facts.cgetent`` and combining it
+  with ``fp_login_conf_update`` preserves all existing login classes when
+  ``login.conf-v2.j2`` regenerates ``/etc/login.conf``.
+* Pass ``-e debug=true`` to display the merged ``fp_login_conf`` dictionary.
 
 .. note::
 

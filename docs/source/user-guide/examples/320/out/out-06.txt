@@ -2,38 +2,26 @@
 PLAY [Test role vbotka.freebsd.packages] ***************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [pkg_repo]
-ok: [repos]
-ok: [repos_devel]
-ok: [log_server_01]
+ok: [test-511]
+ok: [test-611]
 
 TASK [vbotka.freebsd.packages : Vars: Set the lists for amd64] *****************
-ok: [pkg_repo]
-ok: [repos_devel]
-ok: [repos]
-ok: [log_server_01]
+ok: [test-611]
+ok: [test-511]
 
 TASK [vbotka.freebsd.packages : Sanity: Test collection community_general minimal version 9.3.0] ***
-ok: [pkg_repo]
-ok: [repos_devel]
-ok: [repos]
-ok: [log_server_01]
+ok: [test-611]
+ok: [test-511]
 
 TASK [vbotka.freebsd.packages : Sanity: Required variable pkg_jail when pkg_delegate] ***
-ok: [repos_devel]
-ok: [log_server_01]
-ok: [repos]
-ok: [pkg_repo]
+ok: [test-511]
+ok: [test-611]
 
 TASK [vbotka.freebsd.packages : Packages_install: Install list pkg_list] *******
-ok: [repos_devel -> iocage_06]
-ok: [repos -> iocage_06]
-ok: [pkg_repo -> iocage_06]
-ok: [log_server_01 -> iocage_06]
+ok: [test-511 -> iocage_05]
+ok: [test-611 -> iocage_06]
 
 PLAY RECAP *********************************************************************
-log_server_01              : ok=5    changed=0    unreachable=0    failed=0    skipped=51   rescued=0    ignored=0   
-pkg_repo                   : ok=5    changed=0    unreachable=0    failed=0    skipped=51   rescued=0    ignored=0   
-repos                      : ok=5    changed=0    unreachable=0    failed=0    skipped=52   rescued=0    ignored=0   
-repos_devel                : ok=5    changed=0    unreachable=0    failed=0    skipped=51   rescued=0    ignored=0   
+test-511                   : ok=5    changed=0    unreachable=0    failed=0    skipped=52   rescued=0    ignored=0   
+test-611                   : ok=5    changed=0    unreachable=0    failed=0    skipped=51   rescued=0    ignored=0   
 

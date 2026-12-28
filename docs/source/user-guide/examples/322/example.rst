@@ -9,13 +9,18 @@
 
 .. index::
    single: pkg repo; Example 322
+   single: pkg_fetch; Example 322
+   single: pkg_repos_conf; Example 322
    single: role vbotka.freebsd.packages; Example 322
    single: vbotka.freebsd.packages; Example 322
    single: role vbotka.freebsd.nginx; Example 322
    single: vbotka.freebsd.nginx; Example 322
+   single: Nginx; Example 322
    single: filter vbotka.freebsd.to_ucl; Example 322
    single: vbotka.freebsd.to_ucl; Example 322
    single: to_ucl; Example 322
+   single: pb-packages.yml; Example 322
+   single: pb-nginx.yml; Example 322
 
 Use case
 ^^^^^^^^
@@ -46,27 +51,41 @@ Synopsis
 
 * On the managed nodes:
 
-  * Fetch packages and configure a package repository. Use the role
-    `vbotka.freebsd.packages`_.
+  * In the playbook ``pb-packages.yml``, use the role `vbotka.freebsd.packages`_
+    (tags ``pkg_fetch`` and ``pkg_conf``) to fetch packages, create the package
+    repository under ``/usr/local/www/pkg``, and configure ``pkg`` repositories.
 
-  * Install and configure `Nginx`_ to publish the repository. Use the role
-    `vbotka.freebsd.nginx`_.
+  * In the playbook ``pb-nginx.yml``, use the role `vbotka.freebsd.nginx`_ to
+    install and configure `Nginx`_ with directory indexing enabled to publish
+    ``/usr/local/www/pkg``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.packages`_
 * `Role vbotka.freebsd.nginx`_
+* :ref:`ug_filter_to_ucl`
+* Python `ucl package`_ on the control node
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``pb-packages.yml``, ``-t pkg_fetch,pkg_conf`` fetches the packages in
+  ``pkg_fetch_list`` (``group_vars/all/fetch.yml``), creates the repository
+  metadata in ``/usr/local/www/pkg`` (``pkg_fetch_create_repo: true``), and uses
+  :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>` to write the repository files
+  under ``/usr/local/etc/pkg/repos/``.
+
+* ``group_vars/all/repos.yml`` configures the ``local`` repository URL as
+  ``http://pkg.example.com/${ABI}``, while ``group_vars/all/nginx.yml`` includes
+  ``localhost`` in ``server_name`` so the published directory can be tested via
+  ``http://localhost``.
 
 .. seealso::
 
-   * `man pkg`_
-   * `man pkg.conf`_
+   * man `pkg(8)`_
+   * man `pkg.conf(5)`_
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -114,6 +133,7 @@ Playbook output - Create repo and fetch packages
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:
 
 Playbook pb-nginx.yml
 ^^^^^^^^^^^^^^^^^^^^^
@@ -130,6 +150,7 @@ Playbook output - Configure Nginx
 
 .. literalinclude:: out/out-02.txt
    :language: yaml+jinja
+   :force:
 
 List repo
 ^^^^^^^^^

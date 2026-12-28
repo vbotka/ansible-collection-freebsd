@@ -11,7 +11,17 @@
    single: role vbotka.freebsd.packages; Example 320
    single: vbotka.freebsd.packages; Example 320
    single: audit ansible client; Example 320
+   single: display_ok_hosts; Example 320
    single: display_skipped_hosts; Example 320
+   single: module community.general.pkgng; Example 320
+   single: community.general.pkgng; Example 320
+   single: delegate_to; Example 320
+   single: pkg_jail; Example 320
+   single: pkg_delegate; Example 320
+   single: pkg_cached; Example 320
+   single: pkg_use_globs; Example 320
+   single: pkg_stat; Example 320
+   single: pkg_audit_enable; Example 320
 
 Use case
 ^^^^^^^^
@@ -45,35 +55,35 @@ Synopsis
 
   * In the playbook ``pb-pkg-update.yml``:
 
-    * Update FreeBSD repository catalogue (default `cached`_ = false).
+    * Update the FreeBSD repository catalogue (default `cached`_ ``= false``).
     * Upgrade the package ``ports-mgmt/pkg``.
 
-* In all running jails in the group ``state_up``:
+* Targeting all running jails in the group ``state_up``, in the playbook
+  ``pb-test.yml``, test the role `vbotka.freebsd.packages`_:
 
-  * In the playbook ``pb-test.yml``, test the role `vbotka.freebsd.packages`_:
-
-    * Display variables.
-    * Install packages.
-    * Audit installed packages.
+  * Display variables.
+  * Install packages.
+  * Audit installed packages.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.packages`_
-* Some running jails.
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Running jails
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* Jail names created by ``iocage`` do not work in the `jail
-  parameter`_ of the module `community.general.pkgng`_. Use the JID
-  instead::
+* Jail names created by ``iocage`` do not work in the `jail parameter`_ of the
+  module `community.general.pkgng`_. Use the JID instead::
 
     pkg_jail: "{{ iocage_jid }}"
 
-  The play ``pb-test.yml`` runs inside the jails. The inventory
-  ``iocage.ini`` is needed when a task is delegated to an iocage
-  host::
+  The play ``pb-test.yml`` runs inside the jails. The inventory ``iocage.ini``
+  is needed when a task is delegated to an iocage host::
 
     pkg_delegate: "{{ iocage_tags.vmm }}"
 
@@ -81,16 +91,15 @@ Notes
 
     pkg_use_globs: false
 
-  to specify packages in `pkg-origin`_ format::
+  to specify packages in `pkg-origin`_ format, for example::
 
     pkg_list:
       - security/sudo
       - lang/python312
       - ports-mgmt/pkg
 
-* The playbook ``pb-pkg-update.yml`` updates the
-  repositories. Afterwards, use the `cached`_ local package database
-  instead of fetching an updated one::
+* The playbook ``pb-pkg-update.yml`` updates the repositories. Afterwards, use
+  the `cached`_ local package database instead of fetching an updated one::
 
     pkg_cached: true
 
@@ -108,18 +117,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts -i iocage.ini --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 ansible.cfg
@@ -186,7 +195,7 @@ Limit the inventory to a single jail:
 
 .. code-block:: console
 
-   (env) > ansible-playbook -i hosts -l log_server_01 \
+   (env) > ansible-playbook -i hosts -l test-611 \
                             -t pkg_debug -e pkg_debug=true \
                             pb-test.yml
 
@@ -197,8 +206,8 @@ Limit the inventory to a single jail:
 Playbook output - Install packages
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The inventory ``iocage.ini`` is needed to delegate the ``Install list
-pkg_list`` task.
+The inventory ``iocage.ini`` is needed to delegate the ``Install list pkg_list``
+task.
 
 .. code-block:: console
 
@@ -217,7 +226,7 @@ Playbook output - Audit packages
 
 .. code-block:: console
 
-   (env) > ansible-playbook -i hosts -l log_server_01 \
+   (env) > ansible-playbook -i hosts -l test-611 \
                             -t pkg_stat \
                             -e pkg_stat=true -e pkg_audit_enable=true -e pkg_debug=true \
                             pb-test.yml

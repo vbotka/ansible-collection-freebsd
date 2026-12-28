@@ -2,8 +2,8 @@
 PLAY [Create haproxy user, group, and login class.] ****************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.postinstall : Groups: Manage groups] **********************
 ok: [iocage_06] => (item={'gid': 604, 'name': 'haproxy'})
@@ -14,8 +14,8 @@ ok: [iocage_06] => (item=(censored due to no_log))
 ok: [iocage_05] => (item=(censored due to no_log))
 
 TASK [Get current /etc/login.conf] *********************************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.postinstall : Login: Create /etc/login.conf] **************
 changed: [iocage_06]

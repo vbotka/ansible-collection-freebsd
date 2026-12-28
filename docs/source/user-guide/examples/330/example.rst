@@ -9,19 +9,21 @@
 
 .. index::
    single: clones; Example 330
+   single: base jails; Example 330
    single: runner; Example 330
    single: tasks runner.yml; Example 330
    single: role vbotka.freebsd.iocage; Example 330
-.. single: variable freebsd_iocage_runner_cmd; Example 330
-.. single: freebsd_iocage_runner_cmd; Example 330
-.. single: variable freebsd_iocage_runner_exec; Example 330
-.. single: freebsd_iocage_runner_exec; Example 330
-.. single: variable freebsd_iocage_runner_env; Example 330
-.. single: freebsd_iocage_runner_env; Example 330
-.. single: variable freebsd_iocage_runner_fatal; Example 330
-.. single: freebsd_iocage_runner_fatal; Example 330
+   single: variable freebsd_iocage_runner_cmd; Example 330
+   single: freebsd_iocage_runner_cmd; Example 330
+   single: variable freebsd_iocage_runner_exec; Example 330
+   single: freebsd_iocage_runner_exec; Example 330
+   single: variable freebsd_iocage_runner_env; Example 330
+   single: freebsd_iocage_runner_env; Example 330
+   single: variable freebsd_iocage_runner_fatal; Example 330
+   single: freebsd_iocage_runner_fatal; Example 330
    single: pb-iocage-fetch-base-clone.yml; Example 330
    single: pb-iocage-list.yml; Example 330
+   single: pb-test.yml; Example 330
    single: module ansible.builtin.add_host; Example 330
    single: add_host; Example 330
    single: ansible.builtin.add_host; Example 330
@@ -29,11 +31,11 @@
 Use case
 ^^^^^^^^
 
-Fetch releases, create basejails, clone jails from the basejails, and start the
-jails. Create and display the inventory.
+Fetch releases, create base jails, clone jails from the base jails, and start
+the jails. Create and display the inventory.
 
 * To manage jails, use the tasks ``runner`` from the `role vbotka.freebsd.iocage`_.
-* To parse `iocage datasets`_, use Jinja2.
+* To parse `iocage datasets`_, use `Jinja2`_.
 * To create inventory, use the module `ansible.builtin.add_host`_.
 
 Tree
@@ -63,27 +65,28 @@ Synopsis
     vbotka.freebsd.iocage`_ to:
 
     * Fetch releases.
-    * Create basejails.
-    * Clone three jails from the basejails.
+    * Create base jails.
+    * Clone three jails from each base jail and start one on each host.
 
-  * In the playbook ``pb-iocage-list.yml``, use the `role vbotka.freebsd.iocage`_
-    to:
+  * In the playbook ``pb-iocage-list.yml``, use the
+    `role vbotka.freebsd.iocage`_ to:
 
     * Get `iocage datasets`_.
-    * Optionally, display the `iocage datasets`_.
+    * Optionally display the `iocage datasets`_.
 
-  * In the playbook ``pb-test.yml``:
+* On the control node, in the playbook ``pb-test.yml``:
 
-    * Create the inventory group ``test`` and `compose`_ variables.
-    * Display the hosts and composed variables in the group ``test``.
-    * Display inventory groups.
+  * Create the inventory group ``test`` and `compose`_ variables using
+    `ansible.builtin.add_host`_.
+  * Display the hosts and composed variables in the group ``test``.
+  * Display inventory groups.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* Activated `iocage(8)`_.
-* Root privileges on the managed nodes.
+* Activated `iocage(8)`_
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -166,11 +169,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-iocage-list.yml

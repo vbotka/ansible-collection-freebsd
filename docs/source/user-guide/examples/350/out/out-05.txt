@@ -2,30 +2,30 @@
 PLAY [Test role vbotka.freebsd.rsnapshot] **************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [d2e17a43]
-ok: [479332d5]
-ok: [babf31db]
+ok: [b8ace7a7]
+ok: [04313139]
+ok: [74f0690e]
 
 TASK [Vars: Include OS vars.] **************************************************
-included: vbotka.freebsd.lib for d2e17a43, babf31db, 479332d5
+included: vbotka.freebsd.lib for b8ace7a7, 74f0690e, 04313139
 
 TASK [vbotka.freebsd.lib : Al_include_os_vars_path: Vars from /scratch/collections/ansible_collections/vbotka/freebsd/roles/rsnapshot/vars/defaults] ***
-ok: [d2e17a43]
-ok: [babf31db]
-ok: [479332d5]
+ok: [74f0690e]
+ok: [04313139]
+ok: [b8ace7a7]
 
 TASK [vbotka.freebsd.rsnapshot : Debug] ****************************************
-ok: [d2e17a43] => 
+ok: [b8ace7a7] => 
     msg: |-
-        rsnapshot_role_version: 2.9.0
+        rsnapshot_role_version: 2.10.0
         ansible_role_name: vbotka.freebsd.rsnapshot
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.15
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         freebsd_install_method: packages
         freebsd_use_packages: True
@@ -47,17 +47,17 @@ ok: [d2e17a43] =>
         rsnapshot_config_version: 1.2
         rsnapshot_test: True
         rsnapshot_config_template_test: rsnapshot-test.conf.j2
-ok: [babf31db] => 
+ok: [04313139] => 
     msg: |-
-        rsnapshot_role_version: 2.9.0
+        rsnapshot_role_version: 2.10.0
         ansible_role_name: vbotka.freebsd.rsnapshot
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.15
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         freebsd_install_method: packages
         freebsd_use_packages: True
@@ -79,17 +79,17 @@ ok: [babf31db] =>
         rsnapshot_config_version: 1.2
         rsnapshot_test: True
         rsnapshot_config_template_test: rsnapshot-test.conf.j2
-ok: [479332d5] => 
+ok: [74f0690e] => 
     msg: |-
-        rsnapshot_role_version: 2.9.0
+        rsnapshot_role_version: 2.10.0
         ansible_role_name: vbotka.freebsd.rsnapshot
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.15
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         freebsd_install_method: packages
         freebsd_use_packages: True
@@ -113,7 +113,7 @@ ok: [479332d5] =>
         rsnapshot_config_template_test: rsnapshot-test.conf.j2
 
 PLAY RECAP *********************************************************************
-479332d5                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
-babf31db                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
-d2e17a43                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+04313139                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+74f0690e                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+b8ace7a7                   : ok=4    changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
 

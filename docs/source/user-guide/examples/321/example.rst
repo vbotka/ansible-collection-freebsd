@@ -8,13 +8,19 @@
    :depth: 1
 
 .. index::
+   single: Poudriere; Example 321
    single: pkg repo; Example 321
+   single: pkg_keys; Example 321
    single: pkg_repos_conf; Example 321
+   single: pkg_repos_conf_enable; Example 321
    single: signature_type; Example 321
    single: pubkey; Example 321
    single: mirror_type; Example 321
    single: role vbotka.freebsd.packages; Example 321
    single: vbotka.freebsd.packages; Example 321
+   single: filter vbotka.freebsd.to_ucl; Example 321
+   single: vbotka.freebsd.to_ucl; Example 321
+   single: pb.yml; Example 321
 
 Use case
 ^^^^^^^^
@@ -41,21 +47,32 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook ``pb.yml``, use the role
+  `vbotka.freebsd.packages`_ (tags ``pkg_keys`` and ``pkg_conf``) to:
 
-  * Use the role `vbotka.freebsd.packages`_ to configure a package repository
-    for `Poudriere`_.
+  * Copy the repository signing public key ``build.example.com-sk.pub`` to
+    ``/usr/local/etc/pkg/keys/``.
+  * Create the repository configuration
+    ``/usr/local/etc/pkg/repos/build.conf``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.packages`_
 * :ref:`ug_filter_to_ucl`
+* Python `ucl package`_ on the control node
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* Running ``pb.yml`` with ``-t pkg_keys,pkg_conf`` executes only the key
+  deployment and repository configuration tasks of `vbotka.freebsd.packages`_.
+* :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>` converts ``pkg_repos_conf``
+  to `UCL`_ format in ``/usr/local/etc/pkg/repos/build.conf`` (for example,
+  ``enabled: true`` becomes ``enabled = yes;``).
+* The public key ``files/build.example.com-sk.pub`` is copied from the
+  control node to ``/usr/local/etc/pkg/keys/`` on ``iocage_06``.
 
 .. note::
 
@@ -65,8 +82,8 @@ Notes
 .. seealso::
 
    * `Poudriere - Configure clients`_
-   * `man pkg`_
-   * `man pkg.conf`_
+   * man `pkg(8)`_
+   * man `pkg.conf(5)`_
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -109,7 +126,7 @@ Repository build.conf
 
 .. literalinclude:: out/out-02.txt
    :caption: /usr/local/etc/pkg/repos/build.conf
-   :language: yaml+jinja
+   :language: text
 
 Configuration
 ^^^^^^^^^^^^^

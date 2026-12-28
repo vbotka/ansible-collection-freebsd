@@ -2,24 +2,25 @@
 PLAY [Install packages in jails.] **********************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [79075158]
-ok: [e94e49a9]
-ok: [d9eedd0b]
-ok: [234c28c9]
-ok: [27df792f]
-ok: [fb67d94a]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [49d4b32c]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [bd24236f]
 
 TASK [Install packages.] *******************************************************
-ok: [234c28c9 -> iocage_06]
-ok: [d9eedd0b -> iocage_06]
-ok: [27df792f -> iocage_05]
-ok: [79075158 -> iocage_05]
-ok: [e94e49a9 -> iocage_05]
-ok: [fb67d94a -> iocage_06]
+ok: [910ee344 -> iocage_06]
+ok: [bd24236f -> iocage_05]
+ok: [49d4b32c -> iocage_06]
+ok: [c92ff053 -> iocage_05]
+ok: [c21cde56 -> iocage_05]
+ok: [ed945be6 -> iocage_06]
 
 TASK [ansible.builtin.debug] ***************************************************
-ok: [27df792f] => 
+ok: [bd24236f] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -27,8 +28,9 @@ ok: [27df792f] =>
         stderr_lines: []
         stdout: ''
         stdout_lines: []
-ok: [234c28c9] => 
+ok: [c92ff053] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -36,8 +38,9 @@ ok: [234c28c9] =>
         stderr_lines: []
         stdout: ''
         stdout_lines: []
-ok: [79075158] => 
+ok: [c21cde56] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -45,8 +48,9 @@ ok: [79075158] =>
         stderr_lines: []
         stdout: ''
         stdout_lines: []
-ok: [e94e49a9] => 
+ok: [ed945be6] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -54,8 +58,9 @@ ok: [e94e49a9] =>
         stderr_lines: []
         stdout: ''
         stdout_lines: []
-ok: [d9eedd0b] => 
+ok: [910ee344] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -63,8 +68,9 @@ ok: [d9eedd0b] =>
         stderr_lines: []
         stdout: ''
         stdout_lines: []
-ok: [fb67d94a] => 
+ok: [49d4b32c] => 
     out:
+        ansible_parsed: true
         changed: false
         failed: false
         msg: package(s) already present
@@ -74,10 +80,10 @@ ok: [fb67d94a] =>
         stdout_lines: []
 
 PLAY RECAP *********************************************************************
-234c28c9                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-27df792f                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-79075158                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-d9eedd0b                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-e94e49a9                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-fb67d94a                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+49d4b32c                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+910ee344                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+bd24236f                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+c21cde56                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+c92ff053                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+ed945be6                   : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

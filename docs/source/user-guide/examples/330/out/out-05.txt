@@ -10,18 +10,18 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage : Runner: Run listed commands.] ********************
-changed: [iocage_05] => (item=iocage list -rh)
 changed: [iocage_06] => (item=iocage list -rh)
-changed: [iocage_05] => (item=iocage list -lh)
-changed: [iocage_05] => (item=iocage list -Ph)
+changed: [iocage_05] => (item=iocage list -rh)
 changed: [iocage_06] => (item=iocage list -lh)
-changed: [iocage_05] => (item=iocage list -th)
+changed: [iocage_05] => (item=iocage list -lh)
 changed: [iocage_06] => (item=iocage list -Ph)
 changed: [iocage_06] => (item=iocage list -th)
+changed: [iocage_05] => (item=iocage list -Ph)
+changed: [iocage_05] => (item=iocage list -th)
 
 TASK [Set iocage datasets.] ****************************************************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [Display iocage datasets.] ************************************************
 ok: [iocage_05] => 
@@ -74,7 +74,7 @@ ok: [iocage_05] =>
             type: jail
 ok: [iocage_06] => 
     msg: |-
-        iocage_releases: ['15.0-RELEASE', '15.1-RELEASE']
+        iocage_releases: ['15.0-RELEASE', '15.1-RELEASE', '15.2-RELEASE']
         iocage_jails:
           ansible-test:
             basejail: 'no'
@@ -83,53 +83,9 @@ ok: [iocage_06] =>
             ip6: '-'
             jid: None
             name: ansible-test
-            release: 15.1-RELEASE-p1
+            release: 15.2-RELEASE
             state: down
             template: '-'
-            type: jail
-          log-server-01:
-            basejail: 'no'
-            boot: 'on'
-            ip4: vnet0|172.16.99.10/24
-            ip6: '-'
-            jid: '1'
-            name: log-server-01
-            release: 15.1-RELEASE-p1
-            state: up
-            template: ansible-init
-            type: jail
-          pkg-repo:
-            basejail: 'no'
-            boot: 'on'
-            ip4: vnet0|172.16.99.23/24
-            ip6: '-'
-            jid: '2'
-            name: pkg-repo
-            release: 15.1-RELEASE-p1
-            state: up
-            template: ansible-pkg-repo
-            type: jail
-          repos:
-            basejail: 'no'
-            boot: 'on'
-            ip4: vnet0|172.16.99.21/24
-            ip6: '-'
-            jid: '3'
-            name: repos
-            release: 15.1-RELEASE-p1
-            state: up
-            template: ansible-repos
-            type: jail
-          repos-devel:
-            basejail: 'no'
-            boot: 'on'
-            ip4: vnet0|172.16.99.22/24
-            ip6: '-'
-            jid: '4'
-            name: repos-devel
-            release: 15.1-RELEASE-p1
-            state: up
-            template: ansible-repos
             type: jail
           test-611:
             basejail: 'no'
@@ -138,7 +94,7 @@ ok: [iocage_06] =>
             ip6: '-'
             jid: None
             name: test-611
-            release: 15.1-RELEASE-p1
+            release: 15.2-RELEASE
             state: down
             template: ansible-test
             type: jail
@@ -149,7 +105,7 @@ ok: [iocage_06] =>
             ip6: '-'
             jid: None
             name: test-612
-            release: 15.1-RELEASE-p1
+            release: 15.2-RELEASE
             state: down
             template: ansible-test
             type: jail
@@ -160,7 +116,7 @@ ok: [iocage_06] =>
             ip6: '-'
             jid: None
             name: test-613
-            release: 15.1-RELEASE-p1
+            release: 15.2-RELEASE
             state: down
             template: ansible-test
             type: jail

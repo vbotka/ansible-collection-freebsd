@@ -2,39 +2,6 @@
 PLAY [Iocage fetch releases, create basejail, and clone jails.] ****************
 
 TASK [Debug.] ******************************************************************
-ok: [iocage_06] => 
-    msg: |-
-        freebsd_iocage_runner_exec: fetch,create,clone
-        freebsd_iocage_runner_cmd:
-          clone:
-          - cmd: iocage clone ansible-test --name test-611
-            creates: /zroot/iocage/jails/test-611
-          - cmd: iocage clone ansible-test --name test-612
-            creates: /zroot/iocage/jails/test-612
-          - cmd: iocage clone ansible-test --name test-613
-            creates: /zroot/iocage/jails/test-613
-          - cmd: iocage set vnet=1 test-611
-          - cmd: iocage set defaultrouter=172.16.99.1 test-611
-          - cmd: iocage set notes=vmm=iocage_06 test-611
-          - cmd: iocage set ip4_addr=vnet0|172.16.99.211/24 test-611
-          - cmd: iocage set vnet=1 test-612
-          - cmd: iocage set defaultrouter=172.16.99.1 test-612
-          - cmd: iocage set notes=vmm=iocage_06 test-612
-          - cmd: iocage set ip4_addr=vnet0|172.16.99.212/24 test-612
-          - cmd: iocage set vnet=1 test-613
-          - cmd: iocage set defaultrouter=172.16.99.1 test-613
-          - cmd: iocage set notes=vmm=iocage_06 test-613
-          - cmd: iocage set ip4_addr=vnet0|172.16.99.213/24 test-613
-          create:
-          - cmd: iocage create --release 15.1-RELEASE --name ansible-test
-            creates: /zroot/iocage/jails/ansible-test
-          - cmd: iocage set vnet=1 ansible-test
-          - cmd: iocage set defaultrouter=172.16.99.1 ansible-test
-          - cmd: iocage set notes=vmm=iocage_06 ansible-test
-          - cmd: iocage set ip4_addr=vnet0|172.16.99.200/24 ansible-test
-          fetch:
-          - cmd: iocage fetch --release 15.1-RELEASE
-            creates: /zroot/iocage/releases/15.1-RELEASE
 ok: [iocage_05] => 
     msg: |-
         freebsd_iocage_runner_exec: fetch,create,clone
@@ -68,6 +35,39 @@ ok: [iocage_05] =>
           fetch:
           - cmd: iocage fetch --release 14.5-RELEASE
             creates: /iocage/iocage/releases/14.5-RELEASE
+ok: [iocage_06] => 
+    msg: |-
+        freebsd_iocage_runner_exec: fetch,create,clone
+        freebsd_iocage_runner_cmd:
+          clone:
+          - cmd: iocage clone ansible-test --name test-611
+            creates: /zroot/iocage/jails/test-611
+          - cmd: iocage clone ansible-test --name test-612
+            creates: /zroot/iocage/jails/test-612
+          - cmd: iocage clone ansible-test --name test-613
+            creates: /zroot/iocage/jails/test-613
+          - cmd: iocage set vnet=1 test-611
+          - cmd: iocage set defaultrouter=172.16.99.1 test-611
+          - cmd: iocage set notes=vmm=iocage_06 test-611
+          - cmd: iocage set ip4_addr=vnet0|172.16.99.211/24 test-611
+          - cmd: iocage set vnet=1 test-612
+          - cmd: iocage set defaultrouter=172.16.99.1 test-612
+          - cmd: iocage set notes=vmm=iocage_06 test-612
+          - cmd: iocage set ip4_addr=vnet0|172.16.99.212/24 test-612
+          - cmd: iocage set vnet=1 test-613
+          - cmd: iocage set defaultrouter=172.16.99.1 test-613
+          - cmd: iocage set notes=vmm=iocage_06 test-613
+          - cmd: iocage set ip4_addr=vnet0|172.16.99.213/24 test-613
+          create:
+          - cmd: iocage create --release 15.2-RELEASE --name ansible-test
+            creates: /zroot/iocage/jails/ansible-test
+          - cmd: iocage set vnet=1 ansible-test
+          - cmd: iocage set defaultrouter=172.16.99.1 ansible-test
+          - cmd: iocage set notes=vmm=iocage_06 ansible-test
+          - cmd: iocage set ip4_addr=vnet0|172.16.99.200/24 ansible-test
+          fetch:
+          - cmd: iocage fetch --release 15.2-RELEASE
+            creates: /zroot/iocage/releases/15.2-RELEASE
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=1    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   

@@ -9,12 +9,19 @@
 
 .. index::
    single: rsnapshot; Example 350
+   single: rsnapshot_install; Example 350
+   single: rsnapshot_backup_points; Example 350
    single: swarms; Example 350
    single: pb_iocage_ansible_clients.yml; Example 350
+   single: pb-install.yml; Example 350
+   single: pb.yml; Example 350
    single: role vbotka.freebsd.rsnapshot; Example 350
    single: vbotka.freebsd.rsnapshot; Example 350
+   single: inventory vbotka.freebsd.iocage2; Example 350
+   single: connection vbotka.freebsd.jailexec; Example 350
    single: module community.general.pkgng; Example 350
    single: community.general.pkgng; Example 350
+   single: delegate_to; Example 350
 
 Use case
 ^^^^^^^^
@@ -48,31 +55,35 @@ Synopsis
 
   * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create and start jails.
 
-  * In the playbook ``pb-install.yml``, install `rsnapshot`_ in the jails.
-
 * On all created jails in the group ``swarm_sw_01``:
 
-  * In the playbook ``pb.yml``, install and configure `rsnapshot`_.
+  * In the playbook ``pb-install.yml``, install `rsnapshot`_ in the jails
+    (delegated to ``iocage_06``).
+  * In the playbook ``pb.yml``, use the role `vbotka.freebsd.rsnapshot`_ to:
+
+    * Optionally display variables (``-t rsnapshot_debug -e rsnapshot_debug=true``).
+    * Configure `rsnapshot`_ and its cron jobs.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * Role `vbotka.freebsd.rsnapshot`_
+* :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Template ``ansible-client`` created in :ref:`example_202`.
+* Template ``ansible-client`` created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* Jail names created by ``iocage`` do not work in the `jail
-  parameter`_ of the module `community.general.pkgng`_. Use the JID
-  instead::
+* Jail names created by ``iocage`` do not work in the `jail parameter`_ of the
+  module `community.general.pkgng`_. Use the JID instead::
 
     jail: "{{ iocage_jid }}"
 
-* The plays run inside the jails. The inventory ``iocage.ini`` is
-  needed when a task is delegated to an iocage host::
+* The plays run inside the jails. The inventory ``iocage.ini`` is needed when a
+  task is delegated to an iocage host::
 
     delegate_to: "{{ iocage_tags.vmm }}"
 
@@ -84,6 +95,10 @@ Notes
 
     rsnapshot_packages:
       - sysutils/rsnapshot
+
+* In ``group_vars/all/rsnapshot.yml``, ``rsnapshot_install: false`` disables
+  package installation in `vbotka.freebsd.rsnapshot`_ because ``pb-install.yml``
+  already installs ``sysutils/rsnapshot`` from the iocage host.
 
 .. note::
 
@@ -150,14 +165,14 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts -i iocage.ini --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-install.yml

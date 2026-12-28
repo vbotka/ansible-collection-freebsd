@@ -2,141 +2,141 @@
 PLAY [Test role vbotka.freebsd.postinstall] ************************************
 
 TASK [Gathering Facts] *********************************************************
-ok: [234c28c9]
-ok: [79075158]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [fb67d94a]
-ok: [d9eedd0b]
+ok: [ed945be6]
+ok: [910ee344]
+ok: [bd24236f]
+ok: [49d4b32c]
+ok: [c21cde56]
+ok: [c92ff053]
 
 TASK [vbotka.freebsd.postinstall : Sanity: Unknown run tags] *******************
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [79075158]
-ok: [d9eedd0b]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Dhclient: Create hooks.] ********************
-changed: [234c28c9] => (item=dhclient-exit-hooks)
-changed: [e94e49a9] => (item=dhclient-exit-hooks)
-changed: [d9eedd0b] => (item=dhclient-exit-hooks)
-changed: [79075158] => (item=dhclient-exit-hooks)
-changed: [27df792f] => (item=dhclient-exit-hooks)
-changed: [fb67d94a] => (item=dhclient-exit-hooks)
+changed: [ed945be6] => (item=dhclient-exit-hooks)
+changed: [910ee344] => (item=dhclient-exit-hooks)
+changed: [c21cde56] => (item=dhclient-exit-hooks)
+changed: [c92ff053] => (item=dhclient-exit-hooks)
+changed: [bd24236f] => (item=dhclient-exit-hooks)
+changed: [49d4b32c] => (item=dhclient-exit-hooks)
 
 TASK [vbotka.freebsd.postinstall : Packages: Set _fp_pkg_enabled and _fp_pkg_dict for amd64] ***
-ok: [27df792f]
-ok: [79075158]
-ok: [234c28c9]
-ok: [e94e49a9]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [c92ff053]
+ok: [c21cde56]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Assert all items in _fp_pkg_enabled are available in _fp_pkg_dict] ***
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [79075158]
-ok: [234c28c9]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [c92ff053]
+ok: [c21cde56]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Assert freebsd_install_method in [packages, ports]] ***
-ok: [e94e49a9]
-ok: [79075158]
-ok: [234c28c9]
-ok: [27df792f]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [c21cde56]
+ok: [ed945be6]
+ok: [c92ff053]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Installation by pkgng required when fp_install_delegate] ***
-ok: [79075158]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [d9eedd0b]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [ed945be6]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [910ee344]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Required variable fp_pkg_jail when fp_install_delegate] ***
-ok: [234c28c9]
-ok: [d9eedd0b]
-ok: [79075158]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [c21cde56]
+ok: [ed945be6]
+ok: [c92ff053]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Packages: Install packages] *****************
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/postinstall/tasks/packages-install.yml for 79075158, e94e49a9, 27df792f, 234c28c9, d9eedd0b, fb67d94a => (item=custom)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/postinstall/tasks/packages-install.yml for bd24236f, c21cde56, c92ff053, 910ee344, ed945be6, 49d4b32c => (item=custom)
 
 TASK [vbotka.freebsd.postinstall : Packages-install: Install packages list custom] ***
-ok: [234c28c9 -> iocage_06]
-ok: [d9eedd0b -> iocage_06]
-ok: [79075158 -> iocage_05]
-ok: [e94e49a9 -> iocage_05]
-ok: [27df792f -> iocage_05]
-ok: [fb67d94a -> iocage_06]
+ok: [910ee344 -> iocage_06]
+ok: [ed945be6 -> iocage_06]
+ok: [c92ff053 -> iocage_05]
+ok: [c21cde56 -> iocage_05]
+ok: [bd24236f -> iocage_05]
+ok: [49d4b32c -> iocage_06]
 
 TASK [vbotka.freebsd.postinstall : Users: Manage user accounts] ****************
-ok: [234c28c9] => (item=(censored due to no_log))
-ok: [d9eedd0b] => (item=(censored due to no_log))
-ok: [27df792f] => (item=(censored due to no_log))
-ok: [79075158] => (item=(censored due to no_log))
-ok: [e94e49a9] => (item=(censored due to no_log))
-ok: [fb67d94a] => (item=(censored due to no_log))
+ok: [ed945be6] => (item=(censored due to no_log))
+ok: [910ee344] => (item=(censored due to no_log))
+ok: [c92ff053] => (item=(censored due to no_log))
+ok: [49d4b32c] => (item=(censored due to no_log))
+ok: [bd24236f] => (item=(censored due to no_log))
+ok: [c21cde56] => (item=(censored due to no_log))
 
 TASK [vbotka.freebsd.postinstall : Authorized-key: Get passwd] *****************
-ok: [79075158]
-ok: [234c28c9]
-ok: [d9eedd0b]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [fb67d94a]
+ok: [ed945be6]
+ok: [910ee344]
+ok: [49d4b32c]
+ok: [c92ff053]
+ok: [c21cde56]
+ok: [bd24236f]
 
 TASK [vbotka.freebsd.postinstall : Authorized-key: Set local_list_users] *******
-ok: [79075158]
-ok: [234c28c9]
-ok: [e94e49a9]
-ok: [27df792f]
-ok: [d9eedd0b]
-ok: [fb67d94a]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [bd24236f]
+ok: [ed945be6]
+ok: [910ee344]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Authorized-key: Sanity: All users exist.] ***
-ok: [79075158]
-ok: [e94e49a9]
-ok: [d9eedd0b]
-ok: [27df792f]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [c21cde56]
+ok: [c92ff053]
+ok: [bd24236f]
+ok: [910ee344]
+ok: [ed945be6]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Authorized-key: Sanity: All keys are valid.] ***
-ok: [79075158]
-ok: [d9eedd0b]
-ok: [27df792f]
-ok: [e94e49a9]
-ok: [234c28c9]
-ok: [fb67d94a]
+ok: [bd24236f]
+ok: [c92ff053]
+ok: [ed945be6]
+ok: [c21cde56]
+ok: [910ee344]
+ok: [49d4b32c]
 
 TASK [vbotka.freebsd.postinstall : Authorized-key: Configure authorized keys individually] ***
-ok: [79075158] => (item=admin)
-ok: [d9eedd0b] => (item=admin)
-ok: [234c28c9] => (item=admin)
-ok: [27df792f] => (item=admin)
-ok: [e94e49a9] => (item=admin)
-ok: [fb67d94a] => (item=admin)
+ok: [ed945be6] => (item=admin)
+ok: [910ee344] => (item=admin)
+ok: [49d4b32c] => (item=admin)
+ok: [c92ff053] => (item=admin)
+ok: [bd24236f] => (item=admin)
+ok: [c21cde56] => (item=admin)
 
 TASK [vbotka.freebsd.postinstall : Sudoers: Configure /usr/local/etc/sudoers] ***
-ok: [d9eedd0b] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
-ok: [234c28c9] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
-ok: [27df792f] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
-ok: [e94e49a9] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
-ok: [79075158] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
-ok: [fb67d94a] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [910ee344] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [ed945be6] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [49d4b32c] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [c92ff053] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [bd24236f] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
+ok: [c21cde56] => (item={'key': 'admin', 'value': 'ALL=(ALL) NOPASSWD: ALL'})
 
 PLAY RECAP *********************************************************************
-234c28c9                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
-27df792f                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
-79075158                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
-d9eedd0b                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
-e94e49a9                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
-fb67d94a                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+49d4b32c                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+910ee344                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+bd24236f                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+c21cde56                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+c92ff053                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+ed945be6                   : ok=17   changed=1    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
 

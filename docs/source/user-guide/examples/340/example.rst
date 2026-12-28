@@ -11,8 +11,17 @@
    single: lighttpd; Example 340
    single: swarms; Example 340
    single: pb_iocage_ansible_clients.yml; Example 340
+   single: pb_iocage_update_repos.yml; Example 340
    single: role vbotka.freebsd.config_light; Example 340
    single: vbotka.freebsd.config_light; Example 340
+   single: inventory vbotka.freebsd.iocage2; Example 340
+   single: connection vbotka.freebsd.jailexec; Example 340
+   single: cl_setup; Example 340
+   single: display_ok_hosts; Example 340
+   single: freebsd_pkgng_jail; Example 340
+   single: freebsd_pkgng_delegate; Example 340
+   single: freebsd_pkgng_use_globs; Example 340
+   single: freebsd_pkgng_cached; Example 340
 
 Use case
 ^^^^^^^^
@@ -59,15 +68,19 @@ Synopsis
 * On the managed nodes:
 
   * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create and start jails.
-
   * In the playbook :ref:`ug_pb-iocage-update-repos`, update repositories.
-
-  * In the playbook ``pb-test.yml``, display the status of the `lighttpd`_
-    service.
 
 * On all created jails in the group ``swarm_sw_01``:
 
-  * In the playbook ``pb.yml``, install and configure `lighttpd`_.
+  * In the playbook ``pb.yml``:
+
+    * Run ``-t cl_setup -e cl_setup=true`` to assemble configuration data and
+      create handlers on the control node.
+    * Install and configure `lighttpd`_ using the role
+      `vbotka.freebsd.config_light`_.
+
+  * In the playbook ``pb-test.yml``, display the status of the `lighttpd`_
+    service.
 
 Requirements
 ^^^^^^^^^^^^
@@ -75,8 +88,10 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * Playbook :ref:`ug_pb-iocage-update-repos`
 * Role `vbotka.freebsd.config_light`_
+* :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Template ``ansible-client`` created in :ref:`example_202`.
+* Template ``ansible-client`` created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -183,20 +198,21 @@ Create and start jails
                             vbotka.freebsd.pb_iocage_ansible_clients.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: yaml+jinja
+   :force:
 
 Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts -i iocage.ini --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Update repos
@@ -265,8 +281,8 @@ Assemble data and create handlers.
 Playbook output - Install and configure lighttpd
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-The inventory ``iocage.ini`` is needed to delegate the tasks "Manage
-FreeBSD packages" from the jails to their iocage hosts.
+The inventory ``iocage.ini`` is needed to delegate the tasks "Manage FreeBSD
+packages" from the jails to their iocage hosts.
 
 .. code-block:: console
 
@@ -296,18 +312,17 @@ Playbook output - Display lighttpd status
 Results
 ^^^^^^^
 
-Open the page in a browser, for example, ``http://10.1.0.111/``. The
-content should be::
+Open the page in a browser, for example, ``http://10.1.0.111/``. The content
+should be::
 
   Lighttpd works!
 
 .. note::
 
-   The role and configuration data in the examples are
-   idempotent. Once the application is installed and configured,
-   ``ansible-playbook`` should not report any changes. To speed up the
-   playbook, disable setup, sanity, debug, and install. This way, the
-   role will audit the required infrastructure::
+   The role and configuration data in the examples are idempotent. Once the
+   application is installed and configured, ``ansible-playbook`` should not
+   report any changes. To speed up the playbook, disable setup, sanity, debug,
+   and install. This way, the role will audit the required infrastructure::
 
      (env) > ansible-playbook -i hosts pb.yml
 
@@ -317,7 +332,7 @@ content should be::
 
      PLAY [Test role vbotka.freebsd.config_light] **************************************************
 
-     TASK [vbotka.config_light : Files: Manage files.] *********************************************
+     TASK [vbotka.freebsd.config_light : Files: Manage files.] *************************************
 
          ...
 

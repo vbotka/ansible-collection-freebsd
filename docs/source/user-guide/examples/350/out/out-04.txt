@@ -2,12 +2,12 @@
 PLAY [Install packages.] *******************************************************
 
 TASK [Install rsnapshot packages.] *********************************************
-changed: [d2e17a43 -> iocage_06]
-changed: [479332d5 -> iocage_06]
-changed: [babf31db -> iocage_06]
+changed: [04313139 -> iocage_06]
+changed: [74f0690e -> iocage_06]
+changed: [b8ace7a7 -> iocage_06]
 
 PLAY RECAP *********************************************************************
-479332d5                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
-babf31db                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
-d2e17a43                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+04313139                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+74f0690e                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+b8ace7a7                   : ok=1    changed=1    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
 
