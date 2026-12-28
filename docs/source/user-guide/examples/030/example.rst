@@ -11,15 +11,19 @@ This example extends :ref:`example_020`.
 
 .. index::
    single: custom facts; Example 030
+   single: ansible_local; Example 030
+   single: freebsd_iocage_facts; Example 030
+   single: iocage.fact; Example 030
    single: filter vbotka.freebsd.iocage; Example 030
    single: role vbotka.freebsd.iocage; Example 030
+   single: vbotka.freebsd.iocage; Example 030
 
 Use case
 ^^^^^^^^
 
-Create `custom facts`_ to provide a dictionary of `iocage datasets`_. Use
-the filter :ref:`vbotka.freebsd.iocage <ug_filter_iocage>` to parse the
-dictionary.
+Create `custom facts`_ to provide a dictionary of `iocage(8)`_ lists
+(``jails``, ``plugins``, ``releases``, ``templates``). Use the filter
+:ref:`vbotka.freebsd.iocage <ug_filter_iocage>` to parse the dictionary.
 
 Tree
 ^^^^
@@ -36,51 +40,54 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb-iocage.yml``, use the
+  `role vbotka.freebsd.iocage`_ to:
 
-  * In the playbook ``pb-iocage.yml``, use the `role vbotka.freebsd.iocage`_ to:
+  * Create the custom fact script ``/etc/ansible/facts.d/iocage.fact``.
 
-    * Create custom fact scripts.
+* In the playbook ``pb-test.yml``:
 
-  * In the playbook ``pb-test.yml``:
+  * Collect the `custom facts`_ (``ansible_local``) from the managed nodes.
+  * Parse ``ansible_local.iocage`` using the filter
+    :ref:`vbotka.freebsd.iocage <ug_filter_iocage>`.
 
-    * Get the `custom facts`_.
+* TODO:
 
-    * Use the filter :ref:`vbotka.freebsd.iocage <ug_filter_iocage>` to parse
-      the `custom facts`_.
-
-  * TODO:
-
-    * Create the inventory group ``test`` and `compose`_ variables.
-    * Display the hosts and composed variables in the group ``test``.
-    * Display all groups.
+  * Create the inventory group ``test`` and `compose`_ variables.
+  * Display the hosts and composed variables in the group ``test``.
+  * Display all groups.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
 * :ref:`ug_filter_iocage`
-* Jails created in previous examples.
-* Root privileges on the managed nodes.
+* Jails created in previous examples
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* The tag ``freebsd_iocage_facts`` with ``freebsd_iocage_facts=true`` deploys
+  ``/etc/ansible/facts.d/iocage.fact`` on the managed nodes.
+* The script ``/etc/ansible/facts.d/iocage.fact`` outputs JSON containing the
+  raw ``iocage list`` output for ``jails``, ``plugins``, ``releases``, and
+  ``templates``.
 
 .. seealso::
 
    * `Adding custom facts`_
+   * :ref:`ug_bp_usecases_dynamic_inventory_methods`
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 ansible.cfg
@@ -113,6 +120,7 @@ Playbook output - Display versions
 
 .. literalinclude:: out/out-03.txt
    :language: yaml+jinja
+   :force:
 
 Playbook output - Create scripts
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

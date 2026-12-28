@@ -31,32 +31,37 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed node ``iocage_05``:
 
   * Manually create and start jails.
 
-  * Manually update the variables ``ansible_jail_*`` in the inventory file
-    ``hosts``.
+* On the control node:
 
-  * In the playbook ``pb.yml``, test the connection.
+  * Manually add the jail UUIDs and ``ansible_jail_*`` variables to the
+    inventory file ``hosts``.
+  * In the playbook ``pb.yml``, test the connection to the jails.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_connection_jailexec`
-* Templates created in the example :ref:`example_202`.
+* Templates created in :ref:`example_202`
 
 Notes
 ^^^^^
 
-* TBD.
+* ``ansible_jail_name`` is omitted from ``hosts`` because
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` defaults it to
+  ``inventory_hostname`` (the jail UUIDs in ``[test]``).
+* Because ``ansible_jail_privilege_escalation=sudo`` is set, ``ansible_user``
+  (``admin``) needs ``sudo`` privileges on ``iocage_05`` to run ``jexec(8)``.
 
 Manually create the jails
 ^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
-   [iocage_05]# iocage create --short -c 3 -t ansible-client  dhcp=1 vnet=1 boot=1
+   [iocage_05]# iocage create --short -c 3 -t ansible-client dhcp=1 vnet=1 boot=1
 
    [iocage_05]# iocage list -h
    30   2756b146        up      14.5-RELEASE    DHCP
@@ -103,3 +108,4 @@ Playbook output - Test the connection
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:

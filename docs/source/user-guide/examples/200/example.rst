@@ -10,14 +10,14 @@
 .. index::
    single: clones; Example 200
    single: ansible-client; Example 200
-   single: template ansible_client; Example 200
+   single: template ansible-client; Example 200
    single: sudoers; Example 200
    single: pb_iocage_template.yml; Example 200
    single: pb_iocage_ansible_clients.yml; Example 200
    single: inventory vbotka.freebsd.iocage2; Example 200
    single: module vbotka.freebsd.iocage; Example 200
-   single: module ansible.posix.authorized; Example 200
-   single: ansible.posix.authorized; Example 200
+   single: module ansible.posix.authorized_key; Example 200
+   single: ansible.posix.authorized_key; Example 200
    single: module ansible.builtin.lineinfile; Example 200
    single: ansible.builtin.lineinfile; Example 200
    single: module community.general.sysrc; Example 200
@@ -69,8 +69,10 @@ Synopsis
 
   * In the playbook :ref:`ug_pb-iocage-template`, use the modules:
 
-    * ``vbotka.freebsd.iocage`` to create, start, stop, and convert jails to templates.
-    * ``vbotka.freebsd.iocage`` exec tasks to create a user and set ``.ssh`` ownership.
+    * ``vbotka.freebsd.iocage`` to create, start, stop, and convert jails to
+      templates.
+    * ``vbotka.freebsd.iocage`` exec tasks to create a user and set ``.ssh``
+      ownership.
     * ``ansible.posix.authorized_key`` to configure public keys.
     * ``community.general.sysrc`` to configure ``/etc/rc.conf``.
     * ``ansible.builtin.lineinfile`` to configure ``/usr/local/etc/sudoers``.
@@ -82,18 +84,20 @@ Synopsis
     * Start jails.
     * Display the lists of jails.
 
-  * In the inventory plugin :ref:`vbotka.freebsd.iocage2
-    <ug_inventory_iocage2>`, create variables for:
+* In the inventory plugin :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>`, retrieve the inventory and DHCP hook results.
 
-    * Connection plugin `ansible.builtin.ssh`_
-    * Connection plugin :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`
+* In the inventory plugin `ansible.builtin.constructed`_, compose variables
+  and create inventory groups for:
 
-* On all created jails:
+  * Connection plugin `ansible.builtin.ssh`_
+  * Connection plugin :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>`
 
-  * In the playbook ``pb-test.yml``:
+* Targeting the jails in the group ``test_200``, in the playbook
+  ``pb-test.yml``:
 
-    * Display selected variables.
-    * Test the connection to created jails.
+  * Display selected variables and inventory groups.
+  * Test the connection to the created jails.
 
 Requirements
 ^^^^^^^^^^^^
@@ -103,14 +107,17 @@ Requirements
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* An activated ``iocage`` installation.
-* Fetched releases.
-* Root privileges on the managed nodes.
+* An activated ``iocage`` installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* ``vbotka.freebsd.pb_iocage_template.yml`` and
+  ``vbotka.freebsd.pb_iocage_ansible_clients.yml`` are playbooks included in
+  the ``vbotka.freebsd`` collection, so they are run by FQCN without local
+  copies in the project directory.
 
 .. seealso::
 
@@ -176,9 +183,9 @@ host_vars
      * The user ``act_user`` will serve as the Ansible ``remote_user``.
      * The file ``act_pk`` provides the public keys allowed to SSH to
        ``act_user`` in a jail.
-     * The service sshd is enabled in ``act_rcconf``.
+     * The service ``sshd`` is enabled in ``act_rcconf``.
 
-   * The connection plugin ``jailexec`` doesn't need SSH and the public key in
+   * The connection plugin ``jailexec`` doesn't need SSH or public keys in
      the jails.
 
    * The template ``ansible-client`` uses DHCP. Set a fixed IP address if DHCP
@@ -207,7 +214,7 @@ files
 
    The playbook :ref:`ug_pb-iocage-template` expects to find the file
    ``pkgs.json`` in the directory ``files``. See the tasks
-   ``playbooks/pb_iocage_template_pkglist.yml`` and :ref:`ug_pb-iocage-template`.
+   ``playbooks/pb_iocage_template/pkglist.yml`` and :ref:`ug_pb-iocage-template`.
 
 Playbook output - Create templates
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -218,16 +225,17 @@ Playbook output - Create templates
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:
 
 Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 Playbook output - Create and start jails
@@ -271,11 +279,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml
@@ -299,8 +307,8 @@ Playbook output - Display variables
 
    The command below stops and destroys the created jails::
 
-     ansible-playbook -i iocage.ini \
-                      -t clone_destroy \
-		      -e clone_destroy=true \
-		      -e iocage_module=false \
-                      vbotka.freebsd.pb_iocage_ansible_clients.yml
+     (env) > ansible-playbook -i iocage.ini \
+                              -t clone_destroy \
+                              -e clone_destroy=true \
+                              -e iocage_module=false \
+                              vbotka.freebsd.pb_iocage_ansible_clients.yml

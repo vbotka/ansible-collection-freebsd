@@ -9,7 +9,17 @@
 
 .. index::
    single: iocage notes; Example 210
+   single: property notes; Example 210
+   single: notes; Example 210
    single: inventory vbotka.freebsd.iocage; Example 210
+   single: option get_properties; Example 210
+   single: get_properties; Example 210
+   single: option compose; Example 210
+   single: compose; Example 210
+   single: variable iocage_properties; Example 210
+   single: iocage_properties; Example 210
+   single: variable iocage_tags; Example 210
+   single: iocage_tags; Example 210
    single: pb-iocage.yml; Example 210
    single: pb-test.yml; Example 210
 
@@ -36,14 +46,16 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed node ``iocage_06``, in the playbook ``pb-iocage.yml``:
 
-  * In the playbook ``pb-iocage.yml``, run the command ``iocage get notes
-    test-611`` and display the result.
+  * Run ``iocage get notes test-611`` and display the result and its type.
 
-  * In the playbook ``pb-test.yml``, use the inventory plugin
-    :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>` to create and display
-    ``iocage_tags``.
+* In the inventory plugin :ref:`vbotka.freebsd.iocage <ug_inventory_iocage>`
+  and the playbook ``pb-test.yml``:
+
+  * Compose ``iocage_tags`` from ``iocage_properties.notes``.
+  * Display ``iocage_properties.notes``, its type, and ``iocage_tags`` for
+    ``test-611``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -53,7 +65,11 @@ Requirements
 Notes
 ^^^^^
 
-* TBD.
+* When the ``notes`` property is unset, ``iocage get notes`` (and
+  ``iocage_properties.notes``) returns the string ``'none'``.
+* Because ``'none'`` contains no ``key=value`` pairs,
+  ``regex_findall('(\\w+)=([\\w\\-,]+)')`` returns an empty list and
+  ``dict(...)`` produces ``{}`` for ``iocage_tags``.
 
 .. seealso::
 

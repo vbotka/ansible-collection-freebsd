@@ -38,11 +38,14 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* In the playbook ``pb-test-to-ucl.yml``, test the filter :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>`.
+* In the playbook ``pb-test-to-ucl.yml``, test the filter
+  :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>`.
 
-* In the playbook ``pb-test-from-ucl.yml``, test the filter :ref:`vbotka.freebsd.from_ucl <ug_filter_from_ucl>`.
+* In the playbook ``pb-test-from-ucl.yml``, test the filter
+  :ref:`vbotka.freebsd.from_ucl <ug_filter_from_ucl>`.
 
-* In the playbook ``pb-test-to-ucl-other.yml``, test other input formats in the filter :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>`.
+* In the playbook ``pb-test-to-ucl-other.yml``, test other input formats in
+  the filter :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>`.
 
 Requirements
 ^^^^^^^^^^^^
@@ -53,12 +56,12 @@ Requirements
 Notes
 ^^^^^
 
-The filters ``to_ucl`` and ``from_ucl`` require the Python `ucl package`_.
+* The filters ``to_ucl`` and ``from_ucl`` require the Python `ucl package`_.
 
 .. seealso::
 
    * `UCL (Universal Configuration Language)`_
-   * Example :ref:`example_322`
+   * :ref:`example_322`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -81,7 +84,7 @@ Playbook output - Test to_ucl
    (env) > ansible-playbook -i localhost, pb-test-to-ucl.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :emphasize-lines: 6-13
 
@@ -100,7 +103,7 @@ Playbook output - Test from_ucl
    (env) > ansible-playbook -i localhost, pb-test-from-ucl.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :emphasize-lines: 6-13,16-22,27-36,39-42
 
@@ -118,5 +121,5 @@ Playbook output - Test other input formats in to_ucl
    (env) > ansible-playbook -i localhost, pb-test-to-ucl-other.yml
 
 .. literalinclude:: out/out-03.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:

@@ -194,6 +194,7 @@
 .. _community.crypto docs: https://docs.ansible.com/ansible/latest/collections/community/crypto
 .. _community.crypto: https://galaxy.ansible.com/ui/repo/published/community/crypto/
 .. _community.general.iocage: https://docs.ansible.com/ansible/latest/collections/community/general/iocage_inventory.html
+.. _community.general.jc: https://docs.ansible.com/ansible/latest/collections/community/general/jc_filter.html
 .. _community.general.json_query: https://docs.ansible.com/ansible/latest/collections/community/general/json_query.html
 .. _community.general.pkgng: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html
 .. _community.general.zpool: https://docs.ansible.com/ansible/devel/collections/community/general/zpool_module.html

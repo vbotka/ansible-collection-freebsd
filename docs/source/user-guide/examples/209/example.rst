@@ -10,9 +10,12 @@
 .. index::
    single: pkglist; Example 209
    single: pkgs.json; Example 209
+   single: freebsd_iocage_pkglist; Example 209
    single: role vbotka.freebsd.iocage; Example 209
+   single: vbotka.freebsd.iocage; Example 209
    single: template ansible-apache; Example 209
    single: ansible-apache; Example 209
+   single: pb-pkglist.yml; Example 209
    single: pb_iocage_template.yml; Example 209
    single: Apache HTTP Server; Example 209
 
@@ -50,20 +53,22 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the control node, in the playbook ``pb-pkglist.yml``, use the
+  `role vbotka.freebsd.iocage`_ to create the `iocage(8)`_ package list
+  ``files/pkgs.json`` for `automatic package installation`_ of the
+  `Apache HTTP Server`_.
 
-  * In the playbook ``pb-pkglist.yml``, use the `role vbotka.freebsd.iocage`_ to
-    create the `iocage(8)`_ package list ``files/pkgs.json`` for `automatic package
-    installation`_ of the `Apache HTTP Server`_.
-
-  * In the playbook :ref:`ug_pb-iocage-template` create the `iocage
-    template`_ ``ansible-apache``.
+* On the managed nodes, in the playbook :ref:`ug_pb-iocage-template`, create
+  the `iocage template`_ ``ansible-apache``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
 * Playbook :ref:`ug_pb-iocage-template`
+* An activated ``iocage`` installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -89,7 +94,7 @@ Notes
 
    * man `iocage(8)`_
 
-   * ``pkgdict_*.yaml`` variables in the `role vbotka.freebsd.postinstall
+   * ``pkgdict_*.yml`` variables in the `role vbotka.freebsd.postinstall
      defaults`_
 
 ansible.cfg
@@ -169,9 +174,9 @@ Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt

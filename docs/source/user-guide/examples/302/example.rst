@@ -11,6 +11,9 @@
    single: module vbotka.freebsd.cgetent; Example 302
    single: vbotka.freebsd.cgetent; Example 302
    single: cgetent; Example 302
+   single: /usr/share/misc/termcap; Example 302
+   single: /etc/login.conf; Example 302
+   single: pb-test-01.yml; Example 302
 
 Use case
 ^^^^^^^^
@@ -31,10 +34,12 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_05``, in the playbook ``pb-test-01.yml``, use
+  :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>` to query and display the
+  ``default`` entry from:
 
-  * In the playbook ``pb-test-01.yml``, test the module
-    :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>`.
+  * ``/usr/share/misc/termcap``
+  * ``/etc/login.conf``
 
 Requirements
 ^^^^^^^^^^^^
@@ -44,7 +49,12 @@ Requirements
 Notes
 ^^^^^
 
-* TBD
+* :ref:`vbotka.freebsd.cgetent <ug_module_cgetent>` reads FreeBSD
+  capability databases (`getcap(3)`_ format) and returns the parsed key-value
+  pairs in the ``cgetent`` return dictionary (``out.cgetent``).
+* Privilege escalation (``ansible_become=true``) is not needed in
+  ``iocage.ini`` to query world-readable capability databases such as
+  ``/usr/share/misc/termcap`` and ``/etc/login.conf``.
 
 .. seealso::
 
@@ -68,8 +78,8 @@ Playbook pb-test-01.yml
 .. literalinclude:: pb-test-01.yml
    :language: yaml+jinja
 
-Playbook output - Test
-^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Test module cgetent
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 

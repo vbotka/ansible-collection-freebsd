@@ -12,6 +12,10 @@
    single: vbotka.freebsd.ucl; Example 301
    single: ucl; Example 301
    single: UCL (Universal Configuration Language); Example 301
+   single: uclcmd; Example 301
+   single: /etc/pkg/FreeBSD.conf; Example 301
+   single: pb-test-01.yml; Example 301
+   single: pb-test-02.yml; Example 301
 
 Use case
 ^^^^^^^^
@@ -33,26 +37,37 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_05``:
 
   * In the playbook ``pb-test-01.yml``:
 
-    * Install `uclcmd`_.
-    * Get ``FreeBSD.url`` from ``/etc/pkg/FreeBSD.conf``.
+    * Install `uclcmd`_ using `community.general.pkgng`_ module.
+    * Get and display ``FreeBSD.url`` from ``/etc/pkg/FreeBSD.conf``
+      using the :ref:`vbotka.freebsd.ucl <ug_module_ucl>` module.
 
   * In the playbook ``pb-test-02.yml``:
 
-    * Update ``FreeBSD.enabled`` in ``/etc/pkg/FreeBSD.conf``.
+    * Set ``FreeBSD.enabled`` to ``no`` in ``/etc/pkg/FreeBSD.conf``
+      (run with ``--check --diff``).
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_module_ucl`
+* `uclcmd`_ on the managed nodes (installed in ``pb-test-01.yml``)
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD
+* :ref:`vbotka.freebsd.ucl <ug_module_ucl>` requires `uclcmd`_ on the
+  managed node (installed in ``pb-test-01.yml`` with
+  ``-t install -e install=true``).
+* Privilege escalation (``become: true``) is used to install `uclcmd`_ and
+  modify ``/etc/pkg/FreeBSD.conf``, whereas reading ``FreeBSD.url`` with
+  ``-t test`` runs without ``become``.
+* ``pb-test-02.yml`` is executed with ``--check --diff`` to preview the
+  change without modifying ``/etc/pkg/FreeBSD.conf``.
 
 .. seealso::
 

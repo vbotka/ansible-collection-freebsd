@@ -22,10 +22,18 @@ This example extends :ref:`example_203`.
    single: property notes; Example 206
    single: notes; Example 206
    single: inventory vbotka.freebsd.iocage2; Example 206
+   single: inventory ansible.builtin.constructed; Example 206
    single: module vbotka.freebsd.iocage; Example 206
    single: module ansible.builtin.command; Example 206
+   single: option inventory_hostname_tag; Example 206
+   single: inventory_hostname_tag; Example 206
+   single: alias; Example 206
    single: option compose; Example 206
    single: compose; Example 206
+   single: option groups; Example 206
+   single: groups; Example 206
+   single: option keyed_groups; Example 206
+   single: keyed_groups; Example 206
    single: option get_properties; Example 206
    single: get_properties; Example 206
    single: option hooks_results; Example 206
@@ -79,7 +87,6 @@ Create one jail with a fixed IP:
        notes: alias=test_611
        swarm: sw_01
        clone_from: ansible-client
-       class: [test]
        properties:
          vnet: 1
          ip4_addr: 'vnet0|172.16.99.211/24'
@@ -112,9 +119,9 @@ The :ref:`module vbotka.freebsd.iocage <ug_module_iocage>` does not work with
 multiple names. Use ``ansible.builtin.command`` instead. Such a task is not
 idempotent anyway if the ``UUID`` is generated automatically. Example commands:
 
-.. code-block:: bash
+.. code-block:: console
 
-   shell> iocage create --short --template ansible-client --count 2  bpf=1  dhcp=1  vnet=1  notes="vmm=iocage_06 class=test swarm=sw_01"
+   shell> iocage create --short --template ansible-client --count 2 bpf=1 dhcp=1 vnet=1 notes="vmm=iocage_06 class=test swarm=sw_01"
    shell> iocage start 0f7541de 1be5e937
 
 **The variable iocage_tags**
@@ -152,37 +159,38 @@ Tree
   .
   ├── ansible.cfg
   ├── hosts
-  │   ├── 06_iocage2.yml
-  │   └── 99_constructed.yml
+  │   ├── 06_iocage2.yml
+  │   └── 99_constructed.yml
   ├── host_vars
   │   └── iocage_06
-  │       └── iocage2.yml
+  │       └── iocage.yml
   ├── iocage.ini
   └── pb-test.yml
 
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook
+  :ref:`ug_pb-iocage-ansible-clients`:
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, use:
+  * Use :ref:`ug_module_iocage` to create and start one jail with a fixed IP.
+  * Use ``ansible.builtin.command`` to create and start two DHCP jails with
+    generated UUIDs.
 
-    * :ref:`ug_module_iocage` to:
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_:
 
-      * Create one jail with a fixed IP.
-      * Start the jail.
+  * Retrieve ``hooks_results`` and compose ``iocage_tags`` and
+    ``ansible_host``.
+  * Create inventory groups ``test_06``, ``test``, ``vmm_*``, and
+    ``swarm_*``.
 
-    * Module ``ansible.builtin.command`` to:
+* Targeting the jails in the group ``test``, in the playbook
+  ``pb-test.yml``:
 
-      * Create two DHCP jails with generated UUIDs.
-      * Start the jails.
-
-* On all created jails in the group ``test``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails, ``ansible_jail_*`` variables, and iocage tags.
-    * Test the connection to cloned jails.
+  * Display jails, ``ansible_host``, ``iocage_tags``, ``iocage_hooks``, and
+    inventory groups.
+  * Test the connection to the jails.
 
 Requirements
 ^^^^^^^^^^^^
@@ -190,26 +198,26 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
-* Templates created in the example :ref:`example_202`.
-* Root privileges on the managed nodes.
+* Templates created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* The dash '-' is used in `binary iocage`_ to represent a missing
+* The dash ``'-'`` is used in `binary iocage`_ to represent a missing
   value. See, for example:
 
   * `ioc_list.py#L258`_
 
   * `ioc_list.py#L275`_
 
-  * The inventory plugin :ref:`vbotka.freebsd.iocage2
-    <ug_inventory_iocage2>` uses this convention too::
+* The inventory plugin :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` uses this convention too::
 
-      if iocage_ip4_dict['ip4']:
-          iocage_ip4 = ','.join([d['ip'] for d in iocage_ip4_dict['ip4']])
-      else:
-          iocage_ip4 = '-'
+    if iocage_ip4_dict['ip4']:
+        iocage_ip4 = ','.join([d['ip'] for d in iocage_ip4_dict['ip4']])
+    else:
+        iocage_ip4 = '-'
 
 .. seealso::
 
@@ -223,7 +231,7 @@ Templates
    [iocage_06]# iocage list -lt
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: console
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -303,12 +311,8 @@ Graph
 Jails
 ^^^^^
 
-.. code-block:: console
-
-   [iocage_06]# iocage list -l
-
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
 
 Playbook pb-test.yml
 ^^^^^^^^^^^^^^^^^^^^
@@ -331,6 +335,6 @@ Playbook output - Display variables
 
    The command below stops and destroys the jails in ``swarms``::
 
-     ansible-playbook -i iocage.ini \
-                      -t swarm_destroy -e swarm_destroy=true \
-                      vbotka.freebsd.pb_iocage_ansible_clients.yml
+     (env) > ansible-playbook -i iocage.ini \
+                              -t swarm_destroy -e swarm_destroy=true \
+                              vbotka.freebsd.pb_iocage_ansible_clients.yml

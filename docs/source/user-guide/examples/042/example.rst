@@ -14,6 +14,7 @@
    single: filter vbotka.freebsd.ast_to_nginx; Example 042
    single: vbotka.freebsd.ast_to_nginx; Example 042
    single: ast_to_nginx; Example 042
+   single: crossplane; Example 042
 
 Use case
 ^^^^^^^^
@@ -54,12 +55,12 @@ Requirements
 Notes
 ^^^^^
 
-The ``ast_to_nginx`` filter requires the Python `package crossplane`_
-on the Ansible controller.
+* The ``ast_to_nginx`` filter requires the Python `package crossplane`_
+  on the Ansible controller.
 
 .. seealso::
 
-   * Example :ref:`example_527`
+   * :ref:`example_527`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -82,7 +83,7 @@ Playbook output - Test to_ast
    (env) > ansible-playbook -i localhost, pb-test-ast.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :emphasize-lines: 6-30
 
@@ -101,6 +102,6 @@ Playbook output - Test ast_to_nginx
    (env) > ansible-playbook -i localhost, pb-test-nginx.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :emphasize-lines: 6-19

@@ -18,6 +18,7 @@ This example extends :ref:`example_203`.
    single: notes; Example 204
    single: filter vbotka.freebsd.iocage; Example 204
    single: inventory vbotka.freebsd.iocage2; Example 204
+   single: inventory ansible.builtin.constructed; Example 204
    single: module ansible.builtin.command; Example 204
    single: pb-iocage-ansible-clients-v2.yml; Example 204
    single: option get_properties; Example 204
@@ -27,6 +28,9 @@ This example extends :ref:`example_203`.
    single: option compose; Example 204
    single: compose; Example 204
    single: option groups; Example 204
+   single: groups; Example 204
+   single: option keyed_groups; Example 204
+   single: keyed_groups; Example 204
    single: option iocage --count; Example 204
    single: option iocage --short; Example 204
    single: option iocage --template; Example 204
@@ -100,40 +104,40 @@ Synopsis
 * In the playbook ``pb-test-filter.yml``, test the filter
   :ref:`vbotka.freebsd.iocage <ug_filter_iocage>`.
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb-iocage-ansible-clients-v2.yml``:
 
-  * In the playbook ``pb-iocage-ansible-clients-v2.yml``, use:
+  * Run `iocage(8)`_ via `ansible.builtin.command`_ and parse the output
+    with the filter :ref:`vbotka.freebsd.iocage <ug_filter_iocage>` to build
+    ``iocage_jails``.
+  * Create and start jails.
+  * Optionally, stop and destroy the jails.
 
-    * The module ``ansible.builtin.command`` to:
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_:
 
-      * Create the variable ``iocage_jails``.
-      * Create jails.
-      * Start jails.
-      * Optionally, stop and destroy the jails.
+  * Compose ``iocage_tags`` and ``ansible_host``.
+  * Create inventory groups ``test_05``, ``test_06``, ``test``, ``swarm_*``,
+    and ``vmm_*``.
 
-* On all created jails in the group ``test``:
+* Targeting the jails in the group ``test``, in the playbook
+  ``pb-test.yml``:
 
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails and selected variables.
+  * Display jails and selected variables.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_filter_iocage`
 * :ref:`ug_inventory_iocage2`
-* Templates created in the example :ref:`example_202`.
-* Root privileges on the managed nodes.
+* Templates created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* This example doesn't need the filters:
-
-  * :ref:`project <ug_filter_project>`
-  * :ref:`combine_properties <ug_filter_combine_properties>`
-
-  The variables are created from Jinja expressions.
+* This example doesn't need the filters :ref:`project <ug_filter_project>` or
+  :ref:`combine_properties <ug_filter_combine_properties>` because the
+  variables are created from Jinja expressions.
 
 .. seealso::
 
@@ -157,12 +161,12 @@ hosts
 .. literalinclude:: hosts/05_iocage2.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 4-5,8
+   :emphasize-lines: 4-6,8
 
 .. literalinclude:: hosts/06_iocage2.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 4-5,8
+   :emphasize-lines: 4-6,8
 
 .. literalinclude:: hosts/99_constructed.yml
    :language: yaml+jinja
@@ -171,7 +175,7 @@ hosts
 
 .. note::
 
-   * The option ``get_properties: True`` is needed to get the dictionary
+   * The option ``get_properties: true`` is needed to get the dictionary
      ``iocage_properties``.
 
    * The option ``hooks_results`` is needed to get the list ``iocage_hooks``.
@@ -217,11 +221,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml
@@ -245,6 +249,6 @@ Playbook output - Display variables
 
    The command below stops and destroys the jails in ``swarms``::
 
-     ansible-playbook -i iocage.ini \
-                      -t swarm_destroy -e swarm_destroy=true \
-                      pb-iocage-ansible-clients-v2.yml
+     (env) > ansible-playbook -i iocage.ini \
+                              -t swarm_destroy -e swarm_destroy=true \
+                              pb-iocage-ansible-clients-v2.yml

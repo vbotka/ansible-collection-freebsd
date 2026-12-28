@@ -42,16 +42,16 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb-iocage-display-datasets.yml``,
+  use the module :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to get
+  `iocage datasets`_ and set the variables:
 
-  * In the playbook ``pb-iocage-display-datasets.yml``, use the module
-    :ref:`vbotka.freebsd.iocage <ug_module_iocage>` to get `iocage datasets`_
-    and create variables:
+  * ``iocage_jails``
+  * ``iocage_plugins``
+  * ``iocage_releases``
+  * ``iocage_templates``
 
-    * iocage_jails
-    * iocage_plugins
-    * iocage_releases
-    * iocage_templates
+* Display the variables.
 
 Requirements
 ^^^^^^^^^^^^
@@ -97,38 +97,38 @@ Datasets on iocage_05
 ^^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: out/out-01.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -r
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -P
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 Datasets on iocage_06
 ^^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -r
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -P
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 ansible.cfg
@@ -145,12 +145,10 @@ Inventory iocage.ini
 
 .. note::
 
-   * The escalation ``become=true`` is not necessary.
+   * Privilege escalation (``ansible_become=true``) is not necessary.
 
-   * ``root`` is not needed to run ``iocage list ...`` when DHCP isn't used.
-
-   * ``admin`` executes the module ``vbotka.freebsd.iocage`` on the iocage hosts
-     and creates the variables ``iocage_*``.
+   * ``admin`` runs the module ``vbotka.freebsd.iocage`` on the ``iocage``
+     hosts to populate the ``iocage_*`` variables.
 
 Playbook pb-iocage-display-datasets.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

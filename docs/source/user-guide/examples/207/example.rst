@@ -31,7 +31,9 @@
    single: option compose; Example 207
    single: compose; Example 207
    single: option groups; Example 207
+   single: groups; Example 207
    single: option keyed_groups; Example 207
+   single: keyed_groups; Example 207
    single: variable iocage_jails; Example 207
    single: iocage_jails; Example 207
    single: variable iocage_hooks; Example 207
@@ -40,6 +42,8 @@
    single: iocage_properties; Example 207
    single: variable iocage_tags; Example 207
    single: iocage_tags; Example 207
+   single: variable iocage_classes; Example 207
+   single: iocage_classes; Example 207
    single: option iocage --count; Example 207
    single: option iocage --short; Example 207
    single: option iocage --template; Example 207
@@ -79,47 +83,47 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook :ref:`ug_pb-iocage-project-create`:
 
-  * In the playbook :ref:`ug_pb-iocage-project-create`, use:
+  * Use ``ansible.builtin.command`` and the `iocage(8)`_ utility to:
 
+    * Create jails.
+    * Set properties.
+    * Start jails.
 
-    * Module ``ansible.builtin.command`` and `iocage(8)`_ utility to:
+* In the inventory plugin :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>`, retrieve the inventory.
 
-      * Create jails.
-      * Set properties.
-      * Start jails.
+* In the inventory plugin `ansible.builtin.constructed`_, create inventory
+  groups and `compose`_ variables:
 
-  * In the inventory plugin :ref:`vbotka.freebsd.iocage2 <ug_inventory_iocage2>`
-    create inventory.
+  * ``iocage_tags``
+  * ``iocage_classes``
+  * ``ansible_host``
+  * ``ansible_jail_host``
+  * ``ansible_jail_name``
 
-  * In the inventory plugin `ansible.builtin.constructed`_ create inventory
-    groups and `compose`_ variables:
+* Targeting all created jails, in the playbook ``pb-test.yml``:
 
-    * iocage_tags
-    * iocage_classes
-    * ansible_host
-    * ansible_jail_host
-    * ansible_jail_name
-
-* On all created jails:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails and selected  variables.
+  * Display jails, ``iocage_classes``, ``iocage_tags``, and selected
+    variables.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Playbook :ref:`ug_pb-iocage-project-create`
+* :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
-* Templates created in the example :ref:`example_202`.
-* Root privileges on the managed nodes.
+* :ref:`ug_filter_project`
+* Templates created in :ref:`example_202`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* ``vbotka.freebsd.pb_iocage_project_create.yml`` is a collection playbook
+  invoked by FQCN; ``vbotka.freebsd.pb_iocage_project_destroy.yml`` can be
+  used to destroy the created project jails.
 
 .. seealso::
 
@@ -139,8 +143,8 @@ Templates
    :language: console
    :caption: [iocage_06]# iocage list -lt
 
-Jails
-^^^^^
+Initial jails
+^^^^^^^^^^^^^
 
 .. literalinclude:: out/out-03.txt
    :language: console
@@ -149,10 +153,6 @@ Jails
 .. literalinclude:: out/out-04.txt
    :language: console
    :caption: [iocage_06]# iocage list -l
-
-.. note::
-
-   This example runs with pre-existing jails.
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -218,11 +218,6 @@ Graph
 
 .. literalinclude:: out/out-06.txt
    :language: console
-
-.. note::
-
-   The jails ``pkg_repo``, ``repos``, and ``repos_devel`` are included only
-   once. See :ref:`ug_qa_inventory_flat`.
 
 Jails
 ^^^^^

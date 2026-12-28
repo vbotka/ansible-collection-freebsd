@@ -23,7 +23,7 @@ See the concept :ref:`ug_concepts_project`.
 Tree
 ^^^^
 
-.. code-block:: console
+::
 
   shell> tree .
   .
@@ -33,10 +33,12 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* Restructure a dictionary of jails defined with ``vmm`` (host) and ``class``
-  attributes:
+* In the playbook ``pb.yml``, use the filter
+  :ref:`vbotka.freebsd.project <ug_filter_project>` on the control node to
+  restructure a dictionary of jails defined with ``vmm`` (host) and
+  ``class`` attributes:
 
-  * Group full jail specifications under their respective host (``vmm``).
+  * Group full jail specifications under their respective hosts (``vmm``).
 
   * Invert the ``class`` attribute into a reverse-lookup dictionary mapping
     class names to lists of jail names.
@@ -67,6 +69,6 @@ Playbook output - Test filter project
    (env) > ansible-playbook -i localhost, pb.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :emphasize-lines: 6-24,29-33

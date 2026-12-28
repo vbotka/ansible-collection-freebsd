@@ -23,7 +23,7 @@ to get the collection metadata from ``MANIFEST.json`` or ``galaxy.yml``.
 Tree
 ^^^^
 
-.. code-block:: console
+::
 
   shell> tree .
   .
@@ -63,7 +63,7 @@ Playbook pb.yml
 .. literalinclude:: pb.yml
    :language: yaml+jinja
 
-Playbook output - collection metadata
+Playbook output - Collection metadata
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
@@ -72,3 +72,4 @@ Playbook output - collection metadata
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:

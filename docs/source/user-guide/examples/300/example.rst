@@ -10,13 +10,15 @@
 .. index::
    single: module vbotka.freebsd.service; Example 300
    single: vbotka.freebsd.service; Example 300
+   single: service; Example 300
    single: filter community.general.jc; Example 300
    single: community.general.jc; Example 300
+   single: pb-test.yml; Example 300
 
 Use case
 ^^^^^^^^
 
-Test the :ref:`module vbotka.freebsd.service <ug_module_service>`.
+Test the module :ref:`vbotka.freebsd.service <ug_module_service>`.
 
 Tree
 ^^^^
@@ -32,24 +34,29 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_05``, in the playbook ``pb-test.yml``, use the
+  :ref:`vbotka.freebsd.service <ug_module_service>` module to query and display:
 
-  * In the playbook ``pb-test.yml``, display:
-
-    * ``sshd`` ``rcvar``.
-    * ``sshd`` ``status``.
-    * ``sshd`` ``synopsis``.
-    * Enabled services.
+  * ``sshd`` ``rcvar``.
+  * ``sshd`` ``status``.
+  * ``sshd`` ``synopsis``.
+  * Enabled services.
+  * ``sshd`` ``rcvar`` parsed with ``community.general.jc('ini')``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * :ref:`ug_module_service`
+* Python ``jc`` package on the control node
 
 Notes
 ^^^^^
 
-* TBD
+* Privilege escalation (``ansible_become=true``) is not needed in
+  ``iocage.ini`` for read-only `service(8)`_ queries (``rcvar``,
+  ``status``, ``synopsis``, and ``enabled``).
+* The filter `community.general.jc`_ requires the Python ``jc`` package on
+  the Ansible control node.
 
 .. seealso::
 

@@ -11,15 +11,20 @@ This example extends :ref:`example_200`.
 
 .. index::
    single: clones; Example 202
+   single: DHCP; Example 202
+   single: dhclient-exit-hooks; Example 202
    single: ansible-client; Example 202
-   single: template ansible_client; Example 202
+   single: template ansible-client; Example 202
    single: sudoers; Example 202
    single: pb_iocage_template.yml; Example 202
    single: pb_iocage_ansible_clients.yml; Example 202
    single: inventory vbotka.freebsd.iocage2; Example 202
+   single: option hooks_results; Example 202
+   single: hooks_results; Example 202
+   single: iocage_hooks; Example 202
    single: module vbotka.freebsd.iocage; Example 202
-   single: module ansible.posix.authorized; Example 202
-   single: ansible.posix.authorized; Example 202
+   single: module ansible.posix.authorized_key; Example 202
+   single: ansible.posix.authorized_key; Example 202
    single: module ansible.builtin.lineinfile; Example 202
    single: ansible.builtin.lineinfile; Example 202
    single: module community.general.sysrc; Example 202
@@ -27,6 +32,7 @@ This example extends :ref:`example_200`.
    single: option compose; Example 202
    single: compose; Example 202
    single: option groups; Example 202
+   single: act_dhclient; Example 202
    single: act_user; Example 202
    single: act_pk; Example 202
    single: act_sudo; Example 202
@@ -40,7 +46,7 @@ Use case
 
 Create the `iocage template`_ ``ansible-client``. Configure
 `dhclient-exit-hooks`_. Create jails from the template. Obtain IP addresses via
-DHCP. In the inventory plugin, configure ``hooks_results`` and create the
+DHCP. In the inventory plugins, configure ``hooks_results`` and create the
 variable ``ansible_host``.
 
 For example, the hook below:
@@ -64,22 +70,34 @@ creates IP address files:
    shell> cat /zroot/iocage/jails/test-131/root/var/db/dhclient-hook.address.epair0b
    10.1.0.130
 
-In the configuration of the iocage plugin, set the option ``hooks_results`` to
-read the file(s) created by the hook(s) and use the IP address(es) to compose
-the variable ``ansible_host``:
+In the configuration of the ``iocage2`` inventory plugin, set the option
+``hooks_results`` to read the file(s) created by the hook(s), and use the
+``constructed`` plugin to compose the variable ``ansible_host`` from the IP
+address(es):
 
 .. code-block:: console
 
-   shell> cat hosts/01_iocage.yml
+   shell> cat hosts/05_iocage2.yml
 
 .. code-block:: yaml+jinja
    :force:
    :emphasize-lines: 3-4
 
-   plugin: vbotka.freebsd.iocage
+   plugin: vbotka.freebsd.iocage2
    ...
    hooks_results:
      - /var/db/dhclient-hook.address.epair0b
+
+.. code-block:: console
+
+   shell> cat hosts/99_constructed.yml
+
+.. code-block:: yaml+jinja
+   :force:
+   :emphasize-lines: 3-4
+
+   plugin: ansible.builtin.constructed
+   ...
    compose:
      ansible_host: iocage_hooks.0
 
@@ -103,8 +121,8 @@ Tree
   │   ├── pk_admins.txt
   │   └── pkgs.json
   ├── group_vars
-  │   └── iocage
-  │       └── iocage.yml
+  │   └── iocage
+  │       └── iocage.yml
   ├── hosts
   │   ├── 05_iocage2.yml
   │   ├── 06_iocage2.yml
@@ -120,36 +138,34 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in addition to the configuration in
+  :ref:`example_200`:
 
-  * In addition to the configuration in :ref:`example_200`:
+  * Configure ``dhclient-exit-hooks`` in the template ``ansible-client``.
+  * Create jails from this template and start them.
+  * Display the lists of jails.
 
-    * Configure ``dhclient-exit-hooks`` in the template ``ansible-client``.
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_:
 
-    * Configure ``hooks_results`` in the inventory plugin and create the variable
-      ``ansible_host``.
+  * Configure ``hooks_results`` and compose the variable ``ansible_host``.
 
-    * Create jails from this template and start them.
+* Targeting the jails in the group ``test_202``, in the playbook
+  ``pb-test.yml``:
 
-    * Display selected variables.
-
-* On all created jails in the group ``test``:
-
-  * In the playbook ``pb-test.yml``:
-
-    * Display jails and selected variables.
+  * Display jails and selected variables.
 
 Requirements
 ^^^^^^^^^^^^
 
-* DHCP server.
+* DHCP server
 * Playbook :ref:`ug_pb-iocage-template`
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
-* An activated ``iocage`` installation.
-* Fetched releases.
-* Root privileges on the managed nodes.
+* An activated ``iocage`` installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -182,12 +198,12 @@ hosts
 .. literalinclude:: hosts/05_iocage2.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 5
+   :emphasize-lines: 5-6
 
 .. literalinclude:: hosts/06_iocage2.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 5
+   :emphasize-lines: 5-6
 
 .. literalinclude:: hosts/99_constructed.yml
    :language: yaml+jinja
@@ -231,7 +247,8 @@ host_vars
 
 .. note::
 
-   * The dhclient hooks ``act_dhclient`` will be created in ``/etc``.
+   * The ``dhclient`` hook script defined in ``act_dhclient`` will be created
+     in ``/etc``.
 
 files
 ^^^^^
@@ -249,16 +266,17 @@ Playbook output - Create templates
 
 .. literalinclude:: out/out-01.txt
    :language: yaml+jinja
+   :force:
 
 Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 Playbook output - Create and start jails
@@ -302,11 +320,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml
@@ -330,8 +348,8 @@ Playbook output - Display variables
 
    The command below stops and destroys the created jails::
 
-     ansible-playbook -i iocage.ini \
-                      -t clone_destroy \
-                      -e clone_destroy=true \
-                      -e iocage_module=false \
-                      vbotka.freebsd.pb_iocage_ansible_clients.yml
+     (env) > ansible-playbook -i iocage.ini \
+                              -t clone_destroy \
+                              -e clone_destroy=true \
+                              -e iocage_module=false \
+                              vbotka.freebsd.pb_iocage_ansible_clients.yml

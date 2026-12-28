@@ -14,23 +14,25 @@
    single: project; Example 045
    single: swarms; Example 045
    single: property notes; Example 045
+   single: notes; Example 045
 
 Use case
 ^^^^^^^^
 
-Test the filter :ref:`vbotka.freebsd.combine_properties <ug_filter_combine_properties>`.
+Test the filter :ref:`vbotka.freebsd.combine_properties
+<ug_filter_combine_properties>`.
 
 Tree
 ^^^^
 
-.. code-block:: console
+::
 
-   shell> tree .
-   .
-   ├── ansible.cfg
-   ├── iocage.ini
-   ├── pb-project.yml
-   └── pb.yml
+  shell> tree .
+  .
+  ├── ansible.cfg
+  ├── iocage.ini
+  ├── pb-project.yml
+  └── pb.yml
 
 Synopsis
 ^^^^^^^^
@@ -90,7 +92,7 @@ Playbook output - Test jails and swarms
    (env) > ansible-playbook -i iocage.ini -l iocage_06 pb.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
 
 Playbook pb-project.yml
@@ -107,5 +109,5 @@ Playbook output - Test project
    (env) > ansible-playbook -i iocage.ini -l iocage_06 pb-project.yml
 
 .. literalinclude:: out/out-02.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:

@@ -142,7 +142,7 @@ hosts
 .. literalinclude:: hosts/99_constructed.yml
    :language: yaml+jinja
    :caption:
-   :emphasize-lines: 4-5,11-13
+   :emphasize-lines: 4-5,11-12
 
 .. note::
 
