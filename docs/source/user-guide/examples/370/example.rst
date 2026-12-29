@@ -13,10 +13,15 @@
    single: firewall; Example 370
    single: role vbotka.freebsd.pf; Example 370
    single: vbotka.freebsd.pf; Example 370
+   single: pf_enable; Example 370
+   single: pf_install; Example 370
+   single: pf_log_all_blocked; Example 370
+   single: pf_pass_all_localnet; Example 370
    single: blacklistd; Example 370
    single: fail2ban; Example 370
    single: sshguard; Example 370
    single: NAT; Example 370
+   single: pb.yml; Example 370
 
 Use case
 ^^^^^^^^
@@ -39,30 +44,29 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* The Ansible controller connects to the iocage host ``iocage_04`` at
+  ``10.1.0.29`` configured in ``/etc/rc.conf``:
 
-  * The Ansible controller connects to the iocage host ``iocage_04`` at
-    IP 10.1.0.29 configured in ``/etc/rc.conf``:
+  .. code-block:: ini
 
-    .. code-block:: ini
+     cloned_interfaces="bridge0"
+     create_args_bridge0="addm igb0"
+     ifconfig_bridge0="inet 10.1.0.29/24"
+     ifconfig_igb0="up -tso -vlanhwtso"
 
-       cloned_interfaces="bridge0"
-       create_args_bridge0="addm igb0"
-       ifconfig_bridge0="inet 10.1.0.29/24"
-       ifconfig_igb0="up -tso -vlanhwtso"
+* On ``iocage_04``, in the playbook ``pb.yml``, use the role
+  `vbotka.freebsd.pf`_ to:
 
-  * In the playbook ``pb.yml``, configure:
-
-    * `blacklistd`_, `fail2ban`_, and `sshguard`_
-    * `NAT`_
-    * Log all blocked packets
-    * Pass traffic from ``localnet`` to any destination
+  * Install `fail2ban`_ and `sshguard`_ (``-t pf_packages -e pf_install=true``).
+  * Configure `blacklistd`_, `fail2ban`_, `sshguard`_, `NAT`_, packet logging
+    for blocked traffic, and passing traffic from ``localnet``.
+  * Enable `pf`_ and ``pflog`` in ``/etc/rc.conf`` (``-t pf_rcconf_pf``).
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.pf`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -78,8 +82,9 @@ Notes
 * Inbound flow requires stateful permissions.
 
 * Perimeter defense: failed connection attempts and authentication abuses
-  trigger host-level daemons (``blacklistd``, ``fail2ban``, and ``sshguard``) that inject
-  offending source addresses into PF tables and anchors to isolate threats.
+  trigger host-level daemons (`blacklistd`_, `fail2ban`_, and `sshguard`_)
+  that inject offending source addresses into PF tables and anchors to isolate
+  threats.
 
 .. note::
 
@@ -164,13 +169,12 @@ pf status
 """""""""
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_04]# service pf status
 
 /etc/pf.conf
 """"""""""""
 
-
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: text
    :caption: [iocage_04]# cat /etc/pf.conf

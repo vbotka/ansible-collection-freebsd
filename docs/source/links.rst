@@ -301,6 +301,7 @@
 .. _package ucl: https://pypi.org/project/ucl/
 .. _pf and bridge: https://forums.freebsd.org/threads/pf-and-bridge-4.77952/
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
+.. _pf(4): https://man.freebsd.org/cgi/man.cgi?pf(4)
 .. _pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
 .. _pkg-origin: https://man.freebsd.org/cgi/man.cgi?query=pkg-install
