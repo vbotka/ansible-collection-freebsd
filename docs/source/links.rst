@@ -1,7 +1,3 @@
-.. _from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
-.. _ansible.builtin.from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
-.. _Jinja: https://jinja.palletsprojects.com/en/stable/
-.. _Jinja2: https://jinja.palletsprojects.com/en/stable/
 .. _--flush-cache: https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html#cmdoption-ansible-playbook-flush-cache
 .. _ANSIBLE_DISPLAY_OK_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_ok_hosts
 .. _ANSIBLE_DISPLAY_SKIPPED_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_skipped_hosts
@@ -77,6 +73,8 @@
 .. _Jails FreeBSD Wiki: https://wiki.freebsd.org/Jails/
 .. _Jails and Containers - FreeBSD Handbook: https://docs.freebsd.org/en/books/handbook/jails/
 .. _Jails and Containers: https://docs.freebsd.org/en/books/handbook/jails/
+.. _Jinja2: https://jinja.palletsprojects.com/en/stable/
+.. _Jinja: https://jinja.palletsprojects.com/en/stable/
 .. _Link Aggregation and Failover: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
 .. _Listing Jails: https://freebsd.github.io/iocage/basic-use.html#listing-jails
 .. _Managing BSD hosts with Ansible: https://docs.ansible.com/ansible/latest/os_guide/intro_bsd.html
@@ -165,6 +163,7 @@
 .. _ansible.builtin.add_host: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/add_host_module.html
 .. _ansible.builtin.command: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html
 .. _ansible.builtin.constructed: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/constructed_inventory.html
+.. _ansible.builtin.from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
 .. _ansible.builtin.getent: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/getent_module.html
 .. _ansible.builtin.include_vars: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/include_vars_module.html
 .. _ansible.builtin.meta: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/meta_module.html
@@ -234,12 +233,15 @@
 .. _filter vbotka.freebsd.to_ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/filter/to_ucl/
 .. _firstboot: https://forums.freebsd.org/threads/firstboot.65143/
 .. _forwarding: https://www.dragonflybsd.org/~aggelos/pf/rdr.html
+.. _from_yaml: https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/from_yaml_filter.html
 .. _getcap(3): https://man.freebsd.org/cgi/man.cgi?query=getcap
 .. _git-daemon: https://man.freebsd.org/cgi/man.cgi?query=git-daemon
 .. _git_daemon: https://git-scm.com/book/en/v2/Git-on-the-Server-Git-Daemon
 .. _group_names: https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html#term-group_names
 .. _groups.all: https://docs.ansible.com/projects/ansible/latest/inventory_guide/intro_patterns.html#common-patterns
 .. _groups: https://docs.ansible.com/ansible/latest/reference_appendices/special_variables.html#term-groups
+.. _if_bridge(4): https://man.freebsd.org/cgi/man.cgi?if_bridge(4)
+.. _ifconfig(8): https://man.freebsd.org/cgi/man.cgi?ifconfig(8)
 .. _inventory aliases: https://docs.ansible.com/ansible/latest/inventory_guide/intro_inventory.html#inventory-aliases
 .. _inventory iocage2: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage2/
 .. _inventory iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/inventory/iocage/
@@ -274,28 +276,17 @@
 .. _iocage_template: https://github.com/vbotka/ansible-freebsd-iocage-template/
 .. _jail parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-jail
 .. _jail property: https://freebsd.github.io/iocage/basic-use.html?highlight=properties#set-jail-property
-.. _jail(8): https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
+.. _jail(8): https://man.freebsd.org/cgi/man.cgi?jail(8)
 .. _jail-aware utilities: https://wiki.freebsd.org/Jails/#Jail-specific_and_Jail-aware_Utilities
 .. _jail-aware: https://wiki.freebsd.org/Jails/#Jail-specific_and_Jail-aware_Utilities
 .. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
-.. _jexec(8): https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
-.. _jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
+.. _jexec(8): https://man.freebsd.org/cgi/man.cgi?jexec(8)
 .. _json_query: https://docs.ansible.com/ansible/latest/collections/community/general/json_query_filter.html
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
 .. _libucl: https://www.freshports.org/textproc/libucl
 .. _lighttpd: https://www.lighttpd.net/
 .. _lookup galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _lookup vbotka.freebsd.galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
-.. _man 4 if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
-.. _man if_bridge: https://man.freebsd.org/cgi/man.cgi?query=if_bridge
-.. _man ifconfig: https://man.freebsd.org/cgi/man.cgi?query=ifconfig
-.. _man jail: https://man.freebsd.org/cgi/man.cgi?query=jail&sektion=8
-.. _man jexec: https://man.freebsd.org/cgi/man.cgi?query=jexec&sektion=8
-.. _man pkg.conf: https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
-.. _man pkg: https://man.freebsd.org/cgi/man.cgi?pkg(8)
-.. _man poudriere: https://man.freebsd.org/cgi/man.cgi?poudriere
-.. _man rc.conf: https://man.freebsd.org/cgi/man.cgi?rc.conf
-.. _man service(8): https://man.freebsd.org/cgi/man.cgi?service(8](https://man.freebsd.org/cgi/man.cgi?service(8))
 .. _module iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _module service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _module ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
@@ -312,11 +303,13 @@
 .. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
-.. _pkg.conf(5): https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
 .. _pkg-origin: https://man.freebsd.org/cgi/man.cgi?query=pkg-install
+.. _pkg.conf(5): https://man.freebsd.org/cgi/man.cgi?pkg.conf(5)
 .. _postinstall default variables: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/guide-variables.html
 .. _postinstall: https://ansible-freebsd-postinstall.readthedocs.io/en/latest/
 .. _poudriere port: https://github.com/freebsd/poudriere/
+.. _poudriere(8): https://man.freebsd.org/cgi/man.cgi?poudriere(8)
+.. _rc.conf(5): https://man.freebsd.org/cgi/man.cgi?rc.conf(5)
 .. _rc.d netif restart lagg0: https://forums.freebsd.org/threads/rc-d-netif-restart-lagg0-and-pf.95879/
 .. _redirect SSH ports: https://www.dragonflybsd.org/~aggelos/pf/rdr.html
 .. _redirect ports: https://www.dragonflybsd.org/~aggelos/pf/rdr.html

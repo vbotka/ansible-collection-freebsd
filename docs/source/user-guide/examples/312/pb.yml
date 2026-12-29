@@ -24,6 +24,7 @@
         - name: Get current /etc/login.conf
           vbotka.freebsd.cgetent:
             database: /etc/login.conf
+            resolve_tc: false
 
         - name: Display updated dictionary.
           when: debug | d(false) | bool

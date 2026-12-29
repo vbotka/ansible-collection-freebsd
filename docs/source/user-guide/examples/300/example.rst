@@ -60,7 +60,7 @@ Notes
 
 .. seealso::
 
-   * `man service(8)`_
+   * man `service(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^

@@ -120,7 +120,7 @@ Notes
 .. seealso::
 
    * Forum `pf and bridge`_
-   * `man if_bridge`_
+   * man `if_bridge(4)`_
    * `Changing how I use IP address with FreeBSD's vnet`_
 
 ansible.cfg

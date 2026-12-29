@@ -1,4 +1,4 @@
-.. _example_361:
+f.. _example_361:
 
 361 Configure lagg loadbalance
 ------------------------------
@@ -13,13 +13,21 @@
    single: lagg loadbalance; Example 361
    single: laggproto; Example 361
    single: laggport; Example 361
+   single: fn_cloned_interfaces; Example 361
+   single: fn_ifconfig_lagg0; Example 361
    single: role vbotka.freebsd.network; Example 361
    single: vbotka.freebsd.network; Example 361
+   single: role vbotka.freebsd.postinstall; Example 361
+   single: vbotka.freebsd.postinstall; Example 361
+   single: /etc/resolv.conf; Example 361
+   single: /etc/resolvconf.conf; Example 361
+   single: pb-postinstall.yml; Example 361
+   single: pb-network.yml; Example 361
 
 Use case
 ^^^^^^^^
 
-Use the role `vbotka.freebsd.network`_ to configure `lagg`_ loadbalance.
+Use the role `vbotka.freebsd.network`_ to configure `lagg`_ ``loadbalance``.
 
 Tree
 ^^^^
@@ -38,8 +46,8 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* The Ansible controller connects to the iocage host ``iocage_03`` at
-  IP 10.1.0.17 configured in ``/etc/rc.conf`` of the managed node:
+* The Ansible controller connects to the iocage host ``iocage_03`` at IP
+  10.1.0.17 configured in ``/etc/rc.conf`` of the managed node:
 
   .. code-block:: ini
 
@@ -60,18 +68,20 @@ Synopsis
      shell> cat /etc/resolvconf.conf
      resolvconf="NO"
 
-* In the playbook ``pb-postinstall.yml`` on ``iocage_03``, ensure the
-  nameserver is set to 10.1.0.1.
+* In the playbook ``pb-postinstall.yml`` on ``iocage_03``, import ``resolvconf``
+  from `vbotka.freebsd.postinstall`_ to configure ``/etc/resolvconf.conf`` and
+  set the nameserver in ``/etc/resolv.conf`` to ``10.1.0.1``.
 
-* In the playbook ``pb-network.yml`` on ``iocage_03``, configure load
-  balancing across two NICs.
+* In the playbook ``pb-network.yml`` on ``iocage_03``, use
+  `vbotka.freebsd.network`_ to configure ``lagg0`` load balancing across ``ue0``
+  and ``ue1``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.network`_
 * Role `vbotka.freebsd.postinstall`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -80,7 +90,7 @@ Notes
   production is not recommended. See the FreeBSD Forum thread `rc.d netif
   restart lagg0`_ to learn about issues with USB NICs.
 
-* For `HAProxy`_ loadbalancer see the example :ref:`example_436`.
+* For an `HAProxy`_ load balancer, see :ref:`example_436`.
 
 .. note::
 
@@ -91,7 +101,7 @@ Notes
 
    * `Link Aggregation and Failover`_
    * `Wired Networks`_
-   * `man ifconfig`_
+   * man `ifconfig(8)`_
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -123,7 +133,7 @@ Playbook output - Configure resolv.conf
 
 The tasks ``fp_resolvconf`` configure ``/etc/resolvconf.conf`` and
 ``/etc/resolv.conf`` using the modules ``community.general.sysrc`` and
-``ansible.builtin.lineinfile`` respectively. If you are not sure about the
+``ansible.builtin.lineinfile``, respectively. If you are not sure about the
 contents of these files, you may want to clean them before applying the
 configuration:
 
@@ -174,4 +184,4 @@ MAC addresses are sanitized.
    shell> ssh admin@10.1.0.17 ifconfig lagg0
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console

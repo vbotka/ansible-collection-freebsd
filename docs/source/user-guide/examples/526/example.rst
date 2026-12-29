@@ -97,7 +97,7 @@ Requirements
 .. note::
 
    * See `Practical rc.d scripting in BSD`_.
-   * See the option ``firstboot_sentinel`` in `man rc.conf`_.
+   * See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
 
 .. note::
 

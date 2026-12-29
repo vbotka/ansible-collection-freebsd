@@ -71,7 +71,7 @@ Notes
    * FreeBSD Wiki `Building Packages Through Emulation`_
    * FreeBSD Forums `Building ARM Packages with Poudriere`_
    * Documentation `Ansible role FreeBSD Poudriere`_
-   * `man poudriere`_
+   * man `poudriere(8)`_
 
 .. note::
 

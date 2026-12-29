@@ -11,7 +11,7 @@ FreeBSD
 
 * `Jails and Containers`_
 * `Jails FreeBSD Wiki`_
-* `man jail`_
+* man `jail(8)`_
 * `iocage - FreeBSD Jail Manager`_
 * `How to Implement VLANs on FreeBSD`_
 

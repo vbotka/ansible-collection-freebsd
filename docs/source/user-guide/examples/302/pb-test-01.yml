@@ -34,6 +34,7 @@
     - name: Fetch all records from /etc/login.conf
       vbotka.freebsd.cgetent:
         database: /etc/login.conf
+        resolve_tc: false
 
     - name: Display result.
       ansible.builtin.debug:

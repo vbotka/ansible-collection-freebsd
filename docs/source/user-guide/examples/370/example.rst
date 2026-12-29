@@ -90,7 +90,7 @@ Notes
 
    * FreeBSD Handbook `Firewalls`_
    * FreeBSD Forum `pf and bridge`_
-   * `man 4 if_bridge`_
+   * man `if_bridge(4)`_
 
 ansible.cfg
 ^^^^^^^^^^^

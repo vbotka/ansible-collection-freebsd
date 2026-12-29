@@ -2,15 +2,16 @@
 # {{ template_path }}
 
 {% for class_name, caps in fp_login_conf.items() %}
-{{ class_name }}:\
-{% if caps %}
-{% for cap, val in caps.items() %}
+{% set has_caps = caps and (caps.values() | reject('none') | list | length > 0) %}
+{{ class_name }}:{{ '\\' if has_caps else '' }}
+{% if has_caps %}
+{% for cap, val in caps.items() if val is not none %}
 {% if val is sameas true %}
-	:{{ cap }}:\
+{{ '\t' }}:{{ cap }}:{{ '' if loop.last else '\\' }}
 {% elif val is sameas false %}
-	:{{ cap }}@:\
-{% elif val is not none %}
-	:{{ cap }}={{ val }}:\
+{{ '\t' }}:{{ cap }}@:{{ '' if loop.last else '\\' }}
+{% else %}
+{{ '\t' }}:{{ cap }}={{ val }}:{{ '' if loop.last else '\\' }}
 {% endif %}
 {% endfor %}
 {% endif %}

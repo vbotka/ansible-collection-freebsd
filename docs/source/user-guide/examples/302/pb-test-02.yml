@@ -1,4 +1,4 @@
-- name: Test module vbotka.freebsd.cgetent
+- name: Test module vbotka.freebsd.cgetent (termcap).
   hosts: iocage
     
   tasks:
