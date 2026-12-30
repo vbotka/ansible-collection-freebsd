@@ -53,20 +53,23 @@ Synopsis
 
 * On the managed nodes:
 
-  * In the playbook ``pb-sysctl.yml``:
+  * In the playbook ``pb-sysctl.yml``, import ``sysctl`` from the role
+    `vbotka.freebsd.postinstall`_ to configure kernel settings in
+    ``/etc/sysctl.conf``.
 
-    * Configure kernel settings.
-
-  * In the playbook ``pb-zfs.yml``:
+  * In the playbook ``pb-zfs.yml``, use the role `vbotka.freebsd.zfs`_ to:
 
     * Create `ZFS pools`_.
     * Create and mount `ZFS datasets`_.
+    * Optionally display variables (``fzfs_debug``), list pools
+      (``fzfs_facts_pools``), and list datasets (``fzfs_facts_ds``).
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.zfs`_
 * Role `vbotka.freebsd.postinstall`_
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -187,3 +190,7 @@ Playbook output - List datasets
 .. literalinclude:: out/out-05.txt
    :language: yaml+jinja
    :force:
+
+.. seealso::
+
+   :ref:`ug_qa_iocage_storage_structure`

@@ -7,9 +7,12 @@
    :local:
    :depth: 1
 
-.. index:: single: al_include_dir_vars; Example 411
-.. index:: single: role vbotka.freebsd.lib; Example 411
-.. index:: single: vbotka.freebsd.lib; Example 411
+.. index::
+   single: al_include_dir_vars; Example 411
+   single: al_include_dir_vars_dir; Example 411
+   single: al_vars; Example 411
+   single: role vbotka.freebsd.lib; Example 411
+   single: vbotka.freebsd.lib; Example 411
 
 Use case
 ^^^^^^^^
@@ -45,11 +48,11 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``localhost``, in the playbook ``pb.yml``, use the task file
+  `al_include_dir_vars.yml`_ from `vbotka.freebsd.lib`_ to:
 
-  * Create a dictionary of variables from nested directories in the controller's
-    directory ``al_vars``.
-
+  * Create a dictionary (``al_vars``) of variables' values from nested
+    directories in ``al_vars``.
   * Display the created dictionary.
 
 Requirements
@@ -60,7 +63,13 @@ Requirements
 Notes
 ^^^^^
 
-* TBD
+* ``al_include_dir_vars`` builds the nested dictionary ``al_vars`` mirroring
+  the directory hierarchy under ``al_include_dir_vars_dir``
+  (``al_vars/team/{devel,production,qa}`` maps to
+  ``al_vars.team.{devel,production,qa}``).
+* The files under ``al_vars/team/`` do not require a ``.yml`` extension and
+  contain YAML lists rather than ``key: value`` variable declarations; each
+  file's contents become the value of the corresponding key.
 
 .. note::
 

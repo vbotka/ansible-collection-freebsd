@@ -46,12 +46,6 @@ changed: [www_2]
 RUNNING HANDLER [vbotka.freebsd.apache : Enable and start vbotka.freebsd.apache] ***
 changed: [www_2]
 
-RUNNING HANDLER [vbotka.freebsd.apache : Restart vbotka.freebsd.apache] ********
-changed: [www_2]
-
-RUNNING HANDLER [vbotka.freebsd.apache : Reload vbotka.freebsd.apache] *********
-ok: [www_2]
-
 PLAY RECAP *********************************************************************
-www_2                      : ok=13   changed=8    unreachable=0    failed=0    skipped=30   rescued=0    ignored=0   
+www_2                      : ok=11   changed=7    unreachable=0    failed=0    skipped=32   rescued=0    ignored=0   
 

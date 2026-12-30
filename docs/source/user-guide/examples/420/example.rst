@@ -9,8 +9,15 @@
 
 .. index::
    single: Apache HTTP Server; Example 420
+   single: apache24; Example 420
+   single: template ansible-apache; Example 420
+   single: ansible-apache; Example 420
    single: role vbotka.freebsd.apache; Example 420
    single: vbotka.freebsd.apache; Example 420
+   single: inventory vbotka.freebsd.iocage2; Example 420
+   single: connection vbotka.freebsd.jailexec; Example 420
+   single: apache_install; Example 420
+   single: apache_directory_blocks; Example 420
 
 Use case
 ^^^^^^^^
@@ -39,25 +46,41 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook :ref:`ug_pb-iocage-ansible-clients`,
+  create and start the jail ``www-1`` (alias ``www_1``) from the template
+  ``ansible-apache``.
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create jails
-    from the template ``ansible-apache``.
-
-* On the created jails:
-
-  * In the playbook ``pb-apache.yml``, configure and start the `Apache HTTP Server`_.
+* On ``www_1``, in the playbook ``pb-apache.yml``, use the role
+  `vbotka.freebsd.apache`_ to configure and start the
+  `Apache HTTP Server`_.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.apache`_
-* Template ``ansible-apache`` created in the example :ref:`example_209`.
+* Playbook :ref:`ug_pb-iocage-ansible-clients`
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Template ``ansible-apache`` created in :ref:`example_209`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``host_vars/www_1/apache.yml``, ``apache_install: false`` disables package
+  installation in `vbotka.freebsd.apache`_ because `www/apache24`_ is already
+  installed in the ``ansible-apache`` template (:ref:`example_209`).
+
+* ``apache_confd: false`` skips managing ``conf.d`` files; only
+  ``/usr/local/etc/apache24/httpd.conf`` and
+  ``/usr/local/etc/apache24/Includes/usr-local-www-apache-data.conf`` are
+  configured.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage ``www_1``
+  from ``iocage_06`` without requiring SSH access inside the jail (an
+  alternative ``ssh`` configuration using ``iocage_hooks.0`` is included as
+  comments).
 
 .. note::
 
@@ -66,7 +89,7 @@ Notes
 
 .. seealso::
 
-   * `FreeBSD Handbook 32.9. Apache HTTP Server`_
+   * `FreeBSD Handbook 33.9. Apache HTTP Server`_
    * `Apache HTTP Server`_
    * man `iocage(8)`_
 

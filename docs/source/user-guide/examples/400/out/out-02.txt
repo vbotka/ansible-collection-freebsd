@@ -42,14 +42,14 @@ ok: [iocage_05] =>
           - extra_zfs_properties: {compression: lz4, mountpoint: /export}
             name: iocage/export
             state: present
+          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/obj}
+            name: iocage/obj
+            state: present
           - extra_zfs_properties: {compression: lz4, mountpoint: /usr/ports}
             name: iocage/ports
             state: present
           - extra_zfs_properties: {compression: lz4, mountpoint: /usr/src}
             name: iocage/src
-            state: present
-          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/obj}
-            name: iocage/obj
             state: present
 
         fzfs_mountpoints:
@@ -90,17 +90,20 @@ ok: [iocage_06] =>
           - extra_zfs_properties: {compression: lz4, mountpoint: /export}
             name: zroot/export
             state: present
-          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/ports}
-            name: zroot/ports
-            state: present
-          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/src}
-            name: zroot/src
-            state: present
           - extra_zfs_properties: {compression: lz4, mountpoint: /usr/obj}
             name: zroot/obj
             state: present
+          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/ports}
+            name: zroot/ports
+            state: present
           - extra_zfs_properties: {compression: lz4, mountpoint: /usr/local/poudriere}
             name: zroot/poudriere
+            state: present
+          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/local/repo}
+            name: zroot/repo
+            state: present
+          - extra_zfs_properties: {compression: lz4, mountpoint: /usr/src}
+            name: zroot/src
             state: present
 
         fzfs_mountpoints:

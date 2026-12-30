@@ -10,12 +10,19 @@
 .. index::
    single: Apache Virtual Host; Example 421
    single: Apache HTTP Server; Example 421
+   single: apache24; Example 421
+   single: template ansible-apache; Example 421
+   single: ansible-apache; Example 421
    single: role vbotka.freebsd.apache; Example 421
    single: vbotka.freebsd.apache; Example 421
+   single: apache_vhosts; Example 421
+   single: apache_ssl; Example 421
    single: certificate; Example 421
    single: SSL certificate; Example 421
    single: role vbotka.freebsd.certificate; Example 421
    single: vbotka.freebsd.certificate; Example 421
+   single: inventory vbotka.freebsd.iocage2; Example 421
+   single: connection vbotka.freebsd.jailexec; Example 421
 
 Use case
 ^^^^^^^^
@@ -49,32 +56,50 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook :ref:`ug_pb-iocage-ansible-clients`,
+  create and start the jail ``www-3`` (alias ``www_3``) from the template
+  ``ansible-apache``.
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create jails
-    from the template ``ansible-apache``.
+* On ``www_3``:
 
-* On the created jails:
-
-  * In the playbook ``pb-certificate.yml``, create an `SSL certificate`_ for
-    ``www.foo.bar``.
-
+  * In the playbook ``pb-certificate.yml``, use the role
+    `vbotka.freebsd.certificate`_ to create a self-signed `SSL certificate`_
+    for ``www-3`` and ``www.foo.bar``.
   * In the playbook ``pb-data.yml``, create data for ``www.foo.bar``.
-
-  * In the playbook ``pb-apache.yml``, configure and start the `Apache HTTP
-    Server Virtual Host`_ ``www.foo.bar``.
+  * In the playbook ``pb-apache.yml``, use the role
+    `vbotka.freebsd.apache`_ to configure and start the `Apache HTTP Server
+    Virtual Host`_ ``www.foo.bar``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.apache`_
 * Role `vbotka.freebsd.certificate`_
-* Template ``ansible-apache`` created in the example :ref:`example_209`.
+* Playbook :ref:`ug_pb-iocage-ansible-clients`
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Template ``ansible-apache`` created in :ref:`example_209`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``host_vars/www_3/apache.yml``, ``apache_install: false`` disables package
+  installation in `vbotka.freebsd.apache`_ because `www/apache24_` is already
+  installed in the ``ansible-apache`` template (:ref:`example_209`).
+
+* ``pb-certificate.yml`` installs the required `security/py-cryptography`_,
+  `security/py-pyopenssl`_, `security/py-acme`_, and
+  `security/py-acme-tiny`_ packages and generates self-signed certificates
+  for ``www-3`` and ``www.foo.bar`` under ``/usr/local/etc/ssl/``.
+
+* ``pb-data.yml`` copies ``/usr/local/www/apache24/data/`` to
+  ``/usr/local/www/apache24/data-foo-bar`` before ``pb-apache.yml`` enables
+  the virtual host.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage ``www_3``
+  from ``iocage_06`` without requiring SSH access inside the jail.
 
 .. note::
 
@@ -85,8 +110,8 @@ Notes
 
 .. seealso::
 
-   * `FreeBSD Handbook 32.9. Apache HTTP Server`_
-   * `FreeBSD Handbook 32.9.2. Virtual Hosting`_
+   * `FreeBSD Handbook 33.9. Apache HTTP Server`_
+   * `FreeBSD Handbook 33.9.2. Virtual Hosting`_
    * `Apache HTTP Server Virtual Host`_
    * `Apache HTTP Server - SSL/TLS Strong Encryption`_
    * man `iocage(8)`_
@@ -146,14 +171,14 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
-.. literalinclude:: out/out-09.txt
-   :language: bash
+.. literalinclude:: out/out-03.txt
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-certificate.yml

@@ -11,6 +11,8 @@
    single: Poudriere; Example 390
    single: role vbotka.freebsd.poudriere; Example 390
    single: vbotka.freebsd.poudriere; Example 390
+   single: role vbotka.freebsd.postinstall; Example 390
+   single: vbotka.freebsd.postinstall; Example 390
    single: QEMU; Example 390
    single: ARM; Example 390
    single: armv6; Example 390
@@ -42,22 +44,20 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``build.example.com``:
 
   * In the playbook ``pb.yml``, use the role
     `vbotka.freebsd.poudriere`_ to install and configure `Poudriere`_.
-
   * In the playbook ``pb-postinstall.yml``, use the role
     `vbotka.freebsd.postinstall`_ to install and configure `QEMU`_.
-
-  * Build packages.
+  * Create jails and ports trees, and build packages using `poudriere(8)`_.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.poudriere`_
 * Role `vbotka.freebsd.postinstall`_
-* Root privileges on the managed node ``build.example.com``.
+* Root privileges on the managed node ``build.example.com``
 
 Notes
 ^^^^^
@@ -99,8 +99,8 @@ host_vars
 
 .. seealso::
 
-   The variables ``pkgdict_*.yml`` in the directory `defaults/main`_ of
-   the role `vbotka.freebsd_postinstall`_.
+   * The variables ``pkgdict_*.yml`` in the directory `defaults/main`_ of
+     the role `vbotka.freebsd_postinstall`_.
 
 .. literalinclude:: host_vars/build.example.com/fp_qemu.yml
    :language: yaml+jinja
@@ -109,7 +109,7 @@ host_vars
 Playbook pb.yml
 ^^^^^^^^^^^^^^^
 
-Limit ``pkg_dict_*`` for testing.
+Limit ``pkgdict_*`` for testing.
 
 .. literalinclude:: pb.yml
    :language: yaml+jinja
@@ -165,5 +165,5 @@ Build packages
 
 .. seealso::
 
-   * `Export data`_ on how to configure apache24.
+   * `Export data`_ on how to configure ``apache24``.
    * :ref:`example_423`

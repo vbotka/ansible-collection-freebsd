@@ -11,6 +11,11 @@ fzfs_manage:
     extra_zfs_properties:
       compression: 'lz4'
       mountpoint: /export
+  - name: iocage/obj
+    state: present
+    extra_zfs_properties:
+      compression: 'lz4'
+      mountpoint: /usr/obj
   - name: iocage/ports
     state: present
     extra_zfs_properties:
@@ -21,8 +26,3 @@ fzfs_manage:
     extra_zfs_properties:
       compression: 'lz4'
       mountpoint: /usr/src
-  - name: iocage/obj
-    state: present
-    extra_zfs_properties:
-      compression: 'lz4'
-      mountpoint: /usr/obj

@@ -8,15 +8,21 @@
    :depth: 1
 
 .. index::
+   single: HTTPS; Example 430
    single: certificate; Example 430
    single: SSL certificate; Example 430
    single: role vbotka.freebsd.certificate; Example 430
    single: vbotka.freebsd.certificate; Example 430
    single: Apache HTTP Server; Example 430
+   single: apache24; Example 430
+   single: mod_ssl; Example 430
+   single: apache_httpd_conf_ssl; Example 430
    single: role vbotka.freebsd.apache; Example 430
    single: vbotka.freebsd.apache; Example 430
    single: template ansible-apache; Example 430
    single: ansible-apache; Example 430
+   single: inventory vbotka.freebsd.iocage2; Example 430
+   single: connection vbotka.freebsd.jailexec; Example 430
 
 Use case
 ^^^^^^^^
@@ -49,16 +55,20 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook :ref:`ug_pb-iocage-ansible-clients`, create
+  and start the jail ``www-2`` (alias ``www_2``) from the template
+  ``ansible-apache``.
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create jails from the
-    template ``ansible-apache``.
+* On ``www_2``:
 
-* On the created jails:
+  * In the playbook ``pb-certificate.yml``, use the role
+    `vbotka.freebsd.certificate`_ to create a self-signed `SSL certificate`_ for
+    ``www-2``.
 
-  * In the playbook ``pb-certificate.yml``, create an `SSL certificate`_ for ``www-2``.
-  * Dump the certificate.
-  * In the playbook ``pb-apache.yml``, configure and start `Apache HTTP Server`_.
+  * Inspect the certificate using `openssl x509(1)`_.
+
+  * In the playbook ``pb-apache.yml``, use the role `vbotka.freebsd.apache`_ to
+    configure and start `Apache HTTP Server`_ with SSL/TLS enabled.
 
 Requirements
 ^^^^^^^^^^^^
@@ -66,12 +76,28 @@ Requirements
 * Role `vbotka.freebsd.apache`_
 * Role `vbotka.freebsd.certificate`_
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
-* Template ``ansible-apache`` created in the example :ref:`example_209`.
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Template ``ansible-apache`` created in :ref:`example_209`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``host_vars/www_2/apache.yml``, ``apache_install: false`` disables
+  package installation in `vbotka.freebsd.apache`_ because `www/apache24`_ is
+  already installed in the ``ansible-apache`` template (:ref:`example_209`),
+  and ``apache_httpd_conf_ssl: true`` enables ``mod_ssl`` and SSL
+  configuration in ``httpd.conf``.
+
+* ``pb-certificate.yml`` installs `security/py-cryptography`_,
+  `security/py-pyopenssl`_, `security/py-acme`_, and `security/py-acme-tiny`_,
+  and creates ``/usr/local/etc/ssl/certs/www-2.crt`` and
+  ``/usr/local/etc/ssl/private/www-2.key`` owned by ``www:www``.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage ``www_2``
+  from ``iocage_06`` without requiring SSH access inside the jail.
 
 .. note::
 
@@ -82,8 +108,8 @@ Notes
 
 .. seealso::
 
-   * `FreeBSD Handbook 32.9. Apache HTTP Server`_
-   * `FreeBSD Handbook 32.9.3.1. SSL support`_
+   * `FreeBSD Handbook 33.9. Apache HTTP Server`_
+   * `FreeBSD Handbook 33.9.3.1. SSL support`_
    * `Apache HTTP Server`_
    * `Apache HTTP Server - SSL/TLS Strong Encryption`_
    * man `iocage(8)`_
@@ -143,14 +169,14 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-certificate.yml

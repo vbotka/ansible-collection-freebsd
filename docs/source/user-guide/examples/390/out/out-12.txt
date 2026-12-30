@@ -1,83 +1,13 @@
 /usr/local/etc/poudriere.d/pkglist
 ├── amd64
 │   ├── ansible
-│   ├── apache
-│   ├── apcups
-│   ├── devel
-│   ├── dhcp
-│   ├── dns
-│   ├── docker
-│   ├── hostap
-│   ├── integrity
-│   ├── jail
-│   ├── joomla
-│   ├── leutils
-│   ├── linux
-│   ├── mailserver
-│   ├── mailserver_sieve
-│   ├── mailserver_spamassasin
-│   ├── mcrypt
-│   ├── minimal
-│   ├── mysql
-│   ├── mysql_extra
-│   ├── nagios
-│   ├── nginx
-│   ├── pf
-│   ├── php
-│   ├── postinstall
-│   ├── poudriere
-│   ├── procmail
-│   ├── python
-│   ├── qemu
-│   ├── qemu_user_static
-│   ├── roundcube
-│   ├── roundcube_aspell
-│   ├── rsnapshot
-│   ├── security
-│   ├── smart
-│   ├── snmpd
-│   ├── ssmtp
-│   ├── wpa_supplicant
-│   └── yazvs
+│   └── minimal
 ├── amd64.enabled
 │   ├── ansible -> /usr/local/etc/poudriere.d/pkglist/amd64/ansible
 │   └── minimal -> /usr/local/etc/poudriere.d/pkglist/amd64/minimal
 ├── arm
 │   ├── ansible
-│   ├── apache
-│   ├── apcups
-│   ├── devel
-│   ├── dhcp
-│   ├── dns
-│   ├── hostap
-│   ├── integrity
-│   ├── jail
-│   ├── joomla
-│   ├── leutils
-│   ├── linux
-│   ├── mailserver
-│   ├── mailserver_sieve
-│   ├── mailserver_spamassasin
-│   ├── mcrypt
-│   ├── minimal
-│   ├── mysql
-│   ├── mysql_extra
-│   ├── nginx
-│   ├── pf
-│   ├── php
-│   ├── postinstall
-│   ├── poudriere
-│   ├── procmail
-│   ├── python
-│   ├── roundcube
-│   ├── roundcube_aspell
-│   ├── rsnapshot
-│   ├── security
-│   ├── smart
-│   ├── snmpd
-│   ├── ssmtp
-│   ├── wpa_supplicant
-│   └── yazvs
+│   └── minimal
 └── arm.enabled
 
-5 directories, 76 files
+5 directories, 6 files

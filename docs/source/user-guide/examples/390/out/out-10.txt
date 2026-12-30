@@ -2,11 +2,12 @@
 ├── certs
 │   └── build.example.com.crt
 ├── crt
-│   └── build.example.com-sk.crt
+│   ├── build.example.com-sk.crt
+│   └── build.example.com-sk.pub
 ├── csr
 │   └── build.example.com.csr
 └── private
     ├── build.example.com-sk.key
     └── build.example.com.key
 
-5 directories, 20 files
+5 directories, 6 files

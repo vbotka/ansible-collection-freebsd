@@ -11,23 +11,28 @@ fzfs_manage:
     extra_zfs_properties:
       compression: 'lz4'
       mountpoint: /export
-  - name: zroot/ports
-    state: present
-    extra_zfs_properties:
-      compression: 'lz4'
-      mountpoint: /usr/ports
-  - name: zroot/src
-    state: present
-    extra_zfs_properties:
-      compression: 'lz4'
-      mountpoint: /usr/src
   - name: zroot/obj
     state: present
     extra_zfs_properties:
       compression: 'lz4'
       mountpoint: /usr/obj
+  - name: zroot/ports
+    state: present
+    extra_zfs_properties:
+      compression: 'lz4'
+      mountpoint: /usr/ports
   - name: zroot/poudriere
     state: present
     extra_zfs_properties:
       compression: 'lz4'
       mountpoint: /usr/local/poudriere
+  - name: zroot/repo
+    state: present
+    extra_zfs_properties:
+      compression: 'lz4'
+      mountpoint: /usr/local/repo
+  - name: zroot/src
+    state: present
+    extra_zfs_properties:
+      compression: 'lz4'
+      mountpoint: /usr/src

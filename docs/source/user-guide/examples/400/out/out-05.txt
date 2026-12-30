@@ -6,12 +6,12 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Facts: Run zpool_facts] *****************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.zfs : Facts: Run zfs_facts] *******************************
-ok: [iocage_05] => (item=iocage)
 ok: [iocage_06] => (item=zroot)
+ok: [iocage_05] => (item=iocage)
 
 TASK [vbotka.freebsd.zfs : Facts: Get dictionary of datasets.] *****************
 ok: [iocage_05]
@@ -28,41 +28,17 @@ ok: [iocage_05] =>
             iocage/iocage/download/14.5-RELEASE: /iocage/iocage/download/14.5-RELEASE
             iocage/iocage/images: /iocage/iocage/images
             iocage/iocage/jails: /iocage/iocage/jails
-            iocage/iocage/jails/pkg-repo: /iocage/iocage/jails/pkg-repo
-            iocage/iocage/jails/pkg-repo/root: /iocage/iocage/jails/pkg-repo/root
-            iocage/iocage/jails/repos: /iocage/iocage/jails/repos
-            iocage/iocage/jails/repos-devel: /iocage/iocage/jails/repos-devel
-            iocage/iocage/jails/repos-devel/root: /iocage/iocage/jails/repos-devel/root
-            iocage/iocage/jails/repos/root: /iocage/iocage/jails/repos/root
             iocage/iocage/log: /iocage/iocage/log
             iocage/iocage/releases: /iocage/iocage/releases
             iocage/iocage/releases/14.5-RELEASE: /iocage/iocage/releases/14.5-RELEASE
             iocage/iocage/releases/14.5-RELEASE/root: /iocage/iocage/releases/14.5-RELEASE/root
             iocage/iocage/releases/14.5-RELEASE/root@ansible-apache: null
             iocage/iocage/releases/14.5-RELEASE/root@ansible-client: null
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-init: null
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-nginx: null
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-pkg-repo: null
-            iocage/iocage/releases/14.5-RELEASE/root@ansible-repos: null
             iocage/iocage/templates: /iocage/iocage/templates
             iocage/iocage/templates/ansible-apache: /iocage/iocage/templates/ansible-apache
             iocage/iocage/templates/ansible-apache/root: /iocage/iocage/templates/ansible-apache/root
             iocage/iocage/templates/ansible-client: /iocage/iocage/templates/ansible-client
             iocage/iocage/templates/ansible-client/root: /iocage/iocage/templates/ansible-client/root
-            iocage/iocage/templates/ansible-init: /iocage/iocage/templates/ansible-init
-            iocage/iocage/templates/ansible-init/root: /iocage/iocage/templates/ansible-init/root
-            iocage/iocage/templates/ansible-nginx: /iocage/iocage/templates/ansible-nginx
-            iocage/iocage/templates/ansible-nginx/root: /iocage/iocage/templates/ansible-nginx/root
-            iocage/iocage/templates/ansible-pkg-repo: /iocage/iocage/templates/ansible-pkg-repo
-            iocage/iocage/templates/ansible-pkg-repo/root: /iocage/iocage/templates/ansible-pkg-repo/root
-            iocage/iocage/templates/ansible-pkg-repo/root@pkg-repo: null
-            iocage/iocage/templates/ansible-pkg-repo@pkg-repo: null
-            iocage/iocage/templates/ansible-repos: /iocage/iocage/templates/ansible-repos
-            iocage/iocage/templates/ansible-repos/root: /iocage/iocage/templates/ansible-repos/root
-            iocage/iocage/templates/ansible-repos/root@repos: null
-            iocage/iocage/templates/ansible-repos/root@repos-devel: null
-            iocage/iocage/templates/ansible-repos@repos: null
-            iocage/iocage/templates/ansible-repos@repos-devel: null
             iocage/obj: /usr/obj
             iocage/ports: /usr/ports
             iocage/src: /usr/src
@@ -78,51 +54,21 @@ ok: [iocage_06] =>
             zroot/iocage/download/15.2-RELEASE: /zroot/iocage/download/15.2-RELEASE
             zroot/iocage/images: /zroot/iocage/images
             zroot/iocage/jails: /zroot/iocage/jails
-            zroot/iocage/jails/pkg-repo: /zroot/iocage/jails/pkg-repo
-            zroot/iocage/jails/pkg-repo/root: /zroot/iocage/jails/pkg-repo/root
-            zroot/iocage/jails/repos: /zroot/iocage/jails/repos
-            zroot/iocage/jails/repos-devel: /zroot/iocage/jails/repos-devel
-            zroot/iocage/jails/repos-devel/root: /zroot/iocage/jails/repos-devel/root
-            zroot/iocage/jails/repos/root: /zroot/iocage/jails/repos/root
             zroot/iocage/log: /zroot/iocage/log
             zroot/iocage/releases: /zroot/iocage/releases
             zroot/iocage/releases/15.0-RELEASE: /zroot/iocage/releases/15.0-RELEASE
             zroot/iocage/releases/15.0-RELEASE/root: /zroot/iocage/releases/15.0-RELEASE/root
             zroot/iocage/releases/15.1-RELEASE: /zroot/iocage/releases/15.1-RELEASE
             zroot/iocage/releases/15.1-RELEASE/root: /zroot/iocage/releases/15.1-RELEASE/root
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-client: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-init: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-nginx: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-pkg-repo: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-repos: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-syslogng-client: null
-            zroot/iocage/releases/15.1-RELEASE/root@ansible-syslogng-server: null
             zroot/iocage/releases/15.2-RELEASE: /zroot/iocage/releases/15.2-RELEASE
             zroot/iocage/releases/15.2-RELEASE/root: /zroot/iocage/releases/15.2-RELEASE/root
             zroot/iocage/releases/15.2-RELEASE/root@ansible-apache: null
+            zroot/iocage/releases/15.2-RELEASE/root@ansible-client: null
             zroot/iocage/templates: /zroot/iocage/templates
             zroot/iocage/templates/ansible-apache: /zroot/iocage/templates/ansible-apache
             zroot/iocage/templates/ansible-apache/root: /zroot/iocage/templates/ansible-apache/root
             zroot/iocage/templates/ansible-client: /zroot/iocage/templates/ansible-client
             zroot/iocage/templates/ansible-client/root: /zroot/iocage/templates/ansible-client/root
-            zroot/iocage/templates/ansible-init: /zroot/iocage/templates/ansible-init
-            zroot/iocage/templates/ansible-init/root: /zroot/iocage/templates/ansible-init/root
-            zroot/iocage/templates/ansible-nginx: /zroot/iocage/templates/ansible-nginx
-            zroot/iocage/templates/ansible-nginx/root: /zroot/iocage/templates/ansible-nginx/root
-            zroot/iocage/templates/ansible-pkg-repo: /zroot/iocage/templates/ansible-pkg-repo
-            zroot/iocage/templates/ansible-pkg-repo/root: /zroot/iocage/templates/ansible-pkg-repo/root
-            zroot/iocage/templates/ansible-pkg-repo/root@pkg-repo: null
-            zroot/iocage/templates/ansible-pkg-repo@pkg-repo: null
-            zroot/iocage/templates/ansible-repos: /zroot/iocage/templates/ansible-repos
-            zroot/iocage/templates/ansible-repos/root: /zroot/iocage/templates/ansible-repos/root
-            zroot/iocage/templates/ansible-repos/root@repos: null
-            zroot/iocage/templates/ansible-repos/root@repos-devel: null
-            zroot/iocage/templates/ansible-repos@repos: null
-            zroot/iocage/templates/ansible-repos@repos-devel: null
-            zroot/iocage/templates/ansible-syslogng-client: /zroot/iocage/templates/ansible-syslogng-client
-            zroot/iocage/templates/ansible-syslogng-client/root: /zroot/iocage/templates/ansible-syslogng-client/root
-            zroot/iocage/templates/ansible-syslogng-server: /zroot/iocage/templates/ansible-syslogng-server
-            zroot/iocage/templates/ansible-syslogng-server/root: /zroot/iocage/templates/ansible-syslogng-server/root
             zroot/obj: /usr/obj
             zroot/ports: /usr/ports
             zroot/poudriere: /usr/local/poudriere

@@ -1,5 +1,3 @@
-.. _mdconfig(8): https://man.freebsd.org/cgi/man.cgi?query=mdconfig(8)
-.. _wpa_supplicant: https://w1.fi/wpa_supplicant/
 .. _--flush-cache: https://docs.ansible.com/ansible/latest/cli/ansible-playbook.html#cmdoption-ansible-playbook-flush-cache
 .. _ANSIBLE_DISPLAY_OK_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_ok_hosts
 .. _ANSIBLE_DISPLAY_SKIPPED_HOSTS: https://docs.ansible.com/ansible/latest/collections/ansible/builtin/default_callback.html#parameter-display_skipped_hosts
@@ -45,10 +43,10 @@
 .. _Fetch a Release: https://freebsd.github.io/iocage/basic-use.html#fetch-a-release
 .. _Firewalls: https://docs.freebsd.org/en/books/handbook/firewalls/#firewalls-intro
 .. _FreeBSD ARM: https://wiki.freebsd.org/arm
-.. _FreeBSD Handbook 32.9. Apache HTTP Server: https://docs.freebsd.org/en/books/handbook/network-servers/#network-apache
-.. _FreeBSD Handbook 32.9.2. Virtual Hosting: https://docs.freebsd.org/en/books/handbook/network-servers/#_virtual_hosting
-.. _FreeBSD Handbook 32.9.3.1. SSL support: https://docs.freebsd.org/en/books/handbook/network-servers/#_ssl_support
-.. _FreeBSD Handbook 32.9.3.3. mod_php: https://docs.freebsd.org/en/books/handbook/network-servers/#_mod_php
+.. _FreeBSD Handbook 33.9. Apache HTTP Server: https://docs.freebsd.org/en/books/handbook/network-servers/#network-apache
+.. _FreeBSD Handbook 33.9.2. Virtual Hosting: https://docs.freebsd.org/en/books/handbook/network-servers/#_virtual_hosting
+.. _FreeBSD Handbook 33.9.3.1. SSL support: https://docs.freebsd.org/en/books/handbook/network-servers/#_ssl_support
+.. _FreeBSD Handbook 33.9.3.3. mod_php: https://docs.freebsd.org/en/books/handbook/network-servers/#_mod_php
 .. _FreeBSD Handbook 7. Network: https://docs.freebsd.org/en/books/handbook/network/
 .. _FreeBSD Supported Production Releases: https://www.freebsd.org/releases/
 .. _FreeBSD Wiki - UCL: https://wiki.freebsd.org/UniversalConfigurationLanguage
@@ -289,6 +287,7 @@
 .. _lighttpd: https://www.lighttpd.net/
 .. _lookup galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _lookup vbotka.freebsd.galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
+.. _mdconfig(8): https://man.freebsd.org/cgi/man.cgi?query=mdconfig(8)
 .. _module iocage: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/iocage/
 .. _module service: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/service/
 .. _module ucl: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/module/ucl/
@@ -299,11 +298,12 @@
 .. _msgpack package: https://pypi.org/project/msgpack/
 .. _name parameter: https://docs.ansible.com/ansible/latest/collections/community/general/pkgng_module.html#parameter-name
 .. _official Ansible documentation: https://docs.ansible.com/ansible/latest/
+.. _openssl x509(1): https://man.freebsd.org/cgi/man.cgi?openssl-x509(1)
 .. _package crossplane: https://pypi.org/project/crossplane/
 .. _package ucl: https://pypi.org/project/ucl/
 .. _pf and bridge: https://forums.freebsd.org/threads/pf-and-bridge-4.77952/
-.. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pf(4): https://man.freebsd.org/cgi/man.cgi?pf(4)
+.. _pf: https://freebsdfoundation.org/resource/an-introduction-to-packet-filter-pf/
 .. _pkg repositories: https://docs.freebsd.org/en/books/handbook/ports/#quarterly-latest-branch
 .. _pkg(8): https://man.freebsd.org/cgi/man.cgi?pkg(8)
 .. _pkg-origin: https://man.freebsd.org/cgi/man.cgi?query=pkg-install
@@ -339,6 +339,10 @@
 .. _role vbotka.freebsd.rsnapshot: https://github.com/vbotka/ansible-rsnapshot/
 .. _role vbotka.freebsd.zfs: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _rsnapshot: https://rsnapshot.org/
+.. _security/py-acme-tiny: https://www.freshports.org/security/py-acme-tiny/
+.. _security/py-acme: https://www.freshports.org/security/py-acme/
+.. _security/py-cryptography: https://www.freshports.org/security/py-cryptography/
+.. _security/py-pyopenssl: https://www.freshports.org/security/py-pyopenssl/
 .. _service(8): https://man.freebsd.org/cgi/man.cgi?service(8)
 .. _share your feedback and report issues: https://github.com/vbotka/ansible-collection-freebsd/issues
 .. _sshguard: https://www.sshguard.net/
@@ -426,4 +430,7 @@
 .. _vbotka.freebsd_zfs: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _vbotka: https://galaxy.ansible.com/ui/standalone/namespaces/7289/
 .. _venv — Creation of virtual environments: https://docs.python.org/3/library/venv.html#module-venv
+.. _wpa_supplicant: https://w1.fi/wpa_supplicant/
+.. _www/apache24: https://www.freshports.org/www/apache24
+.. _www/mod_php85: https://www.freshports.org/www/mod_php85
 .. _zpool state=present is not idempotent #10771: https://github.com/ansible-collections/community.general/issues/10771

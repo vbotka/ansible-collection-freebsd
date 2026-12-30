@@ -11,14 +11,20 @@
    single: Poudriere; Example 423
    single: Apache Virtual Host; Example 423
    single: Apache HTTP Server; Example 423
+   single: apache24; Example 423
+   single: template ansible-apache; Example 423
+   single: ansible-apache; Example 423
    single: role vbotka.freebsd.apache; Example 423
    single: vbotka.freebsd.apache; Example 423
    single: certificate; Example 423
    single: SSL certificate; Example 423
    single: role vbotka.freebsd.certificate; Example 423
    single: vbotka.freebsd.certificate; Example 423
+   single: inventory vbotka.freebsd.iocage2; Example 423
+   single: connection vbotka.freebsd.jailexec; Example 423
    single: fstab; Example 423
    single: mount; Example 423
+   single: nullfs; Example 423
    single: iocage allow_mount; Example 423
    single: iocage allow_mount_zfs; Example 423
    single: iocage jail_zfs; Example 423
@@ -58,32 +64,53 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook :ref:`ug_pb-iocage-ansible-clients`:
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`:
+  * Create and start the jail ``www-5`` (alias ``www_5``) from the template
+    ``ansible-apache``.
+  * Mount the host directory ``/usr/local/poudriere`` read-only inside
+    ``www-5`` via ``nullfs``.
 
-    * Create jails from the template ``ansible-apache``.
-    * Mount the host directory ``/usr/local/poudriere`` in the jails.
+* On ``www_5``:
 
-* On the created jails:
-
-  * In the playbook ``pb-certificate.yml``, create an `SSL certificate`_
-    for ``build.foo.bar``.
-
-  * In the playbook ``pb-apache.yml``, configure and start the `Apache
-    HTTP Server Virtual Host`_ ``build.foo.bar``.
+  * In the playbook ``pb-certificate.yml``, use the role
+    `vbotka.freebsd.certificate`_ to create a self-signed `SSL certificate`_
+    for ``www-5`` and ``build.foo.bar``.
+  * In the playbook ``pb-apache.yml``, use the role
+    `vbotka.freebsd.apache`_ to configure and start the `Apache HTTP Server
+    Virtual Host`_ ``build.foo.bar``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.apache`_
 * Role `vbotka.freebsd.certificate`_
-* Template ``ansible-apache`` created in the example :ref:`example_209`.
+* Playbook :ref:`ug_pb-iocage-ansible-clients`
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Template ``ansible-apache`` created in :ref:`example_209`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``host_vars/iocage_06/apache.yml``, ``fstab`` mounts
+  ``/usr/local/poudriere`` from ``iocage_06`` read-only (``nullfs ro``) into
+  ``/usr/local/poudriere`` inside ``www-5`` (with ``allow_mount``,
+  ``allow_mount_zfs``, and ``jail_zfs`` enabled).
+
+* In ``host_vars/www_5/apache.yml``, ``apache_install: false`` disables
+  package installation in `vbotka.freebsd.apache`_ because `www/apache24`_ is
+  already installed in the ``ansible-apache`` template (:ref:`example_209`).
+
+* ``pb-certificate.yml`` installs `security/py-cryptography`_,
+  `security/py-pyopenssl`_, `security/py-acme`_, and
+  `security/py-acme-tiny`_, and creates ``/usr/local/etc/ssl/www-5.crt``
+  and ``/usr/local/etc/ssl/www-5.key`` owned by ``www:www``.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage ``www_5``
+  from ``iocage_06`` without requiring SSH access inside the jail.
 
 .. note::
 
@@ -95,8 +122,8 @@ Notes
 .. seealso::
 
    * `How Do I Mount Host Datasets Inside Jails`_
-   * `FreeBSD Handbook 32.9. Apache HTTP Server`_
-   * `FreeBSD Handbook 32.9.2. Virtual Hosting`_
+   * `FreeBSD Handbook 33.9. Apache HTTP Server`_
+   * `FreeBSD Handbook 33.9.2. Virtual Hosting`_
    * `Apache HTTP Server Virtual Host`_
    * `Apache HTTP Server - SSL/TLS Strong Encryption`_
    * man `iocage(8)`_

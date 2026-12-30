@@ -11,9 +11,17 @@
    single: PHP; Example 422
    single: Apache PHP; Example 422
    single: mod_php; Example 422
+   single: mod_mpm_prefork; Example 422
    single: Apache HTTP Server; Example 422
+   single: apache24; Example 422
+   single: template ansible-apache; Example 422
+   single: ansible-apache; Example 422
    single: role vbotka.freebsd.apache; Example 422
    single: vbotka.freebsd.apache; Example 422
+   single: inventory vbotka.freebsd.iocage2; Example 422
+   single: connection vbotka.freebsd.jailexec; Example 422
+   single: freebsd_pkgng_jail; Example 422
+   single: freebsd_pkgng_delegate; Example 422
 
 Use case
 ^^^^^^^^
@@ -45,27 +53,46 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``, in the playbook :ref:`ug_pb-iocage-ansible-clients`,
+  create and start the jail ``www-4`` (alias ``www_4``) from the template
+  ``ansible-apache``.
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`, create jails
-    from the template ``ansible-apache``.
+* On ``www_4``:
 
-* On the created jails:
+  * In the playbook ``pb-data.yml``, copy ``files/info.php`` to
+    ``/usr/local/www/apache24/data/info.php``.
 
-  * In the playbook ``pb-data.yml``, create the file ``data/info.php``.
-
-  * In the playbook ``pb-apache.yml``, configure and start `Apache HTTP Server`_.
+  * In the playbook ``pb-apache.yml``, use the role `vbotka.freebsd.apache`_ to
+    install `www/mod_php85`_, configure `PHP`_ in `Apache HTTP Server`_, and
+    restart the service.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.apache`_
-* Template ``ansible-apache`` created in the example :ref:`example_209`.
+* Playbook :ref:`ug_pb-iocage-ansible-clients`
+* :ref:`ug_inventory_iocage2`
+* :ref:`ug_connection_jailexec`
+* Template ``ansible-apache`` created in :ref:`example_209`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* In ``host_vars/www_4/apache.yml``, ``apache_install: true`` installs
+  `www/mod_php85`_ (delegated from ``www_4`` to ``iocage_06`` via
+  ``freebsd_pkgng_delegate`` and ``freebsd_pkgng_jail``), while `www/apache24`_
+  itself is already installed in the ``ansible-apache`` template
+  (:ref:`example_209`).
+
+* ``apache_confd: true`` configures
+  ``/usr/local/etc/apache24/modules.d/001_mod-php.conf``, and
+  ``mod_mpm_prefork`` is enabled in ``httpd.conf`` as required by
+  ``mod_php``.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage ``www_4``
+  from ``iocage_06`` without requiring SSH access inside the jail.
 
 .. note::
 
@@ -74,8 +101,8 @@ Notes
 
 .. seealso::
 
-   * `FreeBSD Handbook 32.9. Apache HTTP Server`_
-   * `FreeBSD Handbook 32.9.3.3. mod_php`_
+   * `FreeBSD Handbook 33.9. Apache HTTP Server`_
+   * `FreeBSD Handbook 33.9.3.3. mod_php`_
    * `Apache HTTP Server`_
    * `PHP manual Apache PHP`_
    * `PHP manual phpinfo`_

@@ -1,4 +1,3 @@
----
 poudriere_install: false
 
 # cert
@@ -51,7 +50,7 @@ poudriere_pkg_arch: [amd64, arm]
 # make
 poudriere_make_conf:
   - "DEFAULT_VERSIONS+=\t\temacs=nox"
-  - "DEFAULT_VERSIONS+=\t\tphp=8.4"
+  - "DEFAULT_VERSIONS+=\t\tphp=8.5"
   - "DEFAULT_VERSIONS+=\t\tssl=openssl"
 # - "OPTIONS_SET+=\t\t\tGSSAPI_NONE KRB_NONE"
 # - "OPTIONS_UNSET+=\t\t\tDOCS NLS X11 EXAMPLES"

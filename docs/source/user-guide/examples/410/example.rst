@@ -9,6 +9,9 @@
 
 .. index::
    single: al_include_confd_vars_list; Example 410
+   single: al_include_confd_vars_list_type; Example 410
+   single: al_include_confd_dir; Example 410
+   single: conf.d; Example 410
    single: role vbotka.freebsd.lib; Example 410
    single: vbotka.freebsd.lib; Example 410
 
@@ -45,12 +48,13 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``localhost``, in the playbook ``pb.yml``, use the task file
+  `al_include_confd_vars_list.yml`_ from `vbotka.freebsd.lib`_ to:
 
-  * In the playbook ``pb.yml``, create a list of variables' values from files in
-    the directory ``conf.d``.
-
-  * Display the created list.
+  * Collect variables' values from files in ``conf.d`` into
+    ``al_include_confd_vars_list`` using both ``plain`` (default) and
+    ``fname`` list types.
+  * Display the resulting lists.
 
 Requirements
 ^^^^^^^^^^^^
@@ -62,6 +66,8 @@ Notes
 
 * Variable names are not collected. The resulting list contains only the
   variables' values.
+* Files in ``conf.d`` are processed in alphabetical order (``devel.yml``,
+  ``production.yml``, ``qa.yml``).
 
 .. note::
 
@@ -107,19 +113,23 @@ Expected results
 
    al_include_confd_vars_list_type: plain
    al_include_confd_vars_list:
+     - team: devel
+       users: [charlie, david]
      - team: production
        users: [alice, bob]
      - team: qa1
        users: [mallory, ted]
      - team: qa2
        users: [darth, wendy]
-     - team: devel
-       users: [charlie, david]
 
 .. code-block:: yaml+jinja
 
    al_include_confd_vars_list_type: fname
    al_include_confd_vars_list:
+     - fname: devel
+       vars:
+         - team: devel
+           users: [charlie, david]
      - fname: production
        vars:
          - team: production
@@ -130,10 +140,6 @@ Expected results
            users: [mallory, ted]
          - team: qa2
            users: [darth, wendy]
-     - fname: devel
-       vars:
-         - team: devel
-           users: [charlie, david]
 
 Playbook pb.yml
 ^^^^^^^^^^^^^^^

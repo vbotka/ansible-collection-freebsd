@@ -20,16 +20,16 @@ ok: [www_2]
 TASK [vbotka.freebsd.certificate : Debug certificate_debug=true] ***************
 ok: [www_2] => 
     msg: |-
-        certificate_role_version: 2.9.0
+        certificate_role_version: 2.10.1
         ansible_role_name: vbotka.freebsd.certificate
 
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.15
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         certificate_sanity: True
         certificate_sanity_platform: True
@@ -39,7 +39,6 @@ ok: [www_2] =>
         certificate_debug_classified: False
         certificate_backup_conf: False
 
-        certificate_default_backend: auto
         certificate_default_size: 4096
         certificate_default_type: RSA
         certificate_default_provider: selfsigned

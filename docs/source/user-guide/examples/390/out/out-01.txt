@@ -7,16 +7,16 @@ ok: [build.example.com]
 TASK [vbotka.freebsd.poudriere : Poudriere Debug.] *****************************
 ok: [build.example.com] => 
     msg: |-
-        poudriere_role_version: 2.9.0
+        poudriere_role_version: 2.10.0
         ansible_role_name: vbotka.freebsd.poudriere
 
         ansible_facts.architecture: amd64
         ansible_facts.os_family: FreeBSD
         ansible_facts.distribution: FreeBSD
         ansible_facts.distribution_major_version: 15
-        ansible_facts.distribution_version: 15.1
-        ansible_facts.distribution_release: 15.1-RELEASE
-        ansible_facts.python_version: 3.12.13
+        ansible_facts.distribution_version: 15.2
+        ansible_facts.distribution_release: 15.2-RELEASE
+        ansible_facts.python_version: 3.12.16
 
         freebsd_install_method: packages
         freebsd_use_packages: True

@@ -17,9 +17,9 @@ TASK [vbotka.freebsd.lib : Al_include_confd_vars_list: Create empty al_include_c
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.lib : Al_include_confd_vars_list: Create plain list of vars.] ***
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/production.yml)
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/qa.yml)
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/devel.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/production.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/qa.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_plain.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/devel.yml)
 
 TASK [vbotka.freebsd.lib : Al_include_confd_vars_list_plain: Include production.yml] ***
 ok: [iocage_06]
@@ -69,9 +69,9 @@ TASK [vbotka.freebsd.lib : Al_include_confd_vars_list: Create empty al_include_c
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.lib : Al_include_confd_vars_list: Create list of vars incl. fname] ***
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/production.yml)
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/qa.yml)
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/examples/410/conf.d/devel.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/production.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/qa.yml)
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/lib/tasks/fn/al_include_confd_vars_list_fname.yml for iocage_06 => (item=/export/scratch/collections/ansible_collections/vbotka/freebsd/docs/source/user-guide/examples/410/conf.d/devel.yml)
 
 TASK [vbotka.freebsd.lib : Al_include_confd_vars_list_fname: Create al_local_fname] ***
 ok: [iocage_06]
