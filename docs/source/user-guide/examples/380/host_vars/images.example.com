@@ -1,15 +1,18 @@
 cimage_download: false
 cimage_unpack: false
 
+# release
+cimage_release: 15.2
+
 # download
 cimage_dir: /export/images/FreeBSD
 cimage_download_images:
-  - site: https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/15.1
-    image: FreeBSD-15.1-RELEASE-arm64-aarch64-RPI.img.xz
-    checksum: CHECKSUM.SHA256-FreeBSD-15.1-RELEASE-arm64-aarch64-RPI
+  - site: https://download.freebsd.org/releases/arm64/aarch64/ISO-IMAGES/{{ cimage_release }}
+    image: FreeBSD-{{ cimage_release }}-RELEASE-arm64-aarch64-RPI.img.xz
+    checksum: CHECKSUM.SHA256-FreeBSD-{{ cimage_release }}-RELEASE-arm64-aarch64-RPI
 
 # mount
-cimage_mount_file: FreeBSD-15.1-RELEASE-arm64-aarch64-RPI.img
+cimage_mount_file: FreeBSD-{{ cimage_release }}-RELEASE-arm64-aarch64-RPI.img
 cimage_mount_points:
   - partition: s2a
     fstype: ufs

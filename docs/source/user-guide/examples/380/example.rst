@@ -15,6 +15,13 @@
    single: arm64-aarch64-RPI; Example 380
    single: RTL8188EU; Example 380
    single: /boot/loader.conf; Example 380
+   single: /etc/rc.conf; Example 380
+   single: /etc/wpa_supplicant.conf; Example 380
+   single: wpa_supplicant; Example 380
+   single: cimage_download; Example 380
+   single: cimage_unpack; Example 380
+   single: cimage_umount; Example 380
+   single: pb.yml; Example 380
 
 Use case
 ^^^^^^^^
@@ -40,24 +47,29 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``images.example.com``, in the playbook ``pb.yml``, use the role
+  `vbotka.freebsd.custom_image`_ to customize a FreeBSD image:
 
-  * Use the role `vbotka.freebsd.custom_image`_ to customize a FreeBSD image:
-
-    * Configure a wireless adapter.
-    * Configure wpa_supplicant.
-    * Connect to an access point.
+  * Download and unpack the image when enabled (``cimage_download``,
+    ``cimage_unpack``).
+  * Mount the image, configure the wireless adapter (``/boot/loader.conf``,
+    ``/etc/rc.conf``) and `wpa_supplicant`_ (``/etc/wpa_supplicant.conf``)
+    to connect to an access point on boot, and unmount the image.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.custom_image`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* ``ansible.cfg`` sets ``inventory = $PWD/hosts``, so ``-i hosts`` is omitted
+  from the ``ansible-playbook`` commands.
+* The FreeBSD build host ``images.example.com`` attaches the unpacked image
+  as a memory disk (`mdconfig(8)`_), mounts it, applies the configuration
+  files, and detaches it.
 
 .. note::
 
@@ -176,8 +188,8 @@ Playbook output - Umount image
    :language: yaml+jinja
    :force:
 
-Playbook output - Customize image
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Mount, customize, and unmount image
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 The play is not idempotent when the image is unmounted. The default is
 ``cimage_umount=true``. In this case, at least three tasks report
@@ -204,7 +216,9 @@ For example:
    5120+0 records out
    5368709120 bytes transferred in 150.164342 secs (35752224 bytes/sec)
 
-.. note:: FreeBSD was used to write the image. In Linux, use ``bs=1M``.
+.. note::
+
+   FreeBSD was used to write the image. In Linux, use ``bs=1M``.
 
 .. seealso::
 
@@ -221,4 +235,4 @@ MAC addresses are sanitized.
    shell> ssh freebsd@10.1.0.16 dmesg
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: console
