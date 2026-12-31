@@ -14,8 +14,14 @@
    single: HAProxy; Example 436
    single: role vbotka.freebsd.haproxy; Example 436
    single: vbotka.freebsd.haproxy; Example 436
+   single: Nginx; Example 436
    single: role vbotka.freebsd.nginx; Example 436
    single: vbotka.freebsd.nginx; Example 436
+   single: template ansible-nginx; Example 436
+   single: ansible-nginx; Example 436
+   single: inventory vbotka.freebsd.iocage2; Example 436
+   single: connection vbotka.freebsd.jailexec; Example 436
+   single: json_query; Example 436
 
 Use case
 ^^^^^^^^
@@ -57,17 +63,22 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the playbook
-    :ref:`ug_pb-iocage-project-create-from-templates`
-    to create jails from the :ref:`project <ug_concepts_project>`.
+  * Use the playbook :ref:`ug_pb-iocage-project-create-from-templates` to create
+    and start jails from the :ref:`project <ug_concepts_project>`.
 
-  * Use the role `vbotka.freebsd.haproxy`_ to configure and run the `HAProxy`_
-    load balancer.
+  * In the playbook ``pb-haproxy.yml``, use the role `vbotka.freebsd.haproxy`_
+    to install, configure, and start the `HAProxy`_ load balancer.
 
-* In the inventory group ``nginx``, use the role `vbotka.freebsd.nginx`_ to
-  configure the `Nginx`_ cluster.
+* In the inventory group ``nginx``, in the playbook ``pb-nginx.yml``:
 
-* Use the script ``test-haproxy.sh`` to test `HAProxy`_.
+  * Use the role `vbotka.freebsd.nginx`_ to configure and start the `Nginx`_
+    cluster.
+
+  * Create ``/usr/local/www/nginx/index.html`` from
+    ``templates/index.html.j2``.
+
+* On the control node, use ``test-haproxy.sh`` to verify round-robin load
+  balancing across the `HAProxy`_ frontends.
 
 Requirements
 ^^^^^^^^^^^^
@@ -77,13 +88,18 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-project-create-from-templates`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* ``haproxy`` user, group, and login class created in :ref:`example_312`.
+* ``haproxy`` user, group, and login class created in :ref:`example_312`
+* Template ``ansible-nginx`` created in :ref:`example_435`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* See the highlighted lines in ``group_vars/iocage/haproxy.yml`` how the
+* The highlighted lines in ``group_vars/iocage/haproxy.yml`` show how the
   ``nginx_cluster_servers`` dictionary is created.
+  
+* The `json_query`_ filter in ``nginx_cluster_vals`` requires the Python
+  `jmespath`_ package on the Ansible control node.
 
 .. note::
 
@@ -94,7 +110,9 @@ Notes
 
 .. seealso::
 
-   * TBD.
+   * `HAProxy`_
+   * :ref:`example_361`
+   * :ref:`example_437`
 
 ansible.cfg
 ^^^^^^^^^^^

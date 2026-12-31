@@ -5,6 +5,6 @@ get_properties: true
 hooks_results:
   - /var/db/dhclient-hook.address.epair0b
 compose:
-  iocage_tags: dict(iocage_properties.notes | regex_findall('(\\w+)=([\\w\\-,]+)'))
+  iocage_tags: dict(iocage_properties.notes | regex_findall('(\w+)=([\w\-,]+)'))
 groups:
   test_06: iocage_tags.swarm == 'sw_01'

@@ -9,6 +9,8 @@
 
 .. index::
    single: DHCP; Example 440
+   single: isc-dhcpd; Example 440
+   single: /usr/local/etc/dhcpd.conf; Example 440
    single: bridge; Example 440
    single: wlan; Example 440
    single: pf; Example 440
@@ -17,6 +19,10 @@
    single: port redirection; Example 440
    single: redirection of ports; Example 440
    single: firewall; Example 440
+   single: NAT; Example 440
+   single: blacklistd; Example 440
+   single: fail2ban; Example 440
+   single: sshguard; Example 440
    single: role vbotka.freebsd.dhcp; Example 440
    single: role vbotka.freebsd.pf; Example 440
    single: vbotka.freebsd.dhcp; Example 440
@@ -55,43 +61,49 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* The Ansible controller connects to ``iocage_05`` on the interface configured
+  in ``/etc/rc.conf``:
 
-  * The Ansible controller connects to the managed node on the interface
-    configured in ``/etc/rc.conf``:
+  .. code-block:: ini
 
-    .. code-block:: ini
+     gateway_enable="YES"
+     defaultrouter="192.168.0.1"
+     cloned_interfaces="bridge0"
+     ifconfig_bridge0="inet 172.16.95.1/24"
+     wlans_iwm0="wlan0"
+     create_args_wlan0="country US"
+     ifconfig_wlan0="WPA SYNCDHCP"
+     dhcpd_ifaces="bridge0"
 
-       gateway_enable="YES"
-       defaultrouter="172.16.0.1"
-       cloned_interfaces="bridge0"
-       ifconfig_bridge0="inet 172.16.95.1/24"
-       wlans_iwm0="wlan0"
-       create_args_wlan0="country US"
-       ifconfig_wlan0="WPA SYNCDHCP"
-       dhcpd_ifaces="bridge0"
+* On ``localhost``, in the playbook ``pb-pf-setup.yml``, generate
+  ``files/pf-rdr-ssh.conf`` from ``templates/default.conf.j2``.
 
-  * In the playbook ``pb-dhcp.yml``, configure:
+* On ``iocage_05``:
 
-    * Subnet 172.16.95.0/24
-    * Routers [172.16.95.1]
-    * Range 100-199
+  * In the playbook ``pb-dhcp.yml``, use the role `vbotka.freebsd.dhcp`_
+    to configure:
 
-  * In the playbook ``pb-pf.yml``, configure:
+    * Subnet ``172.16.95.0/24``
+    * Routers ``[172.16.95.1]``
+    * Range ``100``–``199``
 
-    * `blacklistd`_, `fail2ban`_, and `sshguard`_
-    * `NAT`_
-    * Log all blocked packets
-    * Allow SSH, HTTP, HTTPS, and 8404 (HAProxy) from the external network
-    * Pass traffic from ``localnet`` and jails' `VNET`_ to any destination
-    * `Redirect SSH ports`_ to jails
+  * In the playbook ``pb-pf.yml``, use the role `vbotka.freebsd.pf`_ to:
+
+    * Configure `blacklistd`_, `fail2ban`_, and `sshguard`_.
+    * Configure `NAT`_.
+    * Log all blocked packets.
+    * Allow SSH (``22``), HTTP (``80``), HTTPS (``443``), and ``8404``
+      (HAProxy) from the external network.
+    * Pass traffic from ``localnet`` and the jails' `VNET`_ to any
+      destination.
+    * `Redirect SSH ports`_ to jails using ``files/pf-rdr-ssh.conf``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.dhcp`_
 * Role `vbotka.freebsd.pf`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -115,7 +127,7 @@ Notes
 
     * ``pf_local_net``
     * ``pf_jail_net``
-    * ``pf_ssh_redirected_ports``
+    * ``pf_ssh_redirect_ports``
 
 .. note::
 
@@ -160,8 +172,8 @@ Playbook pb-dhcp.yml
 .. literalinclude:: pb-dhcp.yml
    :language: yaml+jinja
 
-Playbook output - Install packages
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Install DHCP packages
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -183,6 +195,13 @@ Playbook output - Configure DHCP
 .. literalinclude:: out/out-02.txt
    :language: yaml+jinja
    :force:
+
+templates
+^^^^^^^^^
+
+.. literalinclude:: templates/default.conf.j2
+   :language: jinja
+   :caption:
 
 Playbook pb-pf-setup.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^
@@ -219,8 +238,8 @@ Playbook pb-pf.yml
 .. literalinclude:: pb-pf.yml
    :language: yaml+jinja
 
-Playbook output - Install packages
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Playbook output - Install PF packages
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. code-block:: console
 
@@ -250,33 +269,32 @@ isc-dhcpd status
 """"""""""""""""
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# service isc-dhcpd status
 
 /usr/local/etc/dhcpd.conf
 """""""""""""""""""""""""
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: text
    :caption: [iocage_05]# cat /usr/local/etc/dhcpd.conf
 
 pf status
 """""""""
 
 .. literalinclude:: out/out-09.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# service pf status
 
 /etc/pf.conf
 """"""""""""
 
 .. literalinclude:: out/out-10.txt
-   :language: bash
+   :language: text
    :caption: [iocage_05]# cat /etc/pf.conf
 
 .. note::
 
-   To connect via SSH to a jail (for example, a jail at IP
-   172.16.95.114), run::
+   To connect via SSH to a jail (for example, a jail at IP 172.16.95.114), run::
 
      shell> ssh -p 2314 admin@iocage_05

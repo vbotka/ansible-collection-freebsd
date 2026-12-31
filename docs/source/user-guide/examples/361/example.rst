@@ -1,4 +1,4 @@
-f.. _example_361:
+.. _example_361:
 
 361 Configure lagg loadbalance
 ------------------------------

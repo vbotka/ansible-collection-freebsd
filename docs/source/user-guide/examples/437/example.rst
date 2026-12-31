@@ -14,15 +14,21 @@
    single: HAProxy; Example 437
    single: role vbotka.freebsd.haproxy; Example 437
    single: vbotka.freebsd.haproxy; Example 437
+   single: Nginx; Example 437
    single: role vbotka.freebsd.nginx; Example 437
    single: vbotka.freebsd.nginx; Example 437
+   single: template ansible-nginx; Example 437
+   single: ansible-nginx; Example 437
+   single: inventory vbotka.freebsd.iocage2; Example 437
+   single: connection vbotka.freebsd.jailexec; Example 437
+   single: json_query; Example 437
 
 Use case
 ^^^^^^^^
 
 Use the `iocage template`_ ``ansible-nginx`` to create jails in a ``swarm``.
-Use the role `vbotka.freebsd.nginx`_ to configure and run `Nginx`_ servers.
-Use the role `vbotka.freebsd.haproxy`_ to configure and run `HAProxy`_ to
+Use the role `vbotka.freebsd.nginx`_ to configure and run `Nginx`_ servers.  Use
+the role `vbotka.freebsd.haproxy`_ to configure and run `HAProxy`_ to
 load-balance the `Nginx`_ cluster.
 
 Tree
@@ -57,16 +63,21 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the playbook :ref:`ug_pb-iocage-ansible-clients` to create jails in a
-    ``swarm`` from templates.
+  * Use the playbook :ref:`ug_pb-iocage-ansible-clients` to create and start
+    jails in a ``swarm`` from ``ansible-nginx``.
 
-  * Use the role `vbotka.freebsd.haproxy`_ to configure and run the `HAProxy`_
-    load balancer.
+  * In the playbook ``pb-haproxy.yml``, use the role `vbotka.freebsd.haproxy`_
+    to install, configure, and start the `HAProxy`_ load balancer.
 
-* In the inventory group ``nginx``, use the role `vbotka.freebsd.nginx`_ to
-  configure the `Nginx`_ cluster.
+* In the inventory group ``nginx``, in the playbook ``pb-nginx.yml``:
 
-* Use the script ``test-haproxy.sh`` to test `HAProxy`_.
+  * Use the role `vbotka.freebsd.nginx`_ to configure and start the `Nginx`_
+    cluster.
+
+  * Create ``/usr/local/www/nginx/index.html`` from ``templates/index.html.j2``.
+
+* On the control node, use ``test-haproxy.sh`` to verify round-robin load
+  balancing across the `HAProxy`_ frontends.
 
 Requirements
 ^^^^^^^^^^^^
@@ -76,7 +87,9 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* ``haproxy`` user, group, and login class created in :ref:`example_312`.
+* ``haproxy`` user, group, and login class created in :ref:`example_312`
+* Template ``ansible-nginx`` created in :ref:`example_435`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -85,15 +98,19 @@ Differences compared to :ref:`example_436`:
 
 * **Jail creation**: Jails are created in a ``swarm`` using the playbook
   :ref:`ug_pb-iocage-ansible-clients` (with ``-t swarm -e swarm=true
-  -e iocage_jails_source=inventory``) and ``group_vars/all/swarms.yml``,
-  instead of :ref:`ug_pb-iocage-project-create-from-templates` and
+  -e iocage_jails_source=inventory``) and ``group_vars/all/swarms.yml``, instead
+  of :ref:`ug_pb-iocage-project-create-from-templates` and
   ``group_vars/all/project.yml``.
+
 * **Inventory for jail creation**: Only ``-i iocage.ini`` is passed when
-  creating the jails; the ``hosts`` inventory directory is not required for
-  this step.
-* **Configuration**: See the highlighted lines in
-  ``group_vars/iocage/haproxy.yml`` how the ``nginx_cluster_servers`` dictionary
-  is created.
+  creating the jails; the ``hosts`` inventory directory is not required for this
+  step.
+
+* **Configuration**: The highlighted lines in ``group_vars/iocage/haproxy.yml``
+  show how the ``nginx_cluster_servers`` dictionary is created.
+
+* **jmespath**: The `json_query`_ filter in ``nginx_cluster_vals`` requires the
+  Python `jmespath`_ package on the Ansible control node.
 
 .. note::
 
@@ -178,18 +195,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05] iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06] iocage list -l
 
 Playbook pb-nginx.yml

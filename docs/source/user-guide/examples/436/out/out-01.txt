@@ -6,11 +6,11 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_06] => (item=www-611)
 ok: [iocage_05] => (item=www-513)
-ok: [iocage_06] => (item=www-613)
 ok: [iocage_06] => (item=www-612)
+ok: [iocage_06] => (item=www-611)
 ok: [iocage_05] => (item=www-511)
+ok: [iocage_06] => (item=www-613)
 ok: [iocage_05] => (item=www-512)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
@@ -25,8 +25,8 @@ TASK [Properties: Set properties.] *********************************************
 ok: [iocage_06] => (item=www-611)
 ok: [iocage_05] => (item=www-511)
 ok: [iocage_06] => (item=www-612)
-ok: [iocage_05] => (item=www-512)
 ok: [iocage_06] => (item=www-613)
+ok: [iocage_05] => (item=www-512)
 ok: [iocage_05] => (item=www-513)
 
 TASK [Start: Start jails.] *****************************************************

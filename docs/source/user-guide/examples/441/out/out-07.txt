@@ -2,50 +2,50 @@
 PLAY [Test the SSH redirection to the jails.] **********************************
 
 TASK [debug] *******************************************************************
-ok: [8b260031] => 
+ok: [0cc269a3] => 
     msg: |-
         inv        ansible_user  ansible_host  ansible_port  ip4
         ------------------------------------------------------------------
-        8b260031   admin         iocage_05     2373          172.16.95.173
-        479f82fa   admin         iocage_05     2374          172.16.95.174
-        00bafd6f   admin         iocage_05     2337          172.16.95.137
-        68039a83   admin         iocage_06     2349          172.16.99.149
-        31131d90   admin         iocage_06     2326          172.16.99.126
-        b7a20439   admin         iocage_06     2319          172.16.99.119
+        0cc269a3   admin         iocage_05     2387          172.16.95.187
+        915bf8eb   admin         iocage_05     2386          172.16.95.186
+        1476dbaf   admin         iocage_05     2385          172.16.95.185
+        91181ae6   admin         iocage_06     2371          172.16.99.171
+        f284d3dd   admin         iocage_06     2372          172.16.99.172
+        e39824dc   admin         iocage_06     2370          172.16.99.170
 
 TASK [command] *****************************************************************
-changed: [68039a83]
-changed: [31131d90]
-changed: [479f82fa]
-changed: [8b260031]
-changed: [00bafd6f]
-changed: [b7a20439]
+changed: [f284d3dd]
+changed: [91181ae6]
+changed: [1476dbaf]
+changed: [915bf8eb]
+changed: [e39824dc]
+changed: [0cc269a3]
 
 TASK [debug] *******************************************************************
-ok: [8b260031] => 
-    out.stdout: FreeBSD 8b260031 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
+ok: [0cc269a3] => 
+    out.stdout: FreeBSD 0cc269a3 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
         GENERIC amd64
-ok: [479f82fa] => 
-    out.stdout: FreeBSD 479f82fa 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
+ok: [915bf8eb] => 
+    out.stdout: FreeBSD 915bf8eb 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
         GENERIC amd64
-ok: [00bafd6f] => 
-    out.stdout: FreeBSD 00bafd6f 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
+ok: [1476dbaf] => 
+    out.stdout: FreeBSD 1476dbaf 14.5-RELEASE FreeBSD 14.5-RELEASE releng/14.5-n274872-4099b5c82880
         GENERIC amd64
-ok: [31131d90] => 
-    out.stdout: FreeBSD 31131d90 15.1-RELEASE FreeBSD 15.1-RELEASE releng/15.1-n283562-96841ea08dcf
+ok: [91181ae6] => 
+    out.stdout: FreeBSD 91181ae6 15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921
         GENERIC amd64
-ok: [68039a83] => 
-    out.stdout: FreeBSD 68039a83 15.1-RELEASE FreeBSD 15.1-RELEASE releng/15.1-n283562-96841ea08dcf
+ok: [f284d3dd] => 
+    out.stdout: FreeBSD f284d3dd 15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921
         GENERIC amd64
-ok: [b7a20439] => 
-    out.stdout: FreeBSD b7a20439 15.1-RELEASE FreeBSD 15.1-RELEASE releng/15.1-n283562-96841ea08dcf
+ok: [e39824dc] => 
+    out.stdout: FreeBSD e39824dc 15.2-RELEASE FreeBSD 15.2-RELEASE releng/15.2-n286809-188a89823921
         GENERIC amd64
 
 PLAY RECAP *********************************************************************
-00bafd6f                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-31131d90                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-479f82fa                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-68039a83                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-8b260031                   : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
-b7a20439                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+0cc269a3                   : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+1476dbaf                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+91181ae6                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+915bf8eb                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+e39824dc                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+f284d3dd                   : ok=2    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 

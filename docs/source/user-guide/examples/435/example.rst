@@ -10,16 +10,23 @@
 .. index::
    single: project; Example 435
    single: Nginx; Example 435
-   single: pb_iocage_ansible_clients.yml; Example 435
+   single: nginx_install; Example 435
+   single: pb_iocage_project_create_from_templates.yml; Example 435
+   single: role vbotka.freebsd.iocage_template; Example 435
+   single: vbotka.freebsd.iocage_template; Example 435
    single: role vbotka.freebsd.nginx; Example 435
    single: vbotka.freebsd.nginx; Example 435
+   single: inventory vbotka.freebsd.iocage2; Example 435
+   single: connection vbotka.freebsd.jailexec; Example 435
    single: template ansible-nginx; Example 435
    single: ansible-nginx; Example 435
 
 Use case
 ^^^^^^^^
 
-Create the `iocage template`_ ``ansible-nginx``. Create jails from the template.
+Create the `iocage template`_ ``ansible-nginx``. Create jails from the
+template. Use the role `vbotka.freebsd.nginx`_ to configure `Nginx`_ in the
+jails.
 
 Tree
 ^^^^
@@ -61,15 +68,14 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create the template
-    ``ansible-nginx``.
+  * In the playbook ``pb-iocage-template.yml``, use the role
+    `vbotka.freebsd.iocage_template`_ to create the template ``ansible-nginx``.
 
-  * In the playbook
-    :ref:`ug_pb-iocage-project-create-from-templates`,
-    create jails from the :ref:`project <ug_concepts_project>`.
+  * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
+    and start jails from the :ref:`project <ug_concepts_project>`.
 
-* In the inventory group ``nginx``, use the role `vbotka.freebsd.nginx`_ to
-  configure the `Nginx`_ servers.
+* In the inventory group ``nginx``, in the playbook ``pb-nginx.yml``, use the
+  role `vbotka.freebsd.nginx`_ to configure and start the `Nginx`_ servers.
 
 Requirements
 ^^^^^^^^^^^^
@@ -79,12 +85,27 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-project-create-from-templates`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Package repository created in the example :ref:`example_322`.
+* Package repository created in :ref:`example_322`
+* Activated ``iocage`` installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD.
+* ``pb-iocage-template.yml`` uses ``group_vars/all/template.yml`` and
+  ``group_vars/all/templates.yml`` to build ``ansible-nginx``, configuring
+  ``files/dhclient-exit-hooks``, ``files/index.html``,
+  ``templates/local.conf.j2`` (pointing to the repository from
+  :ref:`example_322`), and pre-installing ``www/nginx-lite``.
+
+* In ``group_vars/nginx/nginx.yml``, ``nginx_install: false`` disables package
+  installation in `vbotka.freebsd.nginx`_ because `www/nginx-lite`_ is already
+  installed in ``ansible-nginx``.
+
+* ``hosts/99_constructed.yml`` configures
+  :ref:`vbotka.freebsd.jailexec <ug_connection_jailexec>` to manage the
+  jails in group ``nginx`` from ``iocage_05`` and ``iocage_06``.
 
 .. note::
 
@@ -95,7 +116,7 @@ Notes
 
 .. seealso::
 
-   * Example :ref:`example_530`
+   * :ref:`example_530`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -201,11 +222,11 @@ Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_05 sudo iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_06 sudo iocage list -lt
 
 Playbook output - Create jails
@@ -231,11 +252,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_05 sudo iocage list -l
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_06 sudo iocage list -l
 
 Playbook pb-nginx.yml
@@ -278,11 +299,11 @@ Results
      :language: console
      :caption: [iocage_06]# iocage exec www-611 service nginx status 2>&1
 
-* Test that the server is working (see the IP in the list of jails):
+* Test that the server is working. See the IP in the list of jails. For example:
 
   .. code-block:: console
 
-     shell> ssh admin@iocage_06 fetch -qo - http://172.16.99.111/
+     shell> ssh admin@iocage_06 fetch -qo - http://172.16.99.101/
      <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
      <html>
      <head>

@@ -34,6 +34,12 @@ and install the collection manually. For example:
 
    (env) > ansible-galaxy collection install ~/Downloads/vbotka-freebsd-1.1.0.tar.gz
 
+or, install the collection from GitHub:
+
+.. code-block:: console
+
+   (env) > ansible-galaxy collection install git+https://github.com/vbotka/ansible-collection-freebsd.git
+
 .. tip::
 
    See :ref:`ag_setup` on how to install additional plugins and roles.

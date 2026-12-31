@@ -281,6 +281,7 @@
 .. _jail-aware: https://wiki.freebsd.org/Jails/#Jail-specific_and_Jail-aware_Utilities
 .. _jail_get(2): https://man.freebsd.org/cgi/man.cgi?jail_get(2)
 .. _jexec(8): https://man.freebsd.org/cgi/man.cgi?jexec(8)
+.. _jmespath: https://pypi.org/project/jmespath/
 .. _json_query: https://docs.ansible.com/ansible/latest/collections/community/general/json_query_filter.html
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
 .. _libucl: https://www.freshports.org/textproc/libucl
@@ -433,4 +434,5 @@
 .. _wpa_supplicant: https://w1.fi/wpa_supplicant/
 .. _www/apache24: https://www.freshports.org/www/apache24
 .. _www/mod_php85: https://www.freshports.org/www/mod_php85
+.. _www/nginx-lite: https://www.freshports.org/www/nginx-lite
 .. _zpool state=present is not idempotent #10771: https://github.com/ansible-collections/community.general/issues/10771

@@ -14,6 +14,11 @@
    single: swarms; Example 441
    single: swarms create from templates; Example 441
    single: pb_iocage_ansible_clients.yml; Example 441
+   single: inventory vbotka.freebsd.iocage2; Example 441
+   single: inventory ansible.builtin.constructed; Example 441
+   single: ansible.builtin.ssh; Example 441
+   single: ansible_host; Example 441
+   single: ansible_port; Example 441
    single: option compose; Example 441
    single: compose; Example 441
    single: option defaultrouter; Example 441
@@ -23,6 +28,7 @@
    single: option iocage --count; Example 441
    single: option iocage --short; Example 441
    single: option iocage --template; Example 441
+   single: DHCP; Example 441
    single: pf port redirection; Example 441
    single: port redirection; Example 441
    single: redirection of ports; Example 441
@@ -56,42 +62,43 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook :ref:`ug_pb-iocage-ansible-clients`:
 
-  * In the playbook :ref:`ug_pb-iocage-ansible-clients`:
+  * Create and start jails in ``swarm_sw_01`` from ``ansible-client``.
 
-    * Create jails.
-    * Start jails.
-    * Optionally, stop and destroy the jails.
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_:
 
-  * Create a dynamic inventory to connect to the jails via `redirected SSH
-    ports`_.
+  * Compose ``iocage_tags``, ``ansible_host``, and ``ansible_port`` to connect
+    to the jails via `redirected SSH ports`_.
 
-* On the created jails:
+  * Create inventory groups.
 
-  * In the playbook ``pb-test.yml``:
+* Targeting the created jails in the group ``swarm_sw_01``, in the playbook
+  ``pb-test.yml``:
 
-    * Display the connection variables.
-    * Test the connection to the created jails.
+  * Display the connection variables.
+  * Test the connection to the created jails.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_inventory_iocage2`
-* Template ``ansible-client`` created in :ref:`example_202`.
-* Root privileges on the managed nodes.
+* Template ``ansible-client`` created in :ref:`example_202`
+* DHCP and PF port redirection configured in :ref:`example_440`
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
 * The only difference between this example and :ref:`example_442` is the
-  following two lines in the inventory configuration file:
+  following two lines in ``hosts/99_constructed.yml``:
 
-.. code-block:: yaml+jinja
+  .. code-block:: yaml+jinja
 
-   ansible_host: dict(iocage_properties.notes | regex_findall('(\w+)=([\w\-]+)')).vmm
-   ansible_port: iocage_ip4 | split('.') | last | int + 2200
+     ansible_host: dict(iocage_properties.notes | regex_findall('(\w+)=([\w\-]+)')).vmm
+     ansible_port: iocage_ip4 | split('.') | last | int + 2200
 
 .. seealso::
 
@@ -134,7 +141,7 @@ hosts
    * For example, from the controller, the following command connects to the
      jail at ``<bsd_dhcpd_subnet>.106``::
 
-       shell> ssh -p 2306 admin@iocage_06
+       shell> ssh -p 2306 admin@iocage_05
 
    * See the variable ``bsd_dhcpd_subnet`` in :ref:`example_440`.
 
@@ -149,9 +156,9 @@ group_vars
 
    If the default value of the iocage `jail property`_ (``defaultrouter=auto``)
    does not work, set it explicitly. This may be needed if the jails are
-   assigned IP addresses via DHCP on the bridge. In this case, the defaultrouter
-   for the jails is the IP address of the bridge. `PF`_ must provide `NAT`_ and
-   `redirection`_. See :ref:`example_440`.
+   assigned IP addresses via DHCP on the bridge. In this case, the
+   ``defaultrouter`` for the jails is the IP address of the bridge. `PF`_ must
+   provide `NAT`_ and `redirection`_. See :ref:`example_440`.
 
 Playbook output - Create swarms
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -171,18 +178,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-test.yml

@@ -4,26 +4,26 @@ PLAY [Configure Nginx servers.] ************************************************
 TASK [vbotka.freebsd.nginx : Conf: Configure Nginx.] ***************************
 changed: [www_611] => (item=/usr/local/etc/nginx/nginx.conf)
 changed: [www_612] => (item=/usr/local/etc/nginx/nginx.conf)
-changed: [www_512] => (item=/usr/local/etc/nginx/nginx.conf)
 changed: [www_511] => (item=/usr/local/etc/nginx/nginx.conf)
+changed: [www_512] => (item=/usr/local/etc/nginx/nginx.conf)
 
 TASK [vbotka.freebsd.nginx : Conf: Validate Nginx configuration.] **************
-ok: [www_612]
 ok: [www_611]
-ok: [www_511]
+ok: [www_612]
 ok: [www_512]
+ok: [www_511]
 
 TASK [vbotka.freebsd.nginx : Service: Enable and Start Nginx.] *****************
-changed: [www_611]
 changed: [www_612]
-changed: [www_511]
 changed: [www_512]
+changed: [www_511]
+changed: [www_611]
 
 RUNNING HANDLER [vbotka.freebsd.nginx : Enable and start nginx] ****************
-changed: [www_611]
-changed: [www_612]
-changed: [www_512]
 changed: [www_511]
+changed: [www_512]
+changed: [www_612]
+changed: [www_611]
 
 PLAY RECAP *********************************************************************
 www_511                    : ok=4    changed=3    unreachable=0    failed=0    skipped=9    rescued=0    ignored=0   

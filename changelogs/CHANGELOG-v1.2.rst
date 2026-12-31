@@ -35,6 +35,7 @@ Minor Changes
 * Docs. UG update examples.
 * In filters, import AnsibleTypeError instead of deprecated
   AnsibleFilterTypeError.
+* Unescaped regex '(\w+)=([\w\-,]+)' replaced in hosts configuration.
 
 Bugfixes
 --------
