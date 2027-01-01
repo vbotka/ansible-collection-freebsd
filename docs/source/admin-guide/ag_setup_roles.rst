@@ -10,8 +10,8 @@ Roles
 Namespace vbotka
 ^^^^^^^^^^^^^^^^
 
-To install other roles from the `vbotka`_ namespace, see ``setup/vars/roles.yml``. The
-dictionary ``bsd_roles`` tracks tested roles:
+To install roles from the `vbotka`_ namespace, see ``setup/vars/roles.yml``.
+The ``bsd_roles`` list tracks tested roles:
 
 .. code-block:: yaml
    :force:
@@ -48,28 +48,32 @@ dictionary ``bsd_roles`` tracks tested roles:
        ...
 
 Add the roles you want to install to the ``roles_install`` list in
-``setup/vars/roles_install.yml`` and run the playbook:
+``setup/vars/roles_install.yml``. Then, from the collection root directory, run
+the playbook:
 
 .. code-block:: console
 
-   shell> cd setup
-   shell> ansible-playbook setup.yml -t roles
+   (env) > cd setup
+   (env) > ansible-playbook setup.yml -t roles
 
-Manually remove obsolete versions from the ``roles`` directory.
+Manually remove obsolete role versions from the collection's ``roles/``
+directory if needed.
 
 Naming convention
 """""""""""""""""
 
 The naming convention is structured as follows:
 
-* GitHub repository names always begin with ``ansible-``. If a role targets FreeBSD exclusively,
-  the repository name begins with ``ansible-freebsd-``.
+* GitHub repository names always begin with ``ansible-``. If a role targets
+  FreeBSD exclusively, the repository name begins with ``ansible-freebsd-``.
 
-* Ansible Galaxy role names start with the namespace ``vbotka`` followed by the repository name,
-  omitting the ``ansible-`` prefix and replacing hyphens (``-``) with underscores (``_``).
+* Ansible Galaxy role names start with ``vbotka.`` followed by the repository
+  name, omitting the ``ansible-`` prefix and replacing hyphens (``-``) with
+  underscores (``_``).
 
-* Collection role names start with ``vbotka.freebsd.`` followed by the trailing segment of the
-  GitHub repository name, with hyphens (``-``) replaced by underscores (``_``).
+* Collection role names start with ``vbotka.freebsd.`` followed by the
+  repository name without the ``ansible-`` or ``ansible-freebsd-`` prefix, with
+  hyphens (``-``) replaced by underscores (``_``).
 
 For example:
 
@@ -81,15 +85,16 @@ For example:
    "ansible-config-light", "vbotka.config_light", "vbotka.freebsd.config_light"
    "ansible-freebsd-custom-image", "vbotka.freebsd_custom_image", "vbotka.freebsd.custom_image"
 
-Roles imported into the Ansible Galaxy namespace `vbotka`_ and those included in the
-``vbotka.freebsd`` collection are identical. They can be used interchangeably or in parallel
-without restriction.
+Roles imported into the Ansible Galaxy namespace `vbotka`_ and those included in
+the ``vbotka.freebsd`` collection are identical. They can be used
+interchangeably or in parallel without restriction.
 
 .. note::
 
-   Role ``README.md`` files are imported directly into the collection documentation. Their titles
-   may appear misleading because they retain their Galaxy role names. For example, the
-   `vbotka.freebsd.custom_image`_ documentation heading displays:
+   Role ``README.md`` files are imported directly into the collection
+   documentation. Their titles may appear misleading because they retain their
+   Galaxy role names. For example, the `vbotka.freebsd.custom_image`_
+   documentation heading displays:
 
    .. code-block:: text
 
@@ -101,8 +106,8 @@ without restriction.
 Role vbotka.ansible_lib
 """""""""""""""""""""""
 
-The `vbotka.ansible_lib`_ role provides independent, reusable tasks that can be imported or included
-in playbooks and other roles.
+The `vbotka.ansible_lib`_ role provides independent, reusable tasks that can be
+imported or included in playbooks and other roles.
 
 .. csv-table::
    :header: "GitHub vbotka", "Galaxy vbotka", "Collection vbotka.freebsd"
@@ -110,9 +115,9 @@ in playbooks and other roles.
 
    "ansible-lib", "vbotka.ansible_lib", "vbotka.freebsd.lib"
 
-Several roles depend on it. When included in the ``vbotka.freebsd`` collection, dependent roles
-are configured to reference the ``<name>_ansible_lib`` mapping. For example, the ``rsnapshot_ansible_lib``
-dictionary:
+Several roles depend on it. When included in the ``vbotka.freebsd`` collection,
+dependent roles are configured to reference the ``<name>_ansible_lib`` mapping.
+For example, the ``rsnapshot_ansible_lib`` dictionary:
 
 .. code-block:: yaml
 
@@ -120,8 +125,8 @@ dictionary:
      vbotka.rsnapshot: vbotka.ansible_lib
      vbotka.freebsd.rsnapshot: vbotka.freebsd.lib
 
-resolves to ``vbotka.ansible_lib`` or ``vbotka.freebsd.lib`` depending on whether the role is running
-inside the collection context:
+is used to resolve to ``vbotka.ansible_lib`` or ``vbotka.freebsd.lib``
+depending on whether the role is running inside the collection context:
 
 .. code-block:: yaml
 
@@ -149,8 +154,8 @@ Other inter-role dependencies follow the same pattern. For example, the
      vbotka.freebsd_zfs: vbotka.freebsd_postinstall
      vbotka.freebsd.zfs: vbotka.freebsd.postinstall
 
-resolves to ``vbotka.freebsd_postinstall`` or ``vbotka.freebsd.postinstall``
-based on the runtime context:
+is used to resolve to ``vbotka.freebsd_postinstall`` or
+``vbotka.freebsd.postinstall`` based on the runtime context:
 
 .. code-block:: yaml
 
@@ -168,7 +173,7 @@ Other roles
 ^^^^^^^^^^^
 
 To add custom or external roles to this collection, update the
-``bsd_roles`` and ``roles_install`` dictionaries.
+``bsd_roles`` and ``roles_install`` lists (and ``bsd_roles_no``, if required).
 
 .. seealso::
 
@@ -181,9 +186,6 @@ To add custom or external roles to this collection, update the
 
 .. warning::
 
-   * Upgrading the collection will overwrite your changes. Back up your
-     modifications before upgrading.
-
-   * This collection does not provide an upgrade procedure that preserves local
-     modifications. You are responsible for reapplying your changes after an
-     upgrade.
+   Upgrading the collection overwrites local modifications and installed roles,
+   and no upgrade procedure preserves custom changes. Back up your changes
+   before upgrading; you are responsible for restoring them afterward.

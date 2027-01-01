@@ -430,6 +430,7 @@
 .. _vbotka.freebsd_rsnapshot: https://github.com/vbotka/ansible-rsnapshot/
 .. _vbotka.freebsd_zfs: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _vbotka: https://galaxy.ansible.com/ui/standalone/namespaces/7289/
+.. _Python virtual environment: https://docs.python.org/3/library/venv.html#module-venv
 .. _venv — Creation of virtual environments: https://docs.python.org/3/library/venv.html#module-venv
 .. _wpa_supplicant: https://w1.fi/wpa_supplicant/
 .. _www/apache24: https://www.freshports.org/www/apache24

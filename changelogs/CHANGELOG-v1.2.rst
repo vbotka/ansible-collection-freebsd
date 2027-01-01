@@ -32,10 +32,11 @@ Major Changes
 
 Minor Changes
 --------------
-* Docs. UG update examples.
 * In filters, import AnsibleTypeError instead of deprecated
   AnsibleFilterTypeError.
 * Unescaped regex '(\w+)=([\w\-,]+)' replaced in hosts configuration.
+* Docs. UG update examples.
+* Docs. AG and DG update.
 
 Bugfixes
 --------

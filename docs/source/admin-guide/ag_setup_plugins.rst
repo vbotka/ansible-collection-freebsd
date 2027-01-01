@@ -10,8 +10,8 @@ Plugins
 Tested plugins
 ^^^^^^^^^^^^^^
 
-To install plugins into this collection, see ``setup/vars/plugins.yml``. The
-dictionary ``plugins`` tracks tested plugins:
+The ``plugins`` dictionary in ``setup/vars/plugins.yml`` lists the tested
+plugins available for installation:
 
 .. code-block:: yaml
 
@@ -26,7 +26,8 @@ dictionary ``plugins`` tracks tested plugins:
        ucl: https://raw.githubusercontent.com/vbotka/ansible-ucl
 
 Specify the plugins you want to install in the ``plugins_install`` dictionary
-located in ``setup/vars/plugins_install.yml``, then run the playbook:
+in ``setup/vars/plugins_install.yml``. Then, from the collection root
+directory, run the playbook:
 
 .. code-block:: console
 
@@ -37,11 +38,12 @@ Other plugins
 ^^^^^^^^^^^^^
 
 To install other plugins into this collection, update the ``plugins`` and
-``plugins_install`` dictionaries. In addition, update the following files:
+``plugins_install`` dictionaries (and ``plugins_no``, if required). In
+addition, update the following:
 
 * ``setup/vars/branch.yml``
 * ``setup/vars/checksum.yml``
-* ``setup/vars/patch.yml`` and ``setup/files`` (if necessary)
+* ``setup/vars/patch.yml`` and files in ``setup/files/`` (if necessary)
 
 .. seealso::
 
@@ -49,9 +51,6 @@ To install other plugins into this collection, update the ``plugins`` and
 
 .. warning::
 
-   * Upgrading the collection will overwrite your changes. Back up your changes
-     before upgrading.
-
-   * This collection does not provide an upgrade procedure that preserves custom
-     modifications. You are responsible for restoring your changes after an
-     upgrade.
+   Upgrading the collection overwrites local changes and installed plugins, and
+   no upgrade procedure preserves custom modifications. Back up your changes
+   before upgrading; you are responsible for restoring them afterward.
