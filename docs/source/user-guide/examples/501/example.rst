@@ -14,9 +14,6 @@
    single: network; Example 501
    single: role vbotka.freebsd.network; Example 501
    single: vbotka.freebsd.network; Example 501
-   single: pf; Example 501
-   single: role vbotka.freebsd.pf; Example 501
-   single: vbotka.freebsd.pf; Example 501
    single: ZFS; Example 501
    single: role vbotka.freebsd.zfs; Example 501
    single: vbotka.freebsd.zfs; Example 501
@@ -28,8 +25,11 @@
    single: module community.general.zfs_facts; Example 501
    single: module community.general.zpool; Example 501
    single: module community.general.zpool_facts; Example 501
+   single: role vbotka.freebsd.iocage; Example 501
+   single: vbotka.freebsd.iocage; Example 501
    single: iocage activate; Example 501
    single: activate iocage; Example 501
+   single: iocage sanity; Example 501
    single: .login_conf; Example 501
    single: /boot/loader.conf; Example 501
 
@@ -69,7 +69,6 @@ Tree
   ├── pb-login.yml
   ├── pb-network.yml
   ├── pb-packages.yml
-  ├── pb-pf.yml
   └── pb-zfs.yml
 
 Synopsis
@@ -77,14 +76,15 @@ Synopsis
 
 * On the managed nodes:
 
-  * Configure ``/home/admin/.login_conf``
-  * Install packages.
-  * Configure ``/boot/loader.conf``
-  * Configure network.
-  * Create ZFS pool ``iocage``
-  * Activate iocage pool ``iocage``
-  * Fetch release.
-  * Test ``iocage`` sanity.
+  * Configure ``/home/admin/.login_conf`` (``pb-login.yml``).
+  * Install packages (``pb-packages.yml``).
+  * Configure ``/boot/loader.conf`` (``pb-loader.yml``).
+  * Configure the network (``pb-network.yml``).
+  * Create ZFS pools and datasets (``iocage`` on ``iocage_05``, ``zroot`` on
+    ``iocage_06``) (``pb-zfs.yml``).
+  * Activate `iocage(8)`_ on the ZFS pools (``pb-iocage.yml``).
+  * Manually fetch a FreeBSD release using ``iocage fetch``.
+  * Run the ``iocage`` sanity test (``pb-iocage.yml``).
 
 Requirements
 ^^^^^^^^^^^^
@@ -93,18 +93,19 @@ Requirements
 * Role `vbotka.freebsd.network`_
 * Role `vbotka.freebsd.postinstall`_
 * Role `vbotka.freebsd.zfs`_
-* Root privileges on the managed nodes.
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
 * The role `vbotka.freebsd.postinstall`_ is used to:
 
-  * Configure ``/home/admin/.login_conf``
-  * Install ``packages``
-  * Configure ``/boot/loader.conf``
+  * Configure ``/home/admin/.login_conf``.
+  * Install packages.
+  * Configure ``/boot/loader.conf``.
 
-* Firewall is configured in the previous examples.
+* The firewall is configured separately (see :ref:`example_370` and
+  :ref:`example_440`).
 
 .. note::
 
@@ -181,7 +182,7 @@ host_vars
    :language: yaml+jinja
    :caption:
 
-.. note::
+.. hint::
 
    Destroy the GPT tables on the disks you want to create the pool from. For
    example::
@@ -321,7 +322,7 @@ Activate iocage
 Fetch release
 """""""""""""
 
-Fetch the release. For example:
+Fetch a release. For example:
 
 .. literalinclude:: out/out-08.txt
    :language: console

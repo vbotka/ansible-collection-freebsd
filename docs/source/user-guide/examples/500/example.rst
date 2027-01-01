@@ -3,7 +3,7 @@
 500 syslog-ng server and syslog-ng clients
 ------------------------------------------
 
-(NOT UPDATED WITH version 1.1.0)
+(NOT UPDATED WITH version 1.2.0)
 
 .. contents::
    :local:
