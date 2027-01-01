@@ -3,26 +3,24 @@
 Clone Git repository
 --------------------
 
-To install the latest version, clone the ``devel`` branch:
+Ansible requires collections to be placed inside an
+``ansible_collections/<namespace>/<collection>`` directory structure. Create
+that directory layout (for example, under ``/scratch/collections``) and clone
+the ``devel`` branch into ``freebsd``:
 
 .. code-block:: console
 
-   shell> git clone -b devel https://github.com/vbotka/ansible-collection-freebsd.git
+   (env) > mkdir -p /scratch/collections/ansible_collections/vbotka
+   (env) > cd /scratch/collections/ansible_collections/vbotka
+   (env) > git clone -b devel https://github.com/vbotka/ansible-collection-freebsd.git freebsd
 
-Rename the cloned directory to ``freebsd``:
-
-.. code-block:: console
-
-   shell> mv ansible-collection-freebsd freebsd
-
-Export ``ANSIBLE_COLLECTIONS_PATH``. For example, if you cloned the
-repository into the directory ``/scratch/collections/ansible_collections/vbotka``:
+In the same shell, export ``ANSIBLE_COLLECTIONS_PATH``:
 
 .. code-block:: console
 
-   shell> export ANSIBLE_COLLECTIONS_PATH=/scratch/collections
+   (env) > export ANSIBLE_COLLECTIONS_PATH=/scratch/collections
 
-In your Python virtual environment, make sure the collection is visible:
+In your Python virtual environment, verify that the collection is visible:
 
 .. code-block:: console
 
