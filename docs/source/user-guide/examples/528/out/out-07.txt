@@ -14,14 +14,14 @@ changed: [www_02]
 changed: [www_01]
 
 TASK [Debug.] ******************************************************************
-ok: [www_01] => 
-    out.stderr: |-
-        count=1, rate = 250000.00 msg/sec
-        average rate = 1.88 msg/sec, count=1, time=0.532436, (average) msg size=256, bandwidth=0.47 kB/sec
 ok: [www_02] => 
     out.stderr: |-
-        count=1, rate = 66666.67 msg/sec
-        average rate = 2.00 msg/sec, count=1, time=0.500105, (average) msg size=256, bandwidth=0.50 kB/sec
+        count=1, rate = 50000.00 msg/sec
+        average rate = 2.00 msg/sec, count=1, time=0.500179, (average) msg size=256, bandwidth=0.50 kB/sec
+ok: [www_01] => 
+    out.stderr: |-
+        count=1, rate = 125000.00 msg/sec
+        average rate = 1.88 msg/sec, count=1, time=0.53189, (average) msg size=256, bandwidth=0.47 kB/sec
 
 PLAY [Display the logs.] *******************************************************
 
@@ -30,256 +30,240 @@ ok: [log_server_02]
 ok: [log_server_01]
 
 TASK [Get log files.] **********************************************************
-changed: [log_server_01] => (item=/var/log/remote/172.16.95.175/2026_11_04.log)
-changed: [log_server_02] => (item=/var/log/remote/localhost/2026_11_04.log)
-changed: [log_server_01] => (item=/var/log/remote/localhost/2026_11_04.log)
-changed: [log_server_02] => (item=/var/log/remote/172.16.99.116/2026_11_04.log)
+changed: [log_server_02] => (item=/var/log/remote/localhost/2027_01_02.log)
+changed: [log_server_01] => (item=/var/log/remote/localhost/2027_01_02.log)
+changed: [log_server_02] => (item=/var/log/remote/172.16.99.104/2027_01_02.log)
+changed: [log_server_01] => (item=/var/log/remote/172.16.95.178/2027_01_02.log)
 
 TASK [Display log files.] ******************************************************
-ok: [log_server_01] => (item=['cat', '/var/log/remote/172.16.95.175/2026_11_04.log']) => 
+ok: [log_server_01] => (item=['cat', '/var/log/remote/localhost/2027_01_02.log']) => 
     msg: |-
-        Nov  4 08:21:36 172.16.95.175 syslog-ng[14156]: syslog-ng starting up; version='4.12.0'
-        Nov  4 08:21:36 172.16.95.175 syslog-ng[14156]: Syslog connection established; fd='19', server='AF_INET(172.16.95.10:514)', local='AF_INET(0.0.0.0:0)'
-        Nov  4 08:21:37 172.16.95.175 1 2026-11-04T08:21:37.813875+01:00 www-01 ansible-vbotka.freebsd.service 14165 - - Invoked with command=reload script=syslog-ng list_enabled=False synopsis=False wait=0.5 env=None jail=None
-        Nov  4 08:21:37 172.16.95.175 syslog-ng[14156]: Loading the new configuration;
-        Nov  4 08:21:37 172.16.95.175 syslog-ng[14156]: Configuration reload finished;
-        Nov  4 08:21:38 172.16.95.175 1 2026-11-04T08:21:38.723823+01:00 www-01 ansible-vbotka.freebsd.service 14196 - - Invoked with command=stop script=syslogd list_enabled=False synopsis=False wait=0.5 env=None jail=None
-        Nov  4 08:20:01 172.16.95.175 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
-        Nov  4 08:20:01 172.16.95.175 ansible: n=ansible INFO| PLAY [ansible-init] ************************************************************
-        Nov  4 08:20:02 172.16.95.175 ansible: n=ansible INFO| TASK [Get hostname.] ***********************************************************
-        Nov  4 08:20:02 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| TASK [Get custom facts.] *******************************************************
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
-        Nov  4 08:20:06 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 08:21:38 172.16.95.175 ansible: |-
-        Nov  4 08:21:38 172.16.95.175 ansible: true
-        Nov  4 08:21:38 172.16.95.175 ansible: /root/ansible-vars
-        Nov  4 08:21:38 172.16.95.175 ansible: www-01
-        Nov  4 08:21:38 172.16.95.175 ansible: ['log-client']
-        Nov  4 08:21:38 172.16.95.175 ansible: {'local_repos': '172.16.95.1', 'defaultrouter': '172.16.95.1', 'default_pkg_repo': '172.16.95.1', 'local_pkg_repo': '172.16.95.1', 'log_server': '172.16.95.10', 'repos': '172.16.95.21', 'repos_devel': '172.16.95.22', 'pkg_repo': '172.16.95.23'}
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| TASK [Set ai_cmd] **************************************************************
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| TASK [Execute ai_cmd] **********************************************************
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| included: /root/ansible-conf-init/tasks/execute-cmd.yml for localhost.my.domain
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 08:20:07 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 08:21:38 172.16.95.175 ansible: |-
-        Nov  4 08:21:38 172.16.95.175 ansible:
-        Nov  4 08:21:38 172.16.95.175 ansible: True
-        Nov  4 08:21:38 172.16.95.175 ansible:      ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles -d /root/ansible-conf-roles -e "ai_vars=/root/ansible-vars" -e "ai_pull_mode=true" pb-roles.yml &&  echo '[INFO] ansible-pull finished.'
-        Nov  4 08:20:08 172.16.95.175 ansible: n=ansible INFO| TASK [Execute command async=3600 poll=0] ***************************************
-        Nov  4 08:20:08 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:20:08 172.16.95.175 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
-        Nov  4 08:20:08 172.16.95.175 ansible: n=ansible INFO| localhost.my.domain        : ok=8    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
-        Nov  4 08:20:09 172.16.95.175 ansible: n=ansible INFO| Starting Ansible Pull at 2026-11-04 08:20:09
-        Nov  4 08:20:09 172.16.95.175 ansible: n=ansible INFO| /usr/local/bin/ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles -d /root/ansible-conf-roles -e ai_vars=/root/ansible-vars -e ai_pull_mode=true pb-roles.yml
-        Nov  4 08:20:10 172.16.95.175 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
-        Nov  4 08:20:11 172.16.95.175 ansible: n=ansible INFO| localhost.my.domain | CHANGED => {
-        Nov  4 08:21:38 172.16.95.175 ansible: "ed49980c1968a967df88ca6abca5dbdd19d8b63d",
-        Nov  4 08:21:38 172.16.95.175 ansible: {
-        Nov  4 08:21:38 172.16.95.175 ansible: "/usr/local/bin/python3.12"
-        Nov  4 08:21:38 172.16.95.175 ansible:
-        Nov  4 08:21:38 172.16.95.175 ansible: null,
-        Nov  4 08:21:38 172.16.95.175 ansible: true
-        Nov  4 08:21:38 172.16.95.175 ansible:
-        Nov  4 08:20:13 172.16.95.175 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
-        Nov  4 08:20:13 172.16.95.175 ansible: n=ansible INFO| PLAY [Use Ansible roles.] ******************************************************
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 08:21:38 172.16.95.175 ansible: |-
-        Nov  4 08:21:38 172.16.95.175 ansible: true
-        Nov  4 08:21:38 172.16.95.175 ansible: /root/ansible-vars
-        Nov  4 08:21:38 172.16.95.175 ansible: {'vbotka.freebsd.packages': ['conf', 'pkg-install'], 'vbotka.freebsd.postinstall': ['syslogd', 'syslog-ng']}
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| TASK [Include roles.] **********************************************************
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: conf)
-        Nov  4 08:20:14 172.16.95.175 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: pkg-install)
-        Nov  4 08:20:15 172.16.95.175 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslogd)
-        Nov  4 08:20:15 172.16.95.175 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslog-ng)
-        Nov  4 08:20:16 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Create directories] **********************
-        Nov  4 08:20:16 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=/usr/local/etc/pkg)
-        Nov  4 08:20:16 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=/usr/local/etc/pkg/repos)
-        Nov  4 08:20:18 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Configure /usr/local/etc/pkg/repos] ******
-        Nov  4 08:20:18 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=pkg-repo)
-        Nov  4 08:20:19 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Find repos] ******************************
-        Nov  4 08:20:19 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:21:33 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Packages_install: Install list pkg_list] *******
-        Nov  4 08:21:33 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:21:34 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslogd_enable in /etc/rc.conf] ***
-        Nov  4 08:21:34 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:21:34 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Sanity fp_syslogng_conf is empty.] ***
-        Nov  4 08:21:34 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:21:35 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Configure /usr/local/etc/syslog-ng.conf] ***
-        Nov  4 08:21:35 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:21:36 172.16.95.175 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslog_ng_enable in /etc/rc.conf] ***
-        Nov  4 08:21:36 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:21:37 172.16.95.175 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Start syslog-ng] *****************
-        Nov  4 08:21:37 172.16.95.175 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 08:21:38 172.16.95.175 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Reload syslog-ng] ****************
-        Nov  4 08:21:38 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:21:39 172.16.95.175 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Stop syslogd] ********************
-        Nov  4 08:21:39 172.16.95.175 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 08:21:39 172.16.95.175 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
-        Nov  4 08:21:39 172.16.95.175 ansible: n=ansible INFO| localhost.my.domain        : ok=17   changed=7    unreachable=0    failed=0    skipped=45   rescued=0    ignored=0
-        Nov  4 08:21:40 172.16.95.175 1 2026-11-04T08:21:40.769846+01:00 www-01 ansible-async_wrapper.py 12936 - - Module complete (12936)
-        Nov  4 08:23:55 172.16.95.175 1 2026-11-04T08:23:55.912570+01:00 www-01 dhclient 12561 - - DHCPREQUEST on epair0b to 172.16.95.1 port 67
-        Nov  4 08:23:55 172.16.95.175 1 2026-11-04T08:23:55.914287+01:00 www-01 dhclient 12561 - - DHCPACK from 172.16.95.1
-        Nov  4 08:23:55 172.16.95.175 1 2026-11-04T08:23:55.950595+01:00 www-01 dhclient 12561 - - bound to 172.16.95.175 -- renewal in 300 seconds.
-        Nov  4 08:28:56 172.16.95.175 1 2026-11-04T08:28:56.063190+01:00 www-01 dhclient 12561 - - DHCPREQUEST on epair0b to 172.16.95.1 port 67
-        Nov  4 08:28:56 172.16.95.175 1 2026-11-04T08:28:56.064983+01:00 www-01 dhclient 12561 - - DHCPACK from 172.16.95.1
-        Nov  4 08:28:56 172.16.95.175 1 2026-11-04T08:28:56.100383+01:00 www-01 dhclient 12561 - - bound to 172.16.95.175 -- renewal in 300 seconds.
-        Nov  4 08:31:37 172.16.95.175 syslog-ng[14156]: Log statistics; processed='global(payload_reallocs)=0', processed='dst.network(d_network#0,tcp,172.16.95.10:514)=104', processed='center(received)=104', dropped='global(internal_source)=0', processed='global(internal_source)=4', queued='global(internal_source)=0', processed='source(s_system)=13', truncated_count='dst.network(d_network#0,tcp,172.16.95.10:514)=0', eps_last_24h='dst.network(d_network#0,tcp,172.16.95.10:514)=0', eps_since_start='dst.network(d_network#0,tcp,172.16.95.10:514)=0', eps_last_1h='dst.network(d_network#0,tcp,172.16.95.10:514)=0', processed='source(s_ansible)=91', msg_size_max='dst.network(d_network#0,tcp,172.16.95.10:514)=284', processed='center(queued)=104', truncated_bytes='dst.network(d_network#0,tcp,172.16.95.10:514)=0', msg_size_avg='dst.network(d_network#0,tcp,172.16.95.10:514)=115', queued='global(scratch_buffers_bytes)=0', processed='src.internal(s_system#2)=4', dropped='dst.network(d_network#0,tcp,172.16.95.10:514)=0', queued='dst.network(d_network#0,tcp,172.16.95.10:514)=0', written='dst.network(d_network#0,tcp,172.16.95.10:514)=104', processed='destination(d_network)=104', processed='global(msg_clones)=0', processed='global(sdata_updates)=0', stamp='src.internal(s_system#2)=1793776897', queued='global(scratch_buffers_count)=0', memory_usage='dst.network(d_network#0,tcp,172.16.95.10:514)=0'
-        Nov  4 08:33:56 172.16.95.175 1 2026-11-04T08:33:56.178491+01:00 www-01 dhclient 12561 - - DHCPREQUEST on epair0b to 172.16.95.1 port 67
-        Nov  4 08:33:56 172.16.95.175 1 2026-11-04T08:33:56.179739+01:00 www-01 dhclient 12561 - - DHCPACK from 172.16.95.1
-        Nov  4 08:33:56 172.16.95.175 1 2026-11-04T08:33:56.213155+01:00 www-01 dhclient 12561 - - bound to 172.16.95.175 -- renewal in 300 seconds.
-        Nov  4 08:38:56 172.16.95.175 1 2026-11-04T08:38:56.319775+01:00 www-01 dhclient 12561 - - DHCPREQUEST on epair0b to 172.16.95.1 port 67
-        Nov  4 08:38:56 172.16.95.175 1 2026-11-04T08:38:56.321236+01:00 www-01 dhclient 12561 - - DHCPACK from 172.16.95.1
-        Nov  4 08:38:56 172.16.95.175 1 2026-11-04T08:38:56.408737+01:00 www-01 dhclient 12561 - - bound to 172.16.95.175 -- renewal in 300 seconds.
-        Nov  4 08:40:32 172.16.95.175 1 2026-11-04T08:40:32.323239+01:00 www-01 ansible-ansible.builtin.slurp 14702 - - Invoked with src=/root/ansible-vars/project-hosts.yml armor=True
-        Nov  4 08:40:33 172.16.95.175 1 2026-11-04T08:40:33.177746+01:00 www-01 ansible-ansible.legacy.command 14704 - - Invoked with _raw_params=loggen -i -S -n 1 172.16.95.10 514 _uses_shell=False expand_argument_vars=True stdin_add_newline=True strip_empty_ends=True cmd=None argv=None chdir=None executable=None creates=None removes=None stdin=None
-        Nov  4 08:40:33 172.16.95.175 prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1793778033, stamp: 2026-11-04T08:40:33 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
+        Jan  2 08:26:40 localhost prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1798874800, stamp: 2027-01-02T08:26:40 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
 
         - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-ok: [log_server_02] => (item=['cat', '/var/log/remote/localhost/2026_11_04.log']) => 
+ok: [log_server_02] => (item=['cat', '/var/log/remote/localhost/2027_01_02.log']) => 
     msg: |-
-        Nov  4 07:40:15 localhost prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1793774415, stamp: 2026-11-04T07:40:15 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
+        Jan  2 07:26:10 localhost prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1798871170, stamp: 2027-01-02T07:26:10 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
 
         - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-ok: [log_server_01] => (item=['cat', '/var/log/remote/localhost/2026_11_04.log']) => 
+ok: [log_server_01] => (item=['cat', '/var/log/remote/172.16.95.178/2027_01_02.log']) => 
     msg: |-
-        Nov  4 08:40:11 localhost prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1793778011, stamp: 2026-11-04T08:40:11 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
+        Jan  2 08:25:34 172.16.95.178 syslog-ng[26628]: syslog-ng starting up; version='4.12.0'
+        Jan  2 08:25:34 172.16.95.178 syslog-ng[26628]: Syslog connection established; fd='19', server='AF_INET(172.16.95.10:514)', local='AF_INET(0.0.0.0:0)'
+        Jan  2 08:25:35 172.16.95.178 1 2027-01-02T08:25:35.676404+01:00 www-01 ansible-vbotka.freebsd.service 26637 - - Invoked with command=reload script=syslog-ng list_enabled=False synopsis=False wait=0.5 env=None jail=None
+        Jan  2 08:25:35 172.16.95.178 syslog-ng[26628]: Loading the new configuration;
+        Jan  2 08:25:35 172.16.95.178 syslog-ng[26628]: Configuration reload finished;
+        Jan  2 08:25:36 172.16.95.178 1 2027-01-02T08:25:36.600655+01:00 www-01 ansible-vbotka.freebsd.service 26668 - - Invoked with command=stop script=syslogd list_enabled=False synopsis=False wait=0.5 env=None jail=None
+        Jan  2 08:21:01 172.16.95.178 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
+        Jan  2 08:21:02 172.16.95.178 ansible: n=ansible INFO| PLAY [ansible-init] ************************************************************
+        Jan  2 08:21:02 172.16.95.178 ansible: n=ansible INFO| TASK [Get hostname.] ***********************************************************
+        Jan  2 08:21:02 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Get custom facts.] *******************************************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 08:25:36 172.16.95.178 ansible: |-
+        Jan  2 08:25:36 172.16.95.178 ansible: true
+        Jan  2 08:25:36 172.16.95.178 ansible: /root/ansible-vars
+        Jan  2 08:25:36 172.16.95.178 ansible: www-01
+        Jan  2 08:25:36 172.16.95.178 ansible: ['log-client']
+        Jan  2 08:25:36 172.16.95.178 ansible: {'local_repos': '172.16.95.1', 'defaultrouter': '172.16.95.1', 'default_pkg_repo': '172.16.95.1', 'local_pkg_repo': '172.16.95.1', 'log_server': '172.16.95.10', 'repos': '172.16.95.21', 'repos_devel': '172.16.95.22', 'pkg_repo': '172.16.95.23'}
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Set ai_cmd] **************************************************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Execute ai_cmd] **********************************************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| included: /root/ansible-conf-init/tasks/execute-cmd.yml for localhost.my.domain
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 08:21:08 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 08:25:36 172.16.95.178 ansible: |-
+        Jan  2 08:25:36 172.16.95.178 ansible:
+        Jan  2 08:25:36 172.16.95.178 ansible: True
+        Jan  2 08:25:36 172.16.95.178 ansible:      ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles -d /root/ansible-conf-roles -e "ai_vars=/root/ansible-vars" -e "ai_pull_mode=true" pb-roles.yml &&  echo '[INFO] ansible-pull finished.'
+        Jan  2 08:21:09 172.16.95.178 ansible: n=ansible INFO| TASK [Execute command async=3600 poll=0] ***************************************
+        Jan  2 08:21:09 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:21:09 172.16.95.178 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
+        Jan  2 08:21:09 172.16.95.178 ansible: n=ansible INFO| localhost.my.domain        : ok=8    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
+        Jan  2 08:21:10 172.16.95.178 ansible: n=ansible INFO| Starting Ansible Pull at 2027-01-02 08:21:10
+        Jan  2 08:21:10 172.16.95.178 ansible: n=ansible INFO| /usr/local/bin/ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles -d /root/ansible-conf-roles -e ai_vars=/root/ansible-vars -e ai_pull_mode=true pb-roles.yml
+        Jan  2 08:21:11 172.16.95.178 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
+        Jan  2 08:21:12 172.16.95.178 ansible: n=ansible INFO| localhost.my.domain | CHANGED => {
+        Jan  2 08:25:36 172.16.95.178 ansible: "ed49980c1968a967df88ca6abca5dbdd19d8b63d",
+        Jan  2 08:25:36 172.16.95.178 ansible: {
+        Jan  2 08:25:36 172.16.95.178 ansible: "/usr/local/bin/python3.12"
+        Jan  2 08:25:36 172.16.95.178 ansible:
+        Jan  2 08:25:36 172.16.95.178 ansible: null,
+        Jan  2 08:25:36 172.16.95.178 ansible: true
+        Jan  2 08:25:36 172.16.95.178 ansible:
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-01
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| PLAY [Use Ansible roles.] ******************************************************
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 08:21:14 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 08:25:36 172.16.95.178 ansible: |-
+        Jan  2 08:25:36 172.16.95.178 ansible: true
+        Jan  2 08:25:36 172.16.95.178 ansible: /root/ansible-vars
+        Jan  2 08:25:36 172.16.95.178 ansible: {'vbotka.freebsd.packages': ['conf', 'pkg-install'], 'vbotka.freebsd.postinstall': ['syslogd', 'syslog-ng']}
+        Jan  2 08:21:15 172.16.95.178 ansible: n=ansible INFO| TASK [Include roles.] **********************************************************
+        Jan  2 08:21:15 172.16.95.178 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: conf)
+        Jan  2 08:21:15 172.16.95.178 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: pkg-install)
+        Jan  2 08:21:16 172.16.95.178 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslogd)
+        Jan  2 08:21:16 172.16.95.178 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslog-ng)
+        Jan  2 08:21:17 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Create directories] **********************
+        Jan  2 08:21:17 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/usr/local/etc/pkg)
+        Jan  2 08:21:18 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/usr/local/etc/pkg/repos)
+        Jan  2 08:21:19 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Configure /usr/local/etc/pkg/repos] ******
+        Jan  2 08:21:19 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=pkg-repo)
+        Jan  2 08:21:20 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Find repos] ******************************
+        Jan  2 08:21:20 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:21:20 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Remove repos not listed in pkg_repos_conf] ***
+        Jan  2 08:21:20 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=local)
+        Jan  2 08:25:30 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Packages_install: Install list pkg_list] *******
+        Jan  2 08:25:30 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:25:32 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslogd_enable in /etc/rc.conf] ***
+        Jan  2 08:25:32 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:25:32 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Sanity fp_syslogng_conf is empty.] ***
+        Jan  2 08:25:32 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:25:33 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Configure /usr/local/etc/syslog-ng.conf] ***
+        Jan  2 08:25:33 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:25:34 172.16.95.178 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslog_ng_enable in /etc/rc.conf] ***
+        Jan  2 08:25:34 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:25:35 172.16.95.178 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Start syslog-ng] *****************
+        Jan  2 08:25:35 172.16.95.178 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 08:25:36 172.16.95.178 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Reload syslog-ng] ****************
+        Jan  2 08:25:36 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:25:37 172.16.95.178 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Stop syslogd] ********************
+        Jan  2 08:25:37 172.16.95.178 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 08:25:37 172.16.95.178 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
+        Jan  2 08:25:37 172.16.95.178 ansible: n=ansible INFO| localhost.my.domain        : ok=18   changed=7    unreachable=0    failed=0    skipped=44   rescued=0    ignored=0
+        Jan  2 08:25:38 172.16.95.178 1 2027-01-02T08:25:38.661044+01:00 www-01 ansible-async_wrapper.py 25265 - - Module complete (25265)
+        Jan  2 08:25:57 172.16.95.178 1 2027-01-02T08:25:57.709184+01:00 www-01 dhclient 24899 - - DHCPREQUEST on epair0b to 172.16.95.1 port 67
+        Jan  2 08:25:57 172.16.95.178 1 2027-01-02T08:25:57.711321+01:00 www-01 dhclient 24899 - - DHCPACK from 172.16.95.1
+        Jan  2 08:25:57 172.16.95.178 1 2027-01-02T08:25:57.758713+01:00 www-01 dhclient 24899 - - bound to 172.16.95.178 -- renewal in 300 seconds.
+        Jan  2 08:26:51 172.16.95.178 1 2027-01-02T08:26:51.129488+01:00 www-01 ansible-ansible.builtin.slurp 26815 - - Invoked with src=/root/ansible-vars/project-hosts.yml armor=True
+        Jan  2 08:26:52 172.16.95.178 1 2027-01-02T08:26:52.578347+01:00 www-01 ansible-ansible.legacy.command 26817 - - Invoked with _raw_params=loggen -i -S -n 1 172.16.95.10 514 _uses_shell=False expand_argument_vars=True stdin_add_newline=True strip_empty_ends=True cmd=None argv=None chdir=None executable=None creates=None removes=None stdin=None
+        Jan  2 08:26:52 172.16.95.178 prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1798874812, stamp: 2027-01-02T08:26:52 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
 
         - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-ok: [log_server_02] => (item=['cat', '/var/log/remote/172.16.99.116/2026_11_04.log']) => 
+ok: [log_server_02] => (item=['cat', '/var/log/remote/172.16.99.104/2027_01_02.log']) => 
     msg: |-
-        Nov  4 07:21:23 172.16.99.116 syslog-ng[20213]: syslog-ng starting up; version='4.12.0'
-        Nov  4 07:21:23 172.16.99.116 syslog-ng[20213]: Syslog connection established; fd='19', server='AF_INET(172.16.99.10:514)', local='AF_INET(0.0.0.0:0)'
-        Nov  4 07:21:24 172.16.99.116 1 2026-11-04T07:21:24.191732+01:00 www-02 ansible-vbotka.freebsd.service 20261 - - Invoked with command=reload script=syslog-ng list_enabled=False synopsis=False wait=0.5 env=None jail=None
-        Nov  4 07:20:07 172.16.99.116 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
-        Nov  4 07:20:07 172.16.99.116 ansible: n=ansible INFO| PLAY [ansible-init] ************************************************************
-        Nov  4 07:20:07 172.16.99.116 ansible: n=ansible INFO| TASK [Get hostname.] ***********************************************************
-        Nov  4 07:20:07 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| TASK [Get custom facts.] *******************************************************
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
-        Nov  4 07:20:08 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 07:21:24 172.16.99.116 ansible: |-
-        Nov  4 07:21:24 172.16.99.116 ansible: true
-        Nov  4 07:21:24 172.16.99.116 ansible: /root/ansible-vars
-        Nov  4 07:21:24 172.16.99.116 ansible: www-02
-        Nov  4 07:21:24 172.16.99.116 ansible: ['log-client']
-        Nov  4 07:21:24 172.16.99.116 ansible: {'local_repos': '172.16.99.1', 'defaultrouter': '172.16.99.1', 'default_pkg_repo': '172.16.99.1', 'local_pkg_repo': '172.16.99.1', 'log_server': '172.16.99.10', 'repos': '172.16.99.21', 'repos_devel': '172.16.99.22', 'pkg_repo': '172.16.99.23'}
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| TASK [Set ai_cmd] **************************************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| TASK [Execute ai_cmd] **********************************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| included: /root/ansible-conf-init/tasks/execute-cmd.yml for localhost.my.domain
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 07:21:24 172.16.99.116 ansible: |-
-        Nov  4 07:21:24 172.16.99.116 ansible:
-        Nov  4 07:21:24 172.16.99.116 ansible: True
-        Nov  4 07:21:24 172.16.99.116 ansible:      ansible-pull -i hosts -U git://172.16.99.21/ansible-conf-roles -d /root/ansible-conf-roles -e "ai_vars=/root/ansible-vars" -e "ai_pull_mode=true" pb-roles.yml &&  echo '[INFO] ansible-pull finished.'
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| TASK [Execute command async=3600 poll=0] ***************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
-        Nov  4 07:20:09 172.16.99.116 ansible: n=ansible INFO| localhost.my.domain        : ok=8    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
-        Nov  4 07:20:10 172.16.99.116 ansible: n=ansible INFO| Starting Ansible Pull at 2026-11-04 07:20:10
-        Nov  4 07:20:10 172.16.99.116 ansible: n=ansible INFO| /usr/local/bin/ansible-pull -i hosts -U git://172.16.99.21/ansible-conf-roles -d /root/ansible-conf-roles -e ai_vars=/root/ansible-vars -e ai_pull_mode=true pb-roles.yml
-        Nov  4 07:20:11 172.16.99.116 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
-        Nov  4 07:20:15 172.16.99.116 ansible: n=ansible INFO| localhost.my.domain | CHANGED => {
-        Nov  4 07:21:24 172.16.99.116 ansible: "ed49980c1968a967df88ca6abca5dbdd19d8b63d",
-        Nov  4 07:21:24 172.16.99.116 ansible: {
-        Nov  4 07:21:24 172.16.99.116 ansible: "/usr/local/bin/python3.12"
-        Nov  4 07:21:24 172.16.99.116 ansible:
-        Nov  4 07:21:24 172.16.99.116 ansible: null,
-        Nov  4 07:21:24 172.16.99.116 ansible: true
-        Nov  4 07:21:24 172.16.99.116 ansible:
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| PLAY [Use Ansible roles.] ******************************************************
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
-        Nov  4 07:21:24 172.16.99.116 ansible: |-
-        Nov  4 07:21:24 172.16.99.116 ansible: true
-        Nov  4 07:21:24 172.16.99.116 ansible: /root/ansible-vars
-        Nov  4 07:21:24 172.16.99.116 ansible: {'vbotka.freebsd.packages': ['conf', 'pkg-install'], 'vbotka.freebsd.postinstall': ['syslogd', 'syslog-ng']}
-        Nov  4 07:20:17 172.16.99.116 ansible: n=ansible INFO| TASK [Include roles.] **********************************************************
-        Nov  4 07:20:18 172.16.99.116 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: conf)
-        Nov  4 07:20:18 172.16.99.116 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: pkg-install)
-        Nov  4 07:20:18 172.16.99.116 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslogd)
-        Nov  4 07:20:18 172.16.99.116 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslog-ng)
-        Nov  4 07:20:19 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Create directories] **********************
-        Nov  4 07:20:19 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=/usr/local/etc/pkg)
-        Nov  4 07:20:20 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=/usr/local/etc/pkg/repos)
-        Nov  4 07:20:21 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Configure /usr/local/etc/pkg/repos] ******
-        Nov  4 07:20:21 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=pkg-repo)
-        Nov  4 07:20:22 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Find repos] ******************************
-        Nov  4 07:20:22 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:21:18 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Packages_install: Install list pkg_list] *******
-        Nov  4 07:21:18 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:21:20 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslogd_enable in /etc/rc.conf] ***
-        Nov  4 07:21:20 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:21:20 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Sanity fp_syslogng_conf is empty.] ***
-        Nov  4 07:21:20 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:21:21 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Configure /usr/local/etc/syslog-ng.conf] ***
-        Nov  4 07:21:21 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:21:22 172.16.99.116 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslog_ng_enable in /etc/rc.conf] ***
-        Nov  4 07:21:22 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:21:23 172.16.99.116 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Start syslog-ng] *****************
-        Nov  4 07:21:23 172.16.99.116 ansible: n=ansible INFO| changed: [localhost.my.domain]
-        Nov  4 07:21:24 172.16.99.116 syslog-ng[20213]: Loading the new configuration;
-        Nov  4 07:21:24 172.16.99.116 syslog-ng[20213]: Configuration reload finished;
-        Nov  4 07:21:26 172.16.99.116 1 2026-11-04T07:21:26.236772+01:00 www-02 ansible-vbotka.freebsd.service 20368 - - Invoked with command=stop script=syslogd list_enabled=False synopsis=False wait=0.5 env=None jail=None
-        Nov  4 07:21:25 172.16.99.116 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Reload syslog-ng] ****************
-        Nov  4 07:21:25 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:21:26 172.16.99.116 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Stop syslogd] ********************
-        Nov  4 07:21:26 172.16.99.116 ansible: n=ansible INFO| ok: [localhost.my.domain]
-        Nov  4 07:21:26 172.16.99.116 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
-        Nov  4 07:21:26 172.16.99.116 ansible: n=ansible INFO| localhost.my.domain        : ok=17   changed=7    unreachable=0    failed=0    skipped=45   rescued=0    ignored=0
-        Nov  4 07:21:28 172.16.99.116 1 2026-11-04T07:21:28.167864+01:00 www-02 ansible-async_wrapper.py 18198 - - Module complete (18198)
-        Nov  4 07:24:00 172.16.99.116 1 2026-11-04T07:24:00.376466+01:00 www-02 dhclient 17788 - - DHCPREQUEST on epair0b to 172.16.99.1 port 67
-        Nov  4 07:24:00 172.16.99.116 1 2026-11-04T07:24:00.378466+01:00 www-02 dhclient 17788 - - DHCPACK from 172.16.99.1
-        Nov  4 07:24:00 172.16.99.116 1 2026-11-04T07:24:00.393451+01:00 www-02 dhclient 17788 - - bound to 172.16.99.116 -- renewal in 300 seconds.
-        Nov  4 07:29:00 172.16.99.116 1 2026-11-04T07:29:00.412874+01:00 www-02 dhclient 17788 - - DHCPREQUEST on epair0b to 172.16.99.1 port 67
-        Nov  4 07:29:00 172.16.99.116 1 2026-11-04T07:29:00.414167+01:00 www-02 dhclient 17788 - - DHCPACK from 172.16.99.1
-        Nov  4 07:29:00 172.16.99.116 1 2026-11-04T07:29:00.428128+01:00 www-02 dhclient 17788 - - bound to 172.16.99.116 -- renewal in 300 seconds.
-        Nov  4 07:31:24 172.16.99.116 syslog-ng[20213]: Log statistics; processed='global(payload_reallocs)=0', memory_usage='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='center(received)=104', dropped='global(internal_source)=0', processed='global(internal_source)=4', queued='global(internal_source)=0', processed='source(s_system)=13', truncated_count='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='dst.network(d_network#0,tcp,172.16.99.10:514)=104', eps_last_1h='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='source(s_ansible)=91', eps_last_24h='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='center(queued)=104', msg_size_max='dst.network(d_network#0,tcp,172.16.99.10:514)=284', processed='src.internal(s_system#2)=4', stamp='src.internal(s_system#2)=1793773284', dropped='dst.network(d_network#0,tcp,172.16.99.10:514)=0', queued='dst.network(d_network#0,tcp,172.16.99.10:514)=0', written='dst.network(d_network#0,tcp,172.16.99.10:514)=104', queued='global(scratch_buffers_bytes)=0', truncated_bytes='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='destination(d_network)=104', processed='global(msg_clones)=0', eps_since_start='dst.network(d_network#0,tcp,172.16.99.10:514)=0', processed='global(sdata_updates)=0', msg_size_avg='dst.network(d_network#0,tcp,172.16.99.10:514)=115', queued='global(scratch_buffers_count)=0'
-        Nov  4 07:34:00 172.16.99.116 1 2026-11-04T07:34:00.451344+01:00 www-02 dhclient 17788 - - DHCPREQUEST on epair0b to 172.16.99.1 port 67
-        Nov  4 07:34:00 172.16.99.116 1 2026-11-04T07:34:00.452931+01:00 www-02 dhclient 17788 - - DHCPACK from 172.16.99.1
-        Nov  4 07:34:00 172.16.99.116 1 2026-11-04T07:34:00.474050+01:00 www-02 dhclient 17788 - - bound to 172.16.99.116 -- renewal in 300 seconds.
-        Nov  4 07:39:00 172.16.99.116 1 2026-11-04T07:39:00.495696+01:00 www-02 dhclient 17788 - - DHCPREQUEST on epair0b to 172.16.99.1 port 67
-        Nov  4 07:39:00 172.16.99.116 1 2026-11-04T07:39:00.496499+01:00 www-02 dhclient 17788 - - DHCPACK from 172.16.99.1
-        Nov  4 07:39:00 172.16.99.116 1 2026-11-04T07:39:00.511688+01:00 www-02 dhclient 17788 - - bound to 172.16.99.116 -- renewal in 300 seconds.
-        Nov  4 07:40:36 172.16.99.116 1 2026-11-04T07:40:36.545468+01:00 www-02 ansible-ansible.builtin.slurp 20793 - - Invoked with src=/root/ansible-vars/project-hosts.yml armor=True
-        Nov  4 07:40:37 172.16.99.116 1 2026-11-04T07:40:37.278756+01:00 www-02 ansible-ansible.legacy.command 20795 - - Invoked with _raw_params=loggen -i -S -n 1 172.16.99.10 514 _uses_shell=False expand_argument_vars=True stdin_add_newline=True strip_empty_ends=True cmd=None argv=None chdir=None executable=None creates=None removes=None stdin=None
-        Nov  4 07:40:37 172.16.99.116 prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1793774437, stamp: 2026-11-04T07:40:37 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
+        Jan  2 07:22:21 172.16.99.104 syslog-ng[51264]: syslog-ng starting up; version='4.12.0'
+        Jan  2 07:22:21 172.16.99.104 syslog-ng[51264]: Syslog connection established; fd='19', server='AF_INET(172.16.99.10:514)', local='AF_INET(0.0.0.0:0)'
+        Jan  2 07:22:22 172.16.99.104 1 2027-01-02T07:22:22.183471+01:00 www-02 ansible-vbotka.freebsd.service 51289 - - Invoked with command=reload script=syslog-ng list_enabled=False synopsis=False wait=0.5 env=None jail=None
+        Jan  2 07:22:22 172.16.99.104 syslog-ng[51264]: Loading the new configuration;
+        Jan  2 07:22:22 172.16.99.104 syslog-ng[51264]: Configuration reload finished;
+        Jan  2 07:20:28 172.16.99.104 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
+        Jan  2 07:20:29 172.16.99.104 ansible: n=ansible INFO| PLAY [ansible-init] ************************************************************
+        Jan  2 07:20:29 172.16.99.104 ansible: n=ansible INFO| TASK [Get hostname.] ***********************************************************
+        Jan  2 07:20:29 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Get custom facts.] *******************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 07:22:23 172.16.99.104 ansible: |-
+        Jan  2 07:22:23 172.16.99.104 ansible: true
+        Jan  2 07:22:23 172.16.99.104 ansible: /root/ansible-vars
+        Jan  2 07:22:23 172.16.99.104 ansible: www-02
+        Jan  2 07:22:23 172.16.99.104 ansible: ['log-client']
+        Jan  2 07:22:23 172.16.99.104 ansible: {'local_repos': '172.16.99.1', 'defaultrouter': '172.16.99.1', 'default_pkg_repo': '172.16.99.1', 'local_pkg_repo': '172.16.99.1', 'log_server': '172.16.99.10', 'repos': '172.16.99.21', 'repos_devel': '172.16.99.22', 'pkg_repo': '172.16.99.23'}
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Set ai_cmd] **************************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Execute ai_cmd] **********************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| included: /root/ansible-conf-init/tasks/execute-cmd.yml for localhost.my.domain
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 07:22:23 172.16.99.104 ansible: |-
+        Jan  2 07:22:23 172.16.99.104 ansible:
+        Jan  2 07:22:23 172.16.99.104 ansible: True
+        Jan  2 07:22:23 172.16.99.104 ansible:      ansible-pull -i hosts -U git://172.16.99.21/ansible-conf-roles -d /root/ansible-conf-roles -e "ai_vars=/root/ansible-vars" -e "ai_pull_mode=true" pb-roles.yml &&  echo '[INFO] ansible-pull finished.'
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| TASK [Execute command async=3600 poll=0] ***************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
+        Jan  2 07:20:31 172.16.99.104 ansible: n=ansible INFO| localhost.my.domain        : ok=8    changed=1    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0
+        Jan  2 07:20:32 172.16.99.104 ansible: n=ansible INFO| Starting Ansible Pull at 2027-01-02 07:20:32
+        Jan  2 07:20:32 172.16.99.104 ansible: n=ansible INFO| /usr/local/bin/ansible-pull -i hosts -U git://172.16.99.21/ansible-conf-roles -d /root/ansible-conf-roles -e ai_vars=/root/ansible-vars -e ai_pull_mode=true pb-roles.yml
+        Jan  2 07:20:33 172.16.99.104 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
+        Jan  2 07:20:33 172.16.99.104 ansible: n=ansible INFO| localhost.my.domain | CHANGED => {
+        Jan  2 07:22:23 172.16.99.104 ansible: "ed49980c1968a967df88ca6abca5dbdd19d8b63d",
+        Jan  2 07:22:23 172.16.99.104 ansible: {
+        Jan  2 07:22:23 172.16.99.104 ansible: "/usr/local/bin/python3.12"
+        Jan  2 07:22:23 172.16.99.104 ansible:
+        Jan  2 07:22:23 172.16.99.104 ansible: null,
+        Jan  2 07:22:23 172.16.99.104 ansible: true
+        Jan  2 07:22:23 172.16.99.104 ansible:
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: www-02
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| PLAY [Use Ansible roles.] ******************************************************
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| TASK [Include variables from ai_vars directory.] *******************************
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-conf-roles.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/ai-db-class.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client-pkg.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/project-hosts.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/syslog-ng-client.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/root/ansible-vars/pkg-repo.yml)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| TASK [Display vars.] ***********************************************************
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] =>
+        Jan  2 07:22:23 172.16.99.104 ansible: |-
+        Jan  2 07:22:23 172.16.99.104 ansible: true
+        Jan  2 07:22:23 172.16.99.104 ansible: /root/ansible-vars
+        Jan  2 07:22:23 172.16.99.104 ansible: {'vbotka.freebsd.packages': ['conf', 'pkg-install'], 'vbotka.freebsd.postinstall': ['syslogd', 'syslog-ng']}
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| TASK [Include roles.] **********************************************************
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: conf)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| included: vbotka.freebsd.packages for localhost.my.domain => (item=vbotka.freebsd.packages: pkg-install)
+        Jan  2 07:20:35 172.16.99.104 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslogd)
+        Jan  2 07:20:36 172.16.99.104 ansible: n=ansible INFO| included: vbotka.freebsd.postinstall for localhost.my.domain => (item=vbotka.freebsd.postinstall: syslog-ng)
+        Jan  2 07:20:37 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Create directories] **********************
+        Jan  2 07:20:37 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/usr/local/etc/pkg)
+        Jan  2 07:20:37 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain] => (item=/usr/local/etc/pkg/repos)
+        Jan  2 07:20:37 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Configure /usr/local/etc/pkg/repos] ******
+        Jan  2 07:20:37 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=pkg-repo)
+        Jan  2 07:20:38 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Find repos] ******************************
+        Jan  2 07:20:38 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:20:38 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Conf: Remove repos not listed in pkg_repos_conf] ***
+        Jan  2 07:20:38 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain] => (item=local)
+        Jan  2 07:22:17 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.packages : Packages_install: Install list pkg_list] *******
+        Jan  2 07:22:17 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:22:19 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslogd_enable in /etc/rc.conf] ***
+        Jan  2 07:22:19 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:22:19 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Sanity fp_syslogng_conf is empty.] ***
+        Jan  2 07:22:19 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:22:20 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Syslog-ng: Configure /usr/local/etc/syslog-ng.conf] ***
+        Jan  2 07:22:20 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:22:21 172.16.99.104 ansible: n=ansible INFO| TASK [vbotka.freebsd.postinstall : Rcconf: Configure syslog_ng_enable in /etc/rc.conf] ***
+        Jan  2 07:22:21 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:22:21 172.16.99.104 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Start syslog-ng] *****************
+        Jan  2 07:22:21 172.16.99.104 ansible: n=ansible INFO| changed: [localhost.my.domain]
+        Jan  2 07:22:22 172.16.99.104 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Reload syslog-ng] ****************
+        Jan  2 07:22:22 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:22:23 172.16.99.104 1 2027-01-02T07:22:23.540370+01:00 www-02 ansible-vbotka.freebsd.service 51396 - - Invoked with command=stop script=syslogd list_enabled=False synopsis=False wait=0.5 env=None jail=None
+        Jan  2 07:22:25 172.16.99.104 ansible: n=ansible INFO| RUNNING HANDLER [vbotka.freebsd.postinstall : Stop syslogd] ********************
+        Jan  2 07:22:25 172.16.99.104 ansible: n=ansible INFO| ok: [localhost.my.domain]
+        Jan  2 07:22:25 172.16.99.104 ansible: n=ansible INFO| PLAY RECAP *********************************************************************
+        Jan  2 07:22:25 172.16.99.104 ansible: n=ansible INFO| localhost.my.domain        : ok=18   changed=7    unreachable=0    failed=0    skipped=44   rescued=0    ignored=0
+        Jan  2 07:22:26 172.16.99.104 1 2027-01-02T07:22:26.566805+01:00 www-02 ansible-async_wrapper.py 49205 - - Module complete (49205)
+        Jan  2 07:25:24 172.16.99.104 1 2027-01-02T07:25:24.073955+01:00 www-02 dhclient 48812 - - DHCPREQUEST on epair0b to 172.16.99.1 port 67
+        Jan  2 07:25:24 172.16.99.104 1 2027-01-02T07:25:24.078591+01:00 www-02 dhclient 48812 - - DHCPACK from 172.16.99.1
+        Jan  2 07:25:24 172.16.99.104 1 2027-01-02T07:25:24.110018+01:00 www-02 dhclient 48812 - - bound to 172.16.99.104 -- renewal in 300 seconds.
+        Jan  2 07:26:20 172.16.99.104 1 2027-01-02T07:26:20.432812+01:00 www-02 ansible-ansible.builtin.slurp 51730 - - Invoked with src=/root/ansible-vars/project-hosts.yml armor=True
+        Jan  2 07:26:21 172.16.99.104 1 2027-01-02T07:26:21.423179+01:00 www-02 ansible-ansible.legacy.command 51732 - - Invoked with _raw_params=loggen -i -S -n 1 172.16.99.10 514 _uses_shell=False expand_argument_vars=True stdin_add_newline=True strip_empty_ends=True cmd=None argv=None chdir=None executable=None creates=None removes=None stdin=None
+        Jan  2 07:26:21 172.16.99.104 prg00000[1234]: seq: 0000000000, thread: 0000, runid: 1798871181, stamp: 2027-01-02T07:26:21 PADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADDPADD
 
         - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 

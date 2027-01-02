@@ -107,7 +107,7 @@ Requirements
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* An activated ``iocage`` installation
+* Activated `iocage(8)`_ installation
 * Fetched releases
 * Root privileges on the managed nodes
 

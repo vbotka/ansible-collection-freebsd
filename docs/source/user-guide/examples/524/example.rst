@@ -18,6 +18,8 @@
    single: repo ansible-conf-test; Example 524
    single: ansible-pull; Example 524
    single: role vbotka.freebsd.iocage_template; Example 524
+   single: vbotka.freebsd.iocage_template; Example 524
+   single: pb_iocage_project_create_from_templates.yml; Example 524
    single: filter vbotka.freebsd.project; Example 524
    single: vbotka.freebsd.project; Example 524
    single: project; Example 524
@@ -26,22 +28,20 @@
    single: jailexec; Example 524
    single: inventory vbotka.freebsd.iocage2; Example 524
    single: ansible_init_enable; Example 524
-   single: ansible_init_host; Example 524
-   single: ansible_init_repo; Example 524
+   single: ansible_init_url; Example 524
    single: ansible_init_playbook; Example 524
 
 Use case
 ^^^^^^^^
 
-* Create `iocage template`_ ``ansible-init`` using the role
+* Create the `iocage template`_ ``ansible-init`` using the role
   `vbotka.freebsd.iocage_template`_. Enable the `firstboot`_ service
   `ansible_init`_ that runs `ansible-pull`_ from the repository
   `ansible-conf-init`_ (default) on ``project_hosts.repos``.
 
-* Configure dictionaries ``ai_db_*`` in `ansible-conf-init`_ to pull
+* Configure the ``ai_db_*`` dictionaries in `ansible-conf-init`_ to pull
   configuration for the jails *foo* and *bar* from the repository
   `ansible-conf-test`_, and to run `ansible-pull`_ asynchronously.
-
 
 * Create jails from the template using the playbook
   :ref:`ug_pb-iocage-project-create-from-templates`.
@@ -53,10 +53,9 @@ See the concepts:
 
 .. hint::
 
-   Use the template ``ansible-init`` created in the example :ref:`example_529`
-   if you created the package repositories in the example
-   :ref:`example_322`. The installation of the packages in the jails will be
-   more efficient.
+   Use the template ``ansible-init`` created in :ref:`example_529` if you
+   created the package repositories in :ref:`example_322`.  The installation of
+   the packages in the jails will be more efficient.
 
 Tree
 ^^^^
@@ -72,7 +71,7 @@ Tree
   ├── group_vars
   │   └── iocage
   │       ├── project-hosts.yml
-  │       └── project.yml
+  │       ├── project.yml
   │       └── template.yml
   ├── hosts
   │   ├── 05_iocage2.yml
@@ -93,13 +92,17 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create the template
-    ``ansible-init``.
+  * In ``pb-iocage-template.yml``, use the role
+    `vbotka.freebsd.iocage_template`_ to create the template ``ansible-init``
+    (with ``files/ansible-init.sh``, ``files/pkgs.json``, and
+    ``templates/project-hosts.yml.j2``).
 
   * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
-    jails from the template ``ansible-init``.
+    and start the jails ``foo`` (on ``iocage_05``) and ``bar`` (on
+    ``iocage_06``) from the template ``ansible-init``.
 
-  * Wait for `ansible-pull`_ to configure the jails and display the test files.
+* On first boot, wait for `ansible-pull`_ to configure ``foo`` and ``bar``, then
+  display ``/tmp/ansible-hello-world.txt`` via ``iocage exec``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -109,7 +112,10 @@ Requirements
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Jail ``repos`` created in the example :ref:`example_523`.
+* Jail ``repos`` created in :ref:`example_523`
+* Activated `iocage(8)`_ installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
@@ -222,11 +228,11 @@ Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 Playbook output - Create jails
@@ -245,18 +251,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Display the test files

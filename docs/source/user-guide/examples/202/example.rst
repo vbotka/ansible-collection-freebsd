@@ -163,7 +163,7 @@ Requirements
 * Playbook :ref:`ug_pb-iocage-ansible-clients`
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage2`
-* An activated ``iocage`` installation
+* Activated `iocage(8)`_ installation
 * Fetched releases
 * Root privileges on the managed nodes
 

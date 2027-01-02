@@ -11,6 +11,9 @@
    single: template ansible-syslogng-server; Example 522
    single: template ansible-syslogng-client; Example 522
    single: role vbotka.freebsd.iocage_template; Example 522
+   single: vbotka.freebsd.iocage_template; Example 522
+   single: role vbotka.freebsd.postinstall; Example 522
+   single: vbotka.freebsd.postinstall; Example 522
    single: connection vbotka.freebsd.jailexec; Example 522
    single: inventory vbotka.freebsd.iocage2; Example 522
    single: syslog-ng; Example 522
@@ -18,6 +21,7 @@
    single: loggen; Example 522
    single: log server; Example 522
    single: log client; Example 522
+   single: DHCP; Example 522
 
 Use case
 ^^^^^^^^
@@ -71,20 +75,29 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On ``iocage_06``:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create templates:
+  * In ``pb-iocage-template.yml``, use `vbotka.freebsd.iocage_template`_ to
+    create and start the jails ``ansible-syslogng-server`` and
+    ``ansible-syslogng-client``.
 
-    * ``ansible-syslogng-server``
-    * ``ansible-syslogng-client``
+  * In ``pb-iocage-template-stop-convert.yml``, stop and convert them into the
+    templates ``ansible-syslogng-server`` and ``ansible-syslogng-client``.
 
-  * In the playbook ``pb-create-jails.yml``:
+  * In ``pb-create-jails.yml``, clone and start ``log-server``, ``foo``, and
+    ``bar`` from those templates.
 
-    * Create jails from the created templates.
+* On the pre-template jails ``ansible_syslogng_server`` and
+  ``ansible_syslogng_client``:
 
-* In the inventory group ``log_servers``, configure and test `syslog-ng server`_.
+  * In ``pb-logserver.yml`` and ``pb-logclient.yml``, use
+    `vbotka.freebsd.postinstall`_ to configure `syslog-ng server`_ and
+    `syslog-ng client`_ (and disable ``syslogd``).
 
-* In the inventory group ``log_clients``, configure and test `syslog-ng client`_.
+* On the cloned jails in ``log_servers`` and ``log_clients``:
+
+  * In ``pb-logserver-test.yml`` and ``pb-logclient-test.yml``, verify
+    centralized logging with ``loggen`` and inspect ``/var/log/remote``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -93,17 +106,20 @@ Requirements
 * Role `vbotka.freebsd.postinstall`_
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
+* Package repository created in :ref:`example_322`
+* Activated `iocage(8)`_ installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
 * This example creates the same functionality as :ref:`example_521`. Here,
-  ``iocage templates`` are used instead of ``iocage plugins``.
+  iocage templates are used instead of iocage plugins.
 
 * The same functionality is also created in :ref:`example_526`.
 
-* In this example, DHCP was provided by the iocage host. See
-  :ref:`example_440`.
+* In this example, DHCP is provided by the iocage host. See :ref:`example_440`.
 
 .. note::
 
@@ -166,7 +182,7 @@ host_vars
 
 .. note::
 
-   ``files/*`` are disabled in ``fit_templates`` dictionary. The attribute
+   ``files/*`` are disabled in the ``fit_templates`` dictionary. The attribute
    ``pkg`` is used instead. The installation from the local package repository
    is faster.
 
@@ -183,6 +199,13 @@ files
 
 .. literalinclude:: files/pkgs-logserver.json
    :language: json
+   :caption:
+
+templates
+^^^^^^^^^
+
+.. literalinclude:: templates/local.conf.j2
+   :language: jinja
    :caption:
 
 Playbook pb-iocage-template.yml
@@ -261,7 +284,7 @@ Templates
    shell> ssh admin@iocage_06 sudo iocage list -lt
 
 .. literalinclude:: out/out-05.txt
-   :language: bash
+   :language: console
 
 Playbook pb-create-jails.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -288,7 +311,7 @@ Graph
    (env) > ansible-inventory -i hosts --graph
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
 
 Jails
 ^^^^^
@@ -298,7 +321,7 @@ Jails
    shell> ssh admin@iocage_06 sudo iocage list -l
 
 .. literalinclude:: out/out-08.txt
-   :language: bash
+   :language: console
 
 Playbook pb-logserver-test.yml
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -336,7 +359,7 @@ Playbook output - Test Log Clients
 
 .. hint::
 
-   Use the ``lnav`` utility on the ``log-server`` to display all log
+   Use the `lnav(1)`_ utility on the ``log-server`` to display all log
    files in the ``/var/log/remote`` directory::
 
      shell> iocage console log-server

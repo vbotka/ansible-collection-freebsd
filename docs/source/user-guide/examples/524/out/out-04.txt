@@ -6,20 +6,20 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_05] => (item=foo)
 ok: [iocage_06] => (item=bar)
+ok: [iocage_05] => (item=foo)
 
 TASK [Ai-vars-templates: Create ansible init vars dirs /root/ansible-vars] *****
 changed: [iocage_05] => (item=foo)
 changed: [iocage_06] => (item=bar)
 
 TASK [Ai-vars-templates: Create files from templates in /root/ansible-vars] ****
-changed: [iocage_05] => (item=foo project-hosts.yml)
 changed: [iocage_06] => (item=bar project-hosts.yml)
+changed: [iocage_05] => (item=foo project-hosts.yml)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
-ok: [iocage_05] => (item=foo)
 ok: [iocage_06] => (item=bar)
+ok: [iocage_05] => (item=foo)
 
 TASK [Properties: Set properties.] *********************************************
 ok: [iocage_05] => (item=foo)

@@ -66,7 +66,7 @@ Requirements
 
 * `Role vbotka.freebsd.iocage`_
 * Playbook :ref:`ug_pb-iocage-template`
-* An activated ``iocage`` installation
+* Activated `iocage(8)`_ installation
 * Fetched releases
 * Root privileges on the managed nodes
 

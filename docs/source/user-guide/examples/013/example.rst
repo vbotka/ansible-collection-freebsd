@@ -106,7 +106,7 @@ Requirements
 
 * :ref:`ug_module_iocage`
 * :ref:`ug_inventory_iocage`
-* Activated `iocage(8)`_
+* Activated `iocage(8)`_ installation.
 * Fetched releases
 * Root privileges on the managed nodes
 

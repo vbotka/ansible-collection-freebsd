@@ -13,9 +13,14 @@
    single: ansible_init; Example 529
    single: service ansible_init; Example 529
    single: template ansible-init; Example 529
+   single: ansible-init; Example 529
+   single: ansible-conf-init; Example 529
    single: firstboot; Example 529
    single: ansible-pull; Example 529
    single: role vbotka.freebsd.iocage_template; Example 529
+   single: vbotka.freebsd.iocage_template; Example 529
+   single: filter vbotka.freebsd.to_ucl; Example 529
+   single: vbotka.freebsd.to_ucl; Example 529
 
 Use case
 ^^^^^^^^
@@ -23,7 +28,7 @@ Use case
 Create the `iocage template`_ ``ansible-init`` using the role
 `vbotka.freebsd.iocage_template`_. Enable the `firstboot`_ service
 `ansible_init`_ that runs `ansible-pull`_ from the repository
-`ansible-conf-init`_ (default) on ``project_hosts.repos``. Configure the the
+`ansible-conf-init`_ (default) on ``project_hosts.repos``. Configure the
 template to install packages from the ``local`` repository on
 ``project_hosts.default_pkg_repo``.
 
@@ -61,21 +66,49 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook ``pb-iocage-template.yml``, use the role
+  `vbotka.freebsd.iocage_template`_ to create the template ``ansible-init``:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create the template
-    ``ansible-init``.
+  * Configure the ``local`` package repository (``templates/local.conf.j2``) and
+    disable the default ``FreeBSD`` repository.
+
+  * Install Ansible, ``git``, Python, and ``sudo`` from the ``local``
+    repository.
+
+  * Install and enable the `firstboot`_ service `ansible_init`_
+    (``files/ansible-init.sh``) to run `ansible-pull`_ from
+    ``project_hosts[inventory_hostname].repos``.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.iocage_template`_
-* Package repository created in the example :ref:`example_322`.
+* :ref:`ug_filter_to_ucl`
+* Python `ucl package`_ on the control node
+* Package repository created in :ref:`example_322`
+* Git mirror created in :ref:`example_523`
+* Activated `iocage(8)`_ installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* TBD
+* ``group_vars/iocage/local-pkg-conf.yml`` uses :ref:`vbotka.freebsd.to_ucl
+  <ug_filter_to_ucl>` and ``templates/local.conf.j2`` to configure
+  ``/usr/local/etc/pkg/repos/local.conf`` (pointing to
+  ``project_hosts[inventory_hostname].default_pkg_repo``) and disable the
+  default ``FreeBSD`` repository.
+
+* ``group_vars/iocage/template.yml`` installs ``files/ansible-init.sh`` as
+  ``/usr/local/etc/rc.d/ansible_init`` (with ``KEYWORD: firstboot``) and sets
+  ``ansible_init_enable="YES"`` and ``ansible_init_url`` in ``/etc/rc.conf`` to
+  pull ``ansible-conf-init.git`` from
+  ``project_hosts[inventory_hostname].repos``.
+
+* ``group_vars/iocage/template-common.yml`` enables ``fit_pkg_cached: true`` and
+  ``fit_pkg_pkgsite: local`` to install packages from the cached local
+  repository metadata.
 
 .. note::
 
@@ -163,9 +196,9 @@ Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt

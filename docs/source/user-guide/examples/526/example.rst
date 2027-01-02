@@ -32,11 +32,8 @@
    single: loggen; Example 526
    single: log server; Example 526
    single: log client; Example 526
-   single: ansible_init.sh; Example 526
    single: ansible_init_enable; Example 526
-   single: ansible_init_host; Example 526
-   single: ansible_init_repo; Example 526
-   single: ansible_init_playbook; Example 526
+   single: ansible_init_url; Example 526
 
 Use case
 ^^^^^^^^
@@ -74,12 +71,30 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook
+  :ref:`ug_pb-iocage-project-create-from-templates`, create and start the
+  jails from the template ``ansible-init``:
 
-  * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
-    jails from the template ``ansible-init``.
+  * On ``iocage_05``: ``log-server-01`` and ``www-01``
+  * On ``iocage_06``: ``log-server-02`` and ``www-02``
 
-  * Wait for `ansible-pull`_ to configure the jails and display the logs.
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_, create the
+  inventory groups:
+
+  * ``log_servers`` (``log_server_01``, ``log_server_02``)
+  * ``log_clients`` (``www_01``, ``www_02``)
+  * ``state_*`` and ``vmm_*``
+
+* On first boot, wait for `ansible-pull`_ to configure the `syslog-ng`_
+  servers and clients asynchronously.
+
+* Targeting the jails in ``log_servers`` and ``log_clients``:
+
+  * In ``pb-logserver-test.yml``, test ``syslog-ng`` and ``loggen`` on
+    ``log_servers``.
+  * In ``pb-logclient-test.yml``, send test messages from ``log_clients``
+    with ``loggen`` and display the collected logs on ``log_servers``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -88,16 +103,19 @@ Requirements
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Jail ``repos`` created in the example :ref:`example_523`.
+* Jail ``repos`` created in :ref:`example_523`
 * Template ``ansible-init`` created in:
 
-  * Example :ref:`example_529`, or
-  * Example :ref:`example_524`.
+  * :ref:`example_529`, or
+  * :ref:`example_524`
 
-.. note::
+* Root privileges on the managed nodes
 
-   * See `Practical rc.d scripting in BSD`_.
-   * See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
+Notes
+^^^^^
+
+* See `Practical rc.d scripting in BSD`_.
+* See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
 
 .. note::
 
@@ -175,18 +193,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-logserver-test.yml
@@ -225,7 +243,7 @@ Playbook output - Test Log Clients
 
 .. hint::
 
-   Use the ``lnav`` utility on the log server to display all log files in the
+   Use the `lnav(1)`_ utility on the log server to display all log files in the
    ``/var/log/remote`` directory. Run the following commands on the iocage host::
 
      shell> iocage console log-server-01
@@ -285,7 +303,7 @@ Troubleshooting
 
   .. code-block:: console
 
-     root@log-server:~ # cat /var/log/ansible.log
+     root@log-server-01:~ # cat /var/log/ansible.log
      ...
      2026-08-31 08:10:36,572 p=39114 u=root n=ansible WARNING| [WARNING]: Could not match supplied host pattern, ignoring: log-server-01
 

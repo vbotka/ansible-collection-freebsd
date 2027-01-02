@@ -267,7 +267,7 @@ Playbook output - Test Log Clients
 
 .. hint::
 
-   Use the ``lnav`` utility on the log server to display all log files in the
+   Use the `lnav(1)`_ utility on the log server to display all log files in the
    ``/var/log/remote`` directory. For example::
 
      shell> iocage console c8a9d789-fa02-4ce3-af66-41c848f87b0f

@@ -11,6 +11,9 @@
    single: pkg repo; Example 527
    single: template ansible-pkg-repo; Example 527
    single: role vbotka.freebsd.iocage_template; Example 527
+   single: vbotka.freebsd.iocage_template; Example 527
+   single: role vbotka.freebsd.packages; Example 527
+   single: vbotka.freebsd.packages; Example 527
    single: pb_iocage_project_create_from_templates.yml; Example 527
    single: filter vbotka.freebsd.project; Example 527
    single: vbotka.freebsd.project; Example 527
@@ -21,6 +24,9 @@
    single: filter vbotka.freebsd.ast_to_nginx; Example 527
    single: vbotka.freebsd.ast_to_nginx; Example 527
    single: ast_to_nginx; Example 527
+   single: filter vbotka.freebsd.to_ucl; Example 527
+   single: vbotka.freebsd.to_ucl; Example 527
+   single: to_ucl; Example 527
    single: connection vbotka.freebsd.jailexec; Example 527
    single: vbotka.freebsd.jailexec; Example 527
    single: jailexec; Example 527
@@ -36,7 +42,6 @@ Create a jail that serves a package repository for other jails. Build the
 publish the repository. Then create jails from the template with the playbook
 :ref:`ug_pb-iocage-project-create-from-templates`, and fetch the selected
 packages into the repository using ``pb-pkg-repo.yml``.
-   
 
 Tree
 ^^^^
@@ -78,35 +83,66 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create the template
-    ``ansible-pkg-repo``.
+  * In ``pb-iocage-template.yml``, use the role
+    `vbotka.freebsd.iocage_template`_ to create the template
+    ``ansible-pkg-repo`` (configuring `www/nginx-lite`_ via
+    ``templates/nginx-pkg-repo.conf.j2`` and the ``local`` repository via
+    ``templates/local.conf.j2``).
 
   * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
-    jails from the template.
+    and start ``pkg-repo`` on ``iocage_05`` and ``iocage_06`` from the
+    template.
 
-* In the inventory group ``fetch_pkg_repo``, fetch the selected packages into
-  the repository.
+* In the inventory group ``fetch_pkg_repo``, run ``pb-pkg-repo.yml``
+  separately per jail manager (importing ``fetch`` from
+  `vbotka.freebsd.packages`_) to fetch the selected packages into
+  ``/usr/local/www/pkg`` and generate the repository metadata.
 
 Requirements
 ^^^^^^^^^^^^
 
 * Role `vbotka.freebsd.iocage_template`_
+* Role `vbotka.freebsd.packages`_
 * Playbook :ref:`ug_pb-iocage-project-create-from-templates`
 * :ref:`ug_filter_to_ast`
 * :ref:`ug_filter_ast_to_nginx`
+* :ref:`ug_filter_to_ucl`
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Package repository created in the example :ref:`example_322`.
+* Python `crossplane package`_ and `ucl package`_ on the control node
+* Package repository created in :ref:`example_322`
+* Activated `iocage(8)`_ installation
+* Fetched releases
+* Root privileges on the managed nodes
+
+Notes
+^^^^^
+
+* ``group_vars/iocage/nginx-pkg-repo.yml`` uses
+  :ref:`vbotka.freebsd.to_ast <ug_filter_to_ast>` and
+  :ref:`vbotka.freebsd.ast_to_nginx <ug_filter_ast_to_nginx>` inside
+  ``templates/nginx-pkg-repo.conf.j2`` to generate the `Nginx`_ configuration.
+
+* ``group_vars/iocage/local-pkg-conf.yml`` uses
+  :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>` inside
+  ``templates/local.conf.j2`` to point the template at the ``local``
+  repository (:ref:`example_322`).
+
+* ``pb-pkg-repo.yml`` imports ``tasks_from: fetch`` from
+  `vbotka.freebsd.packages`_ to fetch packages into ``/usr/local/www/pkg``
+  and create the repository metadata.
 
 .. note::
 
    | `vbotka.freebsd.iocage_template`_ is the role **iocage_template** in the `collection vbotka.freebsd`_.
    | `vbotka.freebsd_iocage_template`_ is the role **freebsd_iocage_template** in the namespace `vbotka`_.
+   | `vbotka.freebsd.packages`_ is the role **packages** in the `collection vbotka.freebsd`_.
+   | `vbotka.freebsd_packages`_ is the role **freebsd_packages** in the namespace `vbotka`_.
 
 .. seealso::
 
-   Example :ref:`example_322`
+   * :ref:`example_322`
 
 ansible.cfg
 ^^^^^^^^^^^
@@ -217,18 +253,18 @@ Playbook output - Create templates
    (env) > ansible-playbook -i iocage.ini pb-iocage-template.yml
 
 .. literalinclude:: out/out-01.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
 
 Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_05 sudo iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: shell> ssh admin@iocage_06 sudo iocage list -lt
 
 Playbook output - Create jails
@@ -240,7 +276,7 @@ Playbook output - Create jails
                             vbotka.freebsd.pb_iocage_project_create_from_templates.yml
 
 .. literalinclude:: out/out-04.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
 
 Graph
@@ -261,11 +297,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-pkg-repo.yml
@@ -278,20 +314,23 @@ Playbook output - Fetch packages
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 .. literalinclude:: out/out-08.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :caption: (env) > ansible-playbook -i hosts/05_iocage2.yml -i hosts/99_constructed.yml pb-pkg-repo.yml
 
 .. literalinclude:: out/out-09.txt
-   :language: yaml
+   :language: yaml+jinja
    :force:
    :caption: (env) > ansible-playbook -i hosts/06_iocage2.yml -i hosts/99_constructed.yml pb-pkg-repo.yml
+
+.. index::
+   single: duplicate inventory hosts; Example 527
 
 .. important::
 
    The jail name ``pkg-repo`` is identical in all jail managers. Therefore,
-   they cannot be included in a single inventory group, and the play must be
-   run separately for each jail manager.
+   the ``pkg-repo`` jails cannot be included in a single inventory, and the
+   play must be run separately for each jail manager.
 
    See: :ref:`ug_qa_inventory_flat`
 

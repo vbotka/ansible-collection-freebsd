@@ -6,12 +6,12 @@ ok: [iocage_06]
 ok: [iocage_05]
 
 TASK [vbotka.freebsd.iocage_template : Setup: Get iocage list of templates.] ***
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.iocage_template : Setup: Get activated pool.] *************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage_template : Create: Get iocage list of jails.] ******
 ok: [iocage_06]
@@ -22,8 +22,8 @@ ok: [iocage_06] => (item=ansible-pkg-repo 15.2-RELEASE)
 ok: [iocage_05] => (item=ansible-pkg-repo 14.5-RELEASE)
 
 TASK [vbotka.freebsd.iocage_template : Start: Get iocage list of jails.] *******
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage_template : Start: Start jails.] ********************
 ok: [iocage_06]
@@ -64,20 +64,20 @@ changed: [iocage_06] => (item=ansible-pkg-repo)
 changed: [iocage_05] => (item=ansible-pkg-repo)
 
 TASK [vbotka.freebsd.iocage_template : Templates: Template files.] *************
-included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/iocage_template/tasks/fn/templates.yml for iocage_05 => (item=ansible-pkg-repo)
 included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/iocage_template/tasks/fn/templates.yml for iocage_06 => (item=ansible-pkg-repo)
-
-TASK [vbotka.freebsd.iocage_template : Fn/templates: Create directory.] ********
-ok: [iocage_05]
-
-TASK [vbotka.freebsd.iocage_template : Fn/templates: Template files.] **********
-changed: [iocage_05] => (item={'src': 'nginx-pkg-repo.conf.j2', 'dest': 'nginx.conf'})
+included: /scratch/collections/ansible_collections/vbotka/freebsd/roles/iocage_template/tasks/fn/templates.yml for iocage_05 => (item=ansible-pkg-repo)
 
 TASK [vbotka.freebsd.iocage_template : Fn/templates: Create directory.] ********
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage_template : Fn/templates: Template files.] **********
 changed: [iocage_06] => (item={'src': 'nginx-pkg-repo.conf.j2', 'dest': 'nginx.conf'})
+
+TASK [vbotka.freebsd.iocage_template : Fn/templates: Create directory.] ********
+ok: [iocage_05]
+
+TASK [vbotka.freebsd.iocage_template : Fn/templates: Template files.] **********
+changed: [iocage_05] => (item={'src': 'nginx-pkg-repo.conf.j2', 'dest': 'nginx.conf'})
 
 TASK [vbotka.freebsd.iocage_template : Rcconf: Configure /etc/rc.conf] *********
 changed: [iocage_06] => (item=ansible-pkg-repo nginx_enable YES)
@@ -86,18 +86,18 @@ changed: [iocage_05] => (item=ansible-pkg-repo nginx_enable YES)
 TASK [vbotka.freebsd.iocage_template : Commands: Execute commands.] ************
 ok: [iocage_05] => (item=ansible-pkg-repo > mkdir -p /usr/local/www/pkgrepo)
 ok: [iocage_06] => (item=ansible-pkg-repo > mkdir -p /usr/local/www/pkgrepo)
-ok: [iocage_06] => (item=ansible-pkg-repo > chown www:www /usr/local/www/pkgrepo)
 ok: [iocage_05] => (item=ansible-pkg-repo > chown www:www /usr/local/www/pkgrepo)
+ok: [iocage_06] => (item=ansible-pkg-repo > chown www:www /usr/local/www/pkgrepo)
 ok: [iocage_05] => (item=ansible-pkg-repo > chmod 755 /usr/local/www/pkgrepo)
 ok: [iocage_06] => (item=ansible-pkg-repo > chmod 755 /usr/local/www/pkgrepo)
 
 TASK [vbotka.freebsd.iocage_template : Stop: Get iocage list of jails.] ********
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 TASK [vbotka.freebsd.iocage_template : Stop: Stop jails.] **********************
-ok: [iocage_06]
 ok: [iocage_05]
+ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage_template : Template: Set template.] ****************
 ok: [iocage_06] => (item=ansible-pkg-repo)

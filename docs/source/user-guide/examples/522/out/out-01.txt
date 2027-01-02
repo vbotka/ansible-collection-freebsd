@@ -11,8 +11,8 @@ TASK [vbotka.freebsd.iocage_template : Create: Get iocage list of jails.] ******
 ok: [iocage_06]
 
 TASK [vbotka.freebsd.iocage_template : Create: Create jails.] ******************
-ok: [iocage_06] => (item=ansible-syslogng-server 15.1-RELEASE)
-ok: [iocage_06] => (item=ansible-syslogng-client 15.1-RELEASE)
+ok: [iocage_06] => (item=ansible-syslogng-server 15.2-RELEASE)
+ok: [iocage_06] => (item=ansible-syslogng-client 15.2-RELEASE)
 
 TASK [vbotka.freebsd.iocage_template : Start: Get iocage list of jails.] *******
 ok: [iocage_06]

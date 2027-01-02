@@ -7,9 +7,9 @@ ok: [iocage_06]
 
 TASK [Create: Create jails.] ***************************************************
 ok: [iocage_05] => (item=www-01)
+ok: [iocage_06] => (item=log-server-02)
 ok: [iocage_06] => (item=www-02)
 ok: [iocage_05] => (item=log-server-01)
-ok: [iocage_06] => (item=log-server-02)
 
 TASK [Facts: Create custom facts dirs.] ****************************************
 changed: [iocage_05] => (item=log-server-01)
@@ -20,30 +20,30 @@ changed: [iocage_06] => (item=www-02)
 TASK [Facts: Create custom facts files.] ***************************************
 changed: [iocage_05] => (item=log-server-01)
 changed: [iocage_06] => (item=log-server-02)
-changed: [iocage_05] => (item=www-01)
 changed: [iocage_06] => (item=www-02)
+changed: [iocage_05] => (item=www-01)
 
 TASK [Ai-vars-templates: Create ansible init vars dirs /root/ansible-vars] *****
-changed: [iocage_05] => (item=log-server-01)
-changed: [iocage_05] => (item=www-01)
 changed: [iocage_06] => (item=log-server-02)
+changed: [iocage_05] => (item=log-server-01)
 changed: [iocage_06] => (item=www-02)
+changed: [iocage_05] => (item=www-01)
 
 TASK [Ai-vars-templates: Create files from templates in /root/ansible-vars] ****
-changed: [iocage_05] => (item=log-server-01 project-hosts.yml)
 changed: [iocage_06] => (item=log-server-02 project-hosts.yml)
-changed: [iocage_05] => (item=www-01 project-hosts.yml)
+changed: [iocage_05] => (item=log-server-01 project-hosts.yml)
 changed: [iocage_06] => (item=www-02 project-hosts.yml)
+changed: [iocage_05] => (item=www-01 project-hosts.yml)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
-ok: [iocage_05] => (item=log-server-01)
 ok: [iocage_06] => (item=log-server-02)
-ok: [iocage_05] => (item=www-01)
+ok: [iocage_05] => (item=log-server-01)
 ok: [iocage_06] => (item=www-02)
+ok: [iocage_05] => (item=www-01)
 
 TASK [Properties: Set properties.] *********************************************
-ok: [iocage_05] => (item=log-server-01)
 ok: [iocage_06] => (item=log-server-02)
+ok: [iocage_05] => (item=log-server-01)
 ok: [iocage_05] => (item=www-01)
 ok: [iocage_06] => (item=www-02)
 

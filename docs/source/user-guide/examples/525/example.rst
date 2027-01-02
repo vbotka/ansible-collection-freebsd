@@ -17,6 +17,8 @@
    single: repo ansible-conf-init; Example 525
    single: repo ansible-conf-test; Example 525
    single: ansible-pull; Example 525
+   single: ai_db_class; Example 525
+   single: iocage class; Example 525
    single: pb_iocage_project_create_from_templates.yml; Example 525
    single: filter vbotka.freebsd.project; Example 525
    single: vbotka.freebsd.project; Example 525
@@ -32,11 +34,11 @@ Use case
 * Use the `iocage template`_ ``ansible-init`` created in :ref:`example_524` or
   :ref:`example_529`.
 
-* Configure dictionaries ``ai_db_*`` in `ansible-conf-init`_ to pull
-  configuration for the jails in ``call=test`` from the repository
+* Configure the ``ai_db_*`` dictionaries in `ansible-conf-init`_ to pull
+  configuration for the jails in ``class=test`` from the repository
   `ansible-conf-test`_, and to run `ansible-pull`_ asynchronously.
 
-* In the project host definitions configure the jails ``class=test``.
+* In the project host definitions, configure ``class: [test]`` on the jails.
 
 * Create jails from the template using the playbook
   :ref:`ug_pb-iocage-project-create-from-templates`.
@@ -70,19 +72,13 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook
+  :ref:`ug_pb-iocage-project-create-from-templates`, create and start the jails
+  ``baz`` (on ``iocage_05``) and ``qux`` (on ``iocage_06``) from the template
+  ``ansible-init``.
 
-  * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
-    jails from the template ``ansible-init``.
-
-  * Wait for `ansible-pull`_ to configure the jails and display the test files.
-
-.. note::
-
-   The only difference compared to :ref:`example_524` is the dictionary used for
-   the jails' configuration. In this example, the jails (baz and qux) are **not
-   included** in the ``ai_db_host`` dictionary; instead, they are configured from
-   the ``ai_db_class`` dictionary. See the `ansible-conf-init`_ repository.
+* On first boot, wait for `ansible-pull`_ to configure ``baz`` and ``qux``, then
+  display ``/tmp/ansible-hello-world.txt`` via ``iocage exec``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -91,16 +87,25 @@ Requirements
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Jail ``repos`` created in the example :ref:`example_523`.
+* Jail ``repos`` created in :ref:`example_523`
 * Template ``ansible-init`` created in:
 
   * :ref:`example_529`, or
-  * :ref:`example_524`.
+  * :ref:`example_524`
 
-.. note::
+* Root privileges on the managed nodes
 
-   * See `Practical rc.d scripting in BSD`_.
-   * See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
+Notes
+^^^^^
+
+* The only difference compared to :ref:`example_524` is the dictionary used for
+  the jails' configuration: ``baz`` and ``qux`` are **not included** in
+  ``ai_db_host`` and are instead configured from ``ai_db_class`` in
+  `ansible-conf-init`_.
+
+* See `Practical rc.d scripting in BSD`_.
+
+* See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
 
 .. seealso::
 
@@ -171,18 +176,18 @@ Graph
 ^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: (env) > ansible-inventory -i hosts --graph
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Display the test files

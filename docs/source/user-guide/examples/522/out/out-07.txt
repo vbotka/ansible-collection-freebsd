@@ -1,21 +1,15 @@
 @all:
   |--@ungrouped:
-  |--@state_up:
-  |  |--repos
-  |  |--log_server
-  |  |--repos_devel
-  |  |--foo
-  |  |--pkg_repo
-  |  |--bar
-  |--@vmm_iocage_06:
-  |  |--repos
-  |  |--log_server
-  |  |--repos_devel
-  |  |--foo
-  |  |--pkg_repo
-  |  |--bar
   |--@log_servers:
   |  |--log_server
+  |--@state_up:
+  |  |--log_server
+  |  |--foo
+  |  |--bar
+  |--@vmm_iocage_06:
+  |  |--log_server
+  |  |--foo
+  |  |--bar
   |--@log_clients:
   |  |--foo
   |  |--bar

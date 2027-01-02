@@ -7,17 +7,16 @@
 ssh admin@iocage_05 sudo iocage destroy -f foo
 ssh admin@iocage_06 sudo iocage destroy -f bar
 
-# By default, use the template ansible-init, created in 529. If the template
-# does not exist run 529 first.
-
-# In batch, manage templates.
+# By default, use the templates ansible-init, created in 529. If the template
+# does not exist run 529 first. Optionally delete templates.
 # if [ "${VBOTKA_FREEBSD_BATCH:-}" = "true" ]; then
 #     # Destroy templates.
 #     ssh admin@iocage_05 sudo iocage destroy -f ansible-init
 #     ssh admin@iocage_06 sudo iocage destroy -f ansible-init
-#     # Create templates.
-#     ansible-playbook -i iocage.ini pb-iocage-template.yml | tee out/out-01.txt
 # fi
+
+# Create templates.
+ansible-playbook -i iocage.ini pb-iocage-template.yml | tee out/out-01.txt
 
 # Templates.
 ssh admin@iocage_05 sudo iocage list -lt | tee out/out-02.txt

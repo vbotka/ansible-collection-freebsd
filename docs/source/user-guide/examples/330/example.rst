@@ -85,7 +85,7 @@ Requirements
 ^^^^^^^^^^^^
 
 * `Role vbotka.freebsd.iocage`_
-* Activated `iocage(8)`_
+* Activated `iocage(8)`_ installation
 * Root privileges on the managed nodes
 
 Notes

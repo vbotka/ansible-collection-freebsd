@@ -6,8 +6,6 @@
   |--@state_up:
   |  |--repos
   |  |--repos_devel
-  |  |--pkg_repo
   |--@vmm_iocage_06:
   |  |--repos
   |  |--repos_devel
-  |  |--pkg_repo

@@ -102,6 +102,7 @@
 .. _Poudriere to create and test FreeBSD packages: https://docs.freebsd.org/en/books/handbook/ports/#ports-poudriere
 .. _Poudriere: https://docs.freebsd.org/en/books/handbook/ports/#ports-poudriere
 .. _Practical rc.d scripting in BSD: https://docs.freebsd.org/en/articles/rc-scripting/
+.. _Python virtual environment: https://docs.python.org/3/library/venv.html#module-venv
 .. _QEMU: https://docs.freebsd.org/en/books/handbook/virtualization/#qemu-virtualization-host-guest
 .. _RFC 1035 Stricter rule requiring labels to start with a letter (a-z or A-Z): https://www.rfc-editor.org/info/rfc1035/
 .. _RFC 1035: https://www.rfc-editor.org/info/rfc1035/
@@ -203,6 +204,7 @@
 .. _config_light docs: https://ansible-config-light.readthedocs.io/en/latest/
 .. _connection plugins: https://docs.ansible.com/projects/ansible/latest/plugins/connection.html
 .. _constructed fragment: https://github.com/ansible/ansible/blob/devel/lib/ansible/plugins/doc_fragments/constructed.py
+.. _crossplane package: https://pypi.org/project/crossplane/
 .. _crossplane: https://pypi.org/project/crossplane/
 .. _custom facts: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_vars_facts.html#adding-custom-facts
 .. _custom_image docs: https://ansible-freebsd-custom-image.readthedocs.io/en/latest/
@@ -286,6 +288,7 @@
 .. _lagg: https://docs.freebsd.org/en/books/handbook/advanced-networking/#network-aggregation
 .. _libucl: https://www.freshports.org/textproc/libucl
 .. _lighttpd: https://www.lighttpd.net/
+.. _lnav(1): https://man.freebsd.org/cgi/man.cgi?lnav(1)
 .. _lookup galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _lookup vbotka.freebsd.galaxy_info: https://galaxy.ansible.com/ui/repo/published/vbotka/freebsd/content/lookup/galaxy_info/
 .. _mdconfig(8): https://man.freebsd.org/cgi/man.cgi?query=mdconfig(8)
@@ -430,7 +433,6 @@
 .. _vbotka.freebsd_rsnapshot: https://github.com/vbotka/ansible-rsnapshot/
 .. _vbotka.freebsd_zfs: https://github.com/vbotka/ansible-freebsd-zfs/
 .. _vbotka: https://galaxy.ansible.com/ui/standalone/namespaces/7289/
-.. _Python virtual environment: https://docs.python.org/3/library/venv.html#module-venv
 .. _venv — Creation of virtual environments: https://docs.python.org/3/library/venv.html#module-venv
 .. _wpa_supplicant: https://w1.fi/wpa_supplicant/
 .. _www/apache24: https://www.freshports.org/www/apache24

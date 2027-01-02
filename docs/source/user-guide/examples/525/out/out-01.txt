@@ -6,36 +6,36 @@ ok: [iocage_05]
 ok: [iocage_06]
 
 TASK [Create: Create jails.] ***************************************************
-ok: [iocage_05] => (item=baz)
 ok: [iocage_06] => (item=qux)
+ok: [iocage_05] => (item=baz)
 
 TASK [Facts: Create custom facts dirs.] ****************************************
-changed: [iocage_05] => (item=baz)
 changed: [iocage_06] => (item=qux)
+changed: [iocage_05] => (item=baz)
 
 TASK [Facts: Create custom facts files.] ***************************************
-changed: [iocage_05] => (item=baz)
 changed: [iocage_06] => (item=qux)
+changed: [iocage_05] => (item=baz)
 
 TASK [Ai-vars-templates: Create ansible init vars dirs /root/ansible-vars] *****
-changed: [iocage_05] => (item=baz)
 changed: [iocage_06] => (item=qux)
+changed: [iocage_05] => (item=baz)
 
 TASK [Ai-vars-templates: Create files from templates in /root/ansible-vars] ****
-changed: [iocage_05] => (item=baz project-hosts.yml)
 changed: [iocage_06] => (item=qux project-hosts.yml)
+changed: [iocage_05] => (item=baz project-hosts.yml)
 
 TASK [Ai-vars-class: Create ansible init vars dirs /root/ansible-vars] *********
-ok: [iocage_05] => (item=baz)
 ok: [iocage_06] => (item=qux)
+ok: [iocage_05] => (item=baz)
 
 TASK [Properties: Set properties.] *********************************************
-ok: [iocage_05] => (item=baz)
 ok: [iocage_06] => (item=qux)
+ok: [iocage_05] => (item=baz)
 
 TASK [Start: Start jails.] *****************************************************
-ok: [iocage_05]
 ok: [iocage_06]
+ok: [iocage_05]
 
 PLAY RECAP *********************************************************************
 iocage_05                  : ok=9    changed=4    unreachable=0    failed=0    skipped=20   rescued=0    ignored=0   

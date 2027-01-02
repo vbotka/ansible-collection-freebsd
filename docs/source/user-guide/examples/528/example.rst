@@ -25,7 +25,6 @@
    single: vbotka.freebsd.jailexec; Example 528
    single: jailexec; Example 528
    single: inventory vbotka.freebsd.iocage2; Example 528
-   single: ai_db_host; Example 528
    single: ai_db_class; Example 528
    single: ai_conf_roles; Example 528
    single: syslog-ng; Example 528
@@ -38,12 +37,12 @@
 Use case
 ^^^^^^^^
 
-Use the `iocage template`_ ``ansible-init`` created in the example
-:ref:`example_529`, or :ref:`example_524`. Configure the repository
-`ansible-conf-init`_ to pull the jails' configuration from the repository
-`ansible-conf-roles`_. Create jails from the template. Put the configuration
-files for the classes ``log-server`` and ``log-client`` into the jails'
-directories ``/root/ansible-vars``. Run `ansible-pull`_ asynchronously.
+Use the `iocage template`_ ``ansible-init`` created in :ref:`example_529` or
+:ref:`example_524`. Configure the repository `ansible-conf-init`_ to pull the
+jails' configuration from the repository `ansible-conf-roles`_. Create jails
+from the template. Put the configuration files for the classes ``log-server``
+and ``log-client`` into the jails' directories ``/root/ansible-vars``. Run
+`ansible-pull`_ asynchronously.
 
 See the concept :ref:`ug_concepts_ansible_conf_roles`.
 
@@ -70,9 +69,9 @@ Tree
   │       ├── project-hosts.yml
   │       └── project.yml
   ├── hosts
-  │   ├── 05_iocage2.yml
-  │   ├── 06_iocage2.yml
-  │   └── 99_constructed.yml
+  │   ├── 05_iocage2.yml
+  │   ├── 06_iocage2.yml
+  │   └── 99_constructed.yml
   ├── iocage.ini
   ├── pb-logclient-test.yml
   ├── pb-logserver-test.yml
@@ -82,14 +81,33 @@ Tree
 Synopsis
 ^^^^^^^^
 
-* On the managed nodes:
+* On the managed nodes, in the playbook
+  :ref:`ug_pb-iocage-project-create-from-templates`:
 
-  * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`,
-    create jails from the template ``ansible-init``.
+  * Create and start ``log-server-01`` and ``www-01`` on ``iocage_05``, and
+    ``log-server-02`` and ``www-02`` on ``iocage_06``, from the template
+    ``ansible-init``.
 
-  * Configure the jails to use ``pkg-repo``.
+  * Copy the files from ``files/`` (including ``pkg-repo.yml``) and
+    ``templates/project-hosts.yml.j2`` into ``/root/ansible-vars`` inside the
+    jails.
 
-  * Wait for `ansible-pull`_ to configure the jails and display the logs.
+* In the inventory plugins :ref:`vbotka.freebsd.iocage2
+  <ug_inventory_iocage2>` and `ansible.builtin.constructed`_, create the
+  inventory groups ``log_servers`` (``log_server_01``, ``log_server_02``),
+  ``log_clients`` (``www_01``, ``www_02``), ``state_*``, and ``vmm_*``.
+
+* On first boot, wait for `ansible-pull`_ to configure the jails
+  asynchronously via `ansible-conf-init`_ and `ansible-conf-roles`_
+  (installing packages from ``pkg-repo``).
+
+* Targeting ``log_servers`` and ``log_clients``:
+
+  * In ``pb-logserver-test.yml``, test ``syslog-ng`` and ``loggen`` on
+    ``log_servers``.
+
+  * In ``pb-logclient-test.yml``, send test messages from ``log_clients``
+    with ``loggen`` and display the collected logs on ``log_servers``.
 
 Requirements
 ^^^^^^^^^^^^
@@ -98,17 +116,20 @@ Requirements
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Jail ``repos`` created in the example :ref:`example_523`.
-* Jail ``pkg-repo`` created in the example :ref:`example_527`.
+* Jail ``repos`` created in :ref:`example_523`
+* Jail ``pkg-repo`` created in :ref:`example_527`
 * Template ``ansible-init`` created in:
 
-  * Example :ref:`example_529`, or
-  * Example :ref:`example_524`.
+  * :ref:`example_529`, or
+  * :ref:`example_524`
 
-.. note::
+* Root privileges on the managed nodes
 
-   * See `Practical rc.d scripting in BSD`_.
-   * See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
+Notes
+^^^^^
+
+* See `Practical rc.d scripting in BSD`_.
+* See the option ``firstboot_sentinel`` in man `rc.conf(5)`_.
 
 .. seealso::
 
@@ -174,7 +195,7 @@ files
 
    The playbook ``pb-init.yml`` (from the `ansible-conf-init`_ repository) reads
    this file from ``/root/ansible-vars`` using the
-   `ansible.builtin.include_vars`_ module (precedence 18.). The ``ai_db_class``
+   `ansible.builtin.include_vars`_ module (precedence 18). The ``ai_db_class``
    dictionary overrides the values defined in the repository's
    ``host_vars``. See `Understanding variable precedence`_.
 
@@ -194,10 +215,9 @@ files
 
 .. note::
 
-   To install packages, the jails use the ``pkg-repo`` created in the example
-   :ref:`example_527`.
+   To install packages, the jails use ``pkg-repo`` created in :ref:`example_527`.
 
-.. important::
+.. warning::
 
    This configuration is minimal and functional for an isolated lab or trusted
    internal LAN, but it poses several security risks in production or shared
@@ -239,17 +259,17 @@ Graph
    (env) > ansible-inventory -i hosts --graph
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
 
 Jails
 ^^^^^
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-04.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-logserver-test.yml
@@ -288,15 +308,17 @@ Playbook output - Test Log Clients
 
 .. hint::
 
-   Use the ``lnav`` utility on the log server to display all log files
+   Use the `lnav(1)`_ utility on the log server to display all log files
    in the ``/var/log/remote`` directory. Run the following commands on
    the iocage host::
 
      shell> iocage console log-server-01
      root@log-server-01:~ # lnav -r /var/log/remote/
 
-   In the log files, see the ``ansible-pull`` run-string, e.g.::
+   In the log files, see the ``ansible-pull`` command, e.g.::
 
-     ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles -d
-     /root/ansible-conf-roles -e "ai_vars=/root/ansible-vars" -e
-     "ai_pull_mode=true" pb-roles.yml && echo '[INFO] ansible-pull finished.'
+     ansible-pull -i hosts -U git://172.16.95.21/ansible-conf-roles \
+                  -d /root/ansible-conf-roles \
+                  -e "ai_vars=/root/ansible-vars" \
+                  -e "ai_pull_mode=true" pb-roles.yml \
+     && echo '[INFO] ansible-pull finished.'

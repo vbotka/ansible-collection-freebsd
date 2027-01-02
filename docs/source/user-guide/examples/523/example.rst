@@ -9,12 +9,17 @@
 
 .. index::
    single: local repos; Example 523
+   single: ansible-pull; Example 523
+   single: git-daemon; Example 523
    single: template ansible-repos; Example 523
    single: role vbotka.freebsd.iocage_template; Example 523
+   single: vbotka.freebsd.iocage_template; Example 523
    single: pb_iocage_project_create_from_templates.yml; Example 523
    single: filter vbotka.freebsd.project; Example 523
    single: vbotka.freebsd.project; Example 523
    single: project; Example 523
+   single: filter vbotka.freebsd.to_ucl; Example 523
+   single: vbotka.freebsd.to_ucl; Example 523
    single: connection vbotka.freebsd.jailexec; Example 523
    single: vbotka.freebsd.jailexec; Example 523
    single: jailexec; Example 523
@@ -23,9 +28,9 @@
 Use case
 ^^^^^^^^
 
-Create jails that serve Git repositories for `ansible-pull`_. Create the
-`iocage template`_ ``ansible-repos`` and configure `git-daemon`_. Create jails
-from the template and clone repositories to the `base-path`_.
+Create jails that serve Git repositories for `ansible-pull`_. Create the `iocage
+template`_ ``ansible-repos`` and configure `git-daemon`_. Create jails from the
+template and clone repositories to the `base-path`_.
 
 Tree
 ^^^^
@@ -36,14 +41,14 @@ Tree
   .
   ├── ansible.cfg
   ├── group_vars
-  │   ├── all
-  │   │   └── project-hosts.yml
-  │   ├── iocage
-  │   │   ├── local-pkg-conf.yml
-  │   │   ├── templates.yml
-  │   │   └── template.yml
-  │   └── pull_repos
-  │       └── repos.yml
+  │   ├── all
+  │   │   └── project-hosts.yml
+  │   ├── iocage
+  │   │   ├── local-pkg-conf.yml
+  │   │   ├── templates.yml
+  │   │   └── template.yml
+  │   └── pull_repos
+  │       └── repos.yml
   ├── hosts
   │   ├── 05_iocage2.yml
   │   ├── 06_iocage2.yml
@@ -66,14 +71,14 @@ Synopsis
 
 * On the managed nodes:
 
-  * Use the role `vbotka.freebsd.iocage_template`_ to create the templates
-    ``ansible-repos``.
+  * In ``pb-iocage-template.yml``, use the role
+    `vbotka.freebsd.iocage_template`_ to create the template ``ansible-repos``.
 
   * In the playbook :ref:`ug_pb-iocage-project-create-from-templates`, create
-    jails from the templates.
+    and start jails from the template.
 
-* In the inventory group ``pull_repos``, clone the repositories that will be
-  used by `ansible-pull`_.
+* In the inventory group ``pull_repos``, run ``pb-repos.yml`` separately per
+  jail manager to clone the repositories used by `ansible-pull`_.
 
 Requirements
 ^^^^^^^^^^^^
@@ -81,15 +86,38 @@ Requirements
 * `Role vbotka.freebsd.iocage_template`_
 * Playbook :ref:`ug_pb-iocage-project-create-from-templates`
 * :ref:`ug_filter_to_ucl`
+* Python `ucl package`_ on the control node
 * :ref:`ug_filter_project`
 * :ref:`ug_inventory_iocage2`
 * :ref:`ug_connection_jailexec`
-* Package repository created in the example :ref:`example_322`.
+* Package repository created in :ref:`example_322`
+* Activated `iocage(8)`_ installation
+* Fetched releases
+* Root privileges on the managed nodes
 
 Notes
 ^^^^^
 
-* See :ref:`example_311`.
+* See :ref:`example_311` for configuring ``git_daemon`` on the jail hosts.
+
+* In ``group_vars/iocage/templates.yml`` and ``template.yml``,
+  `vbotka.freebsd.iocage_template`_ uses ``templates/local.conf.j2`` (rendered
+  with :ref:`vbotka.freebsd.to_ucl <ug_filter_to_ucl>`) to install ``git`` from
+  the local package repository (:ref:`example_322`), enables ``git_daemon`` in
+  ``/etc/rc.conf``, and creates ``/usr/local/git`` owned by
+  ``git_daemon:git_daemon``.
+
+* ``hosts/99_constructed.yml`` configures :ref:`vbotka.freebsd.jailexec
+  <ug_connection_jailexec>` to manage ``repos`` and ``repos_devel`` from each
+  jail host without requiring SSH access inside the jails.
+
+* In ``pb-repos.yml``, ``git config --global --add safe.directory`` is
+  configured for each cloned repository alongside changing ownership to
+  ``git_daemon:git_daemon``.
+
+* Because ``repos`` and ``repos-devel`` exist with identical names on both
+  ``iocage_05`` and ``iocage_06``, ``pb-repos.yml`` is executed separately per
+  jail manager (``-i hosts/05_iocage2.yml`` and ``-i hosts/06_iocage2.yml``).
 
 .. note::
 
@@ -187,7 +215,7 @@ host_vars
    The names of the jails ``repos`` and ``repos-devel`` are identical in all
    jail managers. Therefore, the ``project`` dictionaries must be jail-manager-specific.
 
-.. Hint::
+.. hint::
 
    Use the playbook :ref:`ug_pb-iocage-sanity-duplicate-jail-names` to find
    duplicate jail names.
@@ -228,11 +256,11 @@ Templates
 ^^^^^^^^^
 
 .. literalinclude:: out/out-02.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -lt
 
 .. literalinclude:: out/out-03.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -lt
 
 Playbook output - Create jails
@@ -265,11 +293,11 @@ Jails
 ^^^^^
 
 .. literalinclude:: out/out-06.txt
-   :language: bash
+   :language: console
    :caption: [iocage_05]# iocage list -l
 
 .. literalinclude:: out/out-07.txt
-   :language: bash
+   :language: console
    :caption: [iocage_06]# iocage list -l
 
 Playbook pb-repos.yml
